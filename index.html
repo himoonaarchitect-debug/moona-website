@@ -1,0 +1,4251 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Moona Architect — Studio Arsitek Tapal Kuda</title>
+<meta name="description" content="Studio arsitek + workshop furniture untuk renovasi interior keluarga muda di Situbondo, Jember, Bondowoso, Banyuwangi. 5 tahun, 100+ proyek, biaya pasti dari awal." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "accent": "#406EB6",
+    "headingFont": "Plus Jakarta Sans",
+    "density": "dense"
+  }/*EDITMODE-END*/;
+</script>
+<style>
+  :root {
+    --navy: #0F1A2E;
+    --accent: #406EB6;
+    --bg: #FFFFFF;
+    --ink: #0F1A2E;
+    --text: #4A4A4A;
+    --muted: #8A8A8A;
+    --line: #E5E5E5;
+    --soft: #F8F8F8;
+    --soft-2: #EAF0F9;
+    --warn: #F5A524;
+    --green: #2E8B6B;
+    --shadow-sm: 0 1px 2px rgba(15,26,46,.04), 0 1px 3px rgba(15,26,46,.06);
+    --shadow-md: 0 4px 16px rgba(15,26,46,.06), 0 2px 4px rgba(15,26,46,.04);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --maxw: 1240px;
+    --pad: 24px;
+    --gap: 20px;
+    --section-py: 64px;
+    --h-font: "Inter", system-ui, sans-serif;
+    --b-font: "Inter", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--b-font);
+    color: var(--text);
+    background: var(--bg);
+    font-size: 14px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--h-font); color: var(--navy); margin: 0; letter-spacing: -0.015em; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; cursor: pointer; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+
+  body[data-density="dense"] { --section-py: 48px; --gap: 16px; font-size: 13.5px; }
+  body[data-density="balanced"] { --section-py: 64px; --gap: 20px; font-size: 14px; }
+  body[data-density="medium"] { --section-py: 88px; --gap: 28px; font-size: 15px; }
+
+  /* Promo strip */
+  .promo-strip {
+    background: var(--navy);
+    color: #fff;
+    font-size: 12px;
+    text-align: center;
+    padding: 8px 12px;
+    letter-spacing: .01em;
+  }
+  .promo-strip .pill {
+    display: inline-flex; align-items: center; gap: 14px;
+    flex-wrap: wrap; justify-content: center;
+  }
+  .promo-strip span.dot { opacity: .4; }
+  .promo-strip strong { color: #FFD27A; font-weight: 600; }
+
+  /* Header */
+  header.main {
+    position: sticky; top: 0; z-index: 40;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center;
+    height: 68px; gap: 28px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo img { height: 28px; width: auto; }
+  .logo-sub {
+    font-size: 10px; color: var(--muted); letter-spacing: .14em;
+    text-transform: uppercase; font-weight: 600; line-height: 1;
+    margin-top: 4px;
+  }
+  .menu {
+    display: flex; gap: 4px; flex: 1;
+    justify-content: center;
+  }
+  .menu a {
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .menu a:hover { background: var(--soft); color: var(--accent); }
+  .nav-cta {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600; font-size: 14px;
+    border: 1px solid transparent;
+    transition: transform .08s ease, background .15s, border-color .15s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-primary:hover { background: #1c2845; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { background: #355c9a; }
+  .btn-ghost { background: transparent; color: var(--navy); border-color: var(--line); }
+  .btn-ghost:hover { border-color: var(--navy); }
+  .btn-lg { padding: 14px 22px; font-size: 15px; }
+
+  /* HERO */
+  .hero {
+    padding: 40px 0 32px;
+    background: #fff;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    background: var(--soft-2);
+    border-radius: 4px;
+  }
+  .hero h1 {
+    font-size: clamp(36px, 4.6vw, 56px);
+    line-height: 1.05;
+    margin: 18px 0 18px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    color: var(--navy);
+  }
+  .hero p.lede {
+    font-size: 16px;
+    color: var(--text);
+    max-width: 540px;
+    margin: 0 0 24px;
+    line-height: 1.65;
+  }
+  .hero .ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .hero .ctas .secondary {
+    color: var(--accent); font-weight: 600; font-size: 14px;
+    padding: 10px 4px;
+  }
+  .hero .ctas .secondary:hover { text-decoration: underline; }
+
+  .hero-strip {
+    margin-top: 30px;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-strip .item {
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .hero-strip .ico {
+    width: 32px; height: 32px; border-radius: 6px;
+    background: var(--soft-2); color: var(--accent);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .hero-strip .h {
+    font-family: var(--h-font); font-weight: 700;
+    font-size: 13px; color: var(--navy); line-height: 1.3;
+  }
+  .hero-strip .s {
+    font-size: 11.5px; color: var(--muted); margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* Hero visual */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 5/4;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--soft);
+  }
+  .hv-photo {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(180deg, transparent 50%, rgba(20,16,12,.4) 100%),
+      radial-gradient(ellipse at 25% 25%, rgba(255,240,210,.4), transparent 65%),
+      linear-gradient(165deg, #e6d4b6 0%, #c2a37e 50%, #6b4f36 100%);
+  }
+  .hv-photo::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, rgba(40,28,18,.65) 0 22%, transparent 22%) 0 100%/45% 100% no-repeat,
+      linear-gradient(to top, rgba(60,42,28,.5) 0 32%, transparent 32%) 100% 100%/52% 100% no-repeat;
+  }
+  .hv-label {
+    position: absolute; left: 16px; bottom: 16px;
+    background: rgba(15,26,46,.72);
+    color: #fff; font-size: 11.5px;
+    padding: 7px 12px; border-radius: 6px;
+    backdrop-filter: blur(6px);
+    font-weight: 500;
+    z-index: 3;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .hv-label .dot { width: 5px; height: 5px; border-radius: 50%; background: #4ade80; }
+
+  .hv-card {
+    position: absolute;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: var(--shadow-md);
+    padding: 14px 16px;
+    font-size: 12px;
+    z-index: 4;
+  }
+  .hv-card .h {
+    font-weight: 700; color: var(--navy);
+    font-size: 13px; margin-bottom: 4px;
+    font-family: var(--h-font);
+  }
+  .hv-features {
+    bottom: 22px; right: -14px;
+    min-width: 240px;
+    display: flex; flex-direction: column; gap: 12px;
+    padding: 14px 16px;
+  }
+  .hv-features .feat {
+    display: flex; gap: 10px; align-items: flex-start;
+  }
+  .hv-features .feat-ico {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: var(--soft-2); color: var(--accent);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .hv-features .h { font-size: 12.5px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+  .hv-features .s { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+
+  /* Hero slider */
+  .hv-slides { position: absolute; inset: 0; }
+  .hv-slide {
+    position: absolute; inset: 0;
+    opacity: 0; transition: opacity .8s ease;
+    background-size: cover;
+    background-position: center;
+  }
+  .hv-slide.active { opacity: 1; }
+  .hv-dots {
+    position: absolute; left: 16px; bottom: 56px;
+    display: flex; gap: 6px; z-index: 5;
+  }
+  .hv-dots button {
+    width: 24px; height: 4px; border-radius: 2px; border: none;
+    background: rgba(255,255,255,.45); cursor: pointer;
+    transition: background .2s, width .2s;
+  }
+  .hv-dots button.active { background: #fff; width: 36px; }
+  .hv-arrows {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 100%; display: flex; justify-content: space-between;
+    padding: 0 12px; z-index: 5; pointer-events: none;
+  }
+  .hv-arrows button {
+    pointer-events: auto;
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(255,255,255,.92); border: none;
+    display: grid; place-items: center;
+    color: var(--navy);
+    box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    cursor: pointer;
+    transition: transform .15s;
+  }
+  .hv-arrows button:hover { transform: scale(1.08); }
+
+  /* Section */
+  .section { padding: var(--section-py) 0; }
+  .section-alt { background: var(--soft); }
+  .section-head {
+    display: flex; align-items: end; justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .section-head h2 {
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+  }
+  .section-head .sub {
+    color: var(--text); margin-top: 8px;
+    font-size: 14.5px;
+    max-width: 580px;
+    line-height: 1.6;
+  }
+  .section-head .more {
+    color: var(--accent); font-weight: 600; font-size: 14px;
+    white-space: nowrap;
+  }
+  .section-head .more::after { content: " →"; }
+
+  /* Reviews stats card */
+  .review-stats {
+    display: grid; grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 28px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 18px 22px;
+    margin-bottom: 24px;
+  }
+  .rs-score {
+    font-family: var(--h-font); font-weight: 800;
+    font-size: 40px; line-height: 1;
+    color: var(--navy);
+  }
+  .rs-score .out { color: var(--muted); font-size: 18px; font-weight: 600; }
+  .rs-stars { color: #F5A524; font-size: 16px; letter-spacing: 2px; line-height: 1; margin-top: 6px; }
+  .rs-meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .rs-bars { display: flex; flex-direction: column; gap: 5px; }
+  .rs-bar { display: grid; grid-template-columns: 30px 1fr 36px; gap: 10px; align-items: center; font-size: 11.5px; color: var(--muted); }
+  .rs-bar .track { background: #EDEFF3; height: 6px; border-radius: 3px; overflow: hidden; }
+  .rs-bar .fill { background: var(--warn); height: 100%; border-radius: 3px; }
+
+  .reviews-slider-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    gap: 16px;
+    align-items: center;
+  }
+  .rv-arrow {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--navy);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: all .15s;
+  }
+  .rv-arrow:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .rv-arrow:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+  .reviews-viewport {
+    overflow: hidden;
+  }
+  .reviews-track {
+    display: flex;
+    gap: var(--gap);
+    transition: transform .45s cubic-bezier(.4,.0,.2,1);
+    will-change: transform;
+  }
+  .reviews-track .review-card {
+    flex: 0 0 calc((100% - var(--gap) * 3) / 4);
+  }
+  .reviews-dots {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 28px;
+  }
+  .reviews-dots button {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--line);
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: all .2s;
+  }
+  .reviews-dots button.active {
+    width: 24px;
+    border-radius: 4px;
+    background: var(--accent);
+  }
+  .review-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow .15s, transform .15s, border-color .15s;
+    display: flex; flex-direction: column;
+  }
+  .review-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #cdd5e3;
+    transform: translateY(-2px);
+  }
+  .rc-photo {
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    background: var(--soft);
+  }
+  .rc-photo .ph {
+    position: absolute; inset: 0;
+  }
+  .rc-tag {
+    position: absolute; top: 10px; left: 10px;
+    background: rgba(255,255,255,.95);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--navy);
+    z-index: 2;
+  }
+  .rc-rating {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(15,26,46,.85);
+    color: #fff;
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 2;
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .rc-body {
+    padding: 14px 14px 16px;
+    display: flex; flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+  .rc-quote {
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rc-meta {
+    display: flex; align-items: center; gap: 10px;
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .rc-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 12px;
+    font-family: var(--h-font);
+    flex-shrink: 0;
+  }
+  .rc-who { flex: 1; min-width: 0; }
+  .rc-name {
+    font-weight: 600; color: var(--navy);
+    font-size: 13px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rc-loc {
+    color: var(--muted); font-size: 11px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rc-budget {
+    font-size: 11px; color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Photo placeholder palettes */
+  .ph-1 { background: linear-gradient(160deg, #e8d9c0, #b88f63 70%, #6b4a2c); }
+  .ph-2 { background: linear-gradient(160deg, #d6dde8, #7a8fa9 70%, #3d4f6b); }
+  .ph-3 { background: linear-gradient(160deg, #e3decb, #9a8e6f 70%, #5a4f33); }
+  .ph-4 { background: linear-gradient(160deg, #d8e0d0, #7e9077 70%, #3f5640); }
+  .ph-5 { background: linear-gradient(160deg, #ead0c4, #b0796a 70%, #6a3d33); }
+  .ph-6 { background: linear-gradient(160deg, #ddd2e0, #8a7794 70%, #443954); }
+  .ph-7 { background: linear-gradient(160deg, #e6dfd0, #b09c75 70%, #6a5a36); }
+  .ph-8 { background: linear-gradient(160deg, #cfd8dc, #607d8b 70%, #2d3e44); }
+  .ph-9 { background: linear-gradient(160deg, #e6dde0, #a08894 70%, #4a3a44); }
+  .ph-10 { background: linear-gradient(160deg, #d4dccd, #7a8a6a 70%, #3a4530); }
+  .ph-11 { background: linear-gradient(160deg, #d8d4cb, #8a8576 70%, #46412f); }
+
+  .ph::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, rgba(0,0,0,.22) 0 28%, transparent 28%),
+      radial-gradient(ellipse at 30% 22%, rgba(255,255,255,.22), transparent 60%);
+  }
+
+  /* Services grid (Section 03) */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+  }
+  .service-card {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s, border-color .2s;
+  }
+  .service-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #cdd5e3;
+    transform: translateY(-3px);
+  }
+  .service-card:hover .sc-photo .ph { transform: scale(1.04); }
+  .sc-photo {
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    background: var(--soft);
+  }
+  .sc-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+  }
+  .service-card:hover .sc-photo img { transform: scale(1.04); }
+  .sc-photo .ph {
+    position: absolute; inset: 0;
+    transition: transform .5s ease;
+  }
+  .sc-body { padding: 22px 24px 24px; }
+  .sc-body h3 {
+    font-size: 22px; font-weight: 700;
+    color: var(--navy); margin-bottom: 8px;
+    letter-spacing: -.015em;
+  }
+  .sc-body p {
+    color: var(--text); font-size: 14px;
+    line-height: 1.6; margin: 0 0 12px;
+  }
+  .sc-link {
+    color: var(--accent); font-weight: 600; font-size: 14px;
+  }
+
+  /* Why grid (Section 04) */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: var(--gap);
+  }
+  .why-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 26px 22px 24px;
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .why-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #cdd5e3;
+  }
+  .why-ico {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: var(--soft-2);
+    color: var(--accent);
+    display: grid; place-items: center;
+    margin-bottom: 16px;
+  }
+  .why-card h3 {
+    font-size: 16px; font-weight: 700;
+    color: var(--navy); margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .why-card p {
+    color: var(--text); font-size: 13px;
+    line-height: 1.55; margin: 0;
+  }
+
+  @media (max-width: 1080px) {
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 980px) {
+    .services-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Process (Section 05) — Slider style */
+  .proc-stepper {
+    display: flex; align-items: center; justify-content: center;
+    gap: 0;
+    margin: 0 auto 18px;
+    max-width: 480px;
+    position: relative;
+  }
+  .proc-stepper::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 24px; right: 24px;
+    height: 2px;
+    background: var(--line);
+    transform: translateY(-50%);
+    z-index: 0;
+  }
+  .ps-step {
+    position: relative; z-index: 1;
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    background: transparent; border: 0;
+    cursor: pointer;
+    padding: 0;
+  }
+  .ps-step span {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--line);
+    color: var(--muted);
+    font-family: var(--h-font);
+    font-size: 18px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .25s ease;
+  }
+  .ps-step:hover span { border-color: var(--accent); color: var(--accent); }
+  .ps-step.active span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(42,111,219,.35);
+    transform: scale(1.08);
+  }
+  .ps-step.done span {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+
+  .proc-slider-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    gap: 16px;
+    align-items: center;
+  }
+  .proc-arrow {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--navy);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: all .15s;
+  }
+  .proc-arrow:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+  .proc-arrow:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+  .proc-viewport {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+  .proc-track {
+    display: flex;
+    transition: transform .45s cubic-bezier(.4,.0,.2,1);
+    will-change: transform;
+  }
+  .proc-slide {
+    flex: 0 0 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    min-height: 0;
+    padding: 0 80px;
+  }
+  .ps-illust {
+    background: transparent;
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    height: 380px;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto;
+  }
+  .ps-illust img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .ps-illust-ph {
+    color: var(--muted);
+    font-size: 13px; font-weight: 500;
+    text-align: center;
+    padding: 20px;
+    letter-spacing: .01em;
+  }
+  .ps-content {
+    padding: 8px 24px 0;
+    display: flex; flex-direction: column; justify-content: flex-start;
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .ps-content h3 {
+    font-size: 24px; font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 10px;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+  .ps-content p {
+    color: var(--text); font-size: 15px;
+    line-height: 1.65; margin: 0;
+  }
+
+  /* Portfolio (Section 06) */
+  .portf-filter {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 24px;
+  }
+  .pf-chip {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .pf-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .pf-chip.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .portf-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+  }
+  .portf-card[data-cat="interior"] { order: 99; }
+  .portf-pagination {
+    display: flex; justify-content: center; align-items: center; gap: 6px;
+    margin-top: 32px;
+  }
+  .pf-page {
+    min-width: 38px; height: 38px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    transition: all .15s;
+    padding: 0 12px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .pf-page:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .pf-page.active { background: var(--navy); color: #fff; border-color: var(--navy); cursor: default; }
+  .pf-page:disabled { opacity: .35; cursor: not-allowed; }
+  .pf-page-arrow { font-size: 18px; line-height: 1; }
+  .portf-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    cursor: pointer;
+    transition: box-shadow .2s, border-color .2s, transform .2s;
+  }
+  .portf-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: #cdd5e3;
+    transform: translateY(-3px);
+  }
+  .portf-card:hover .pc-photo .ph { transform: scale(1.05); }
+  .pc-photo {
+    aspect-ratio: 4/3;
+    position: relative;
+    overflow: hidden;
+    background: var(--soft);
+  }
+  .pc-photo .ph {
+    position: absolute; inset: 0;
+    transition: transform .5s ease;
+  }
+  .pc-tag {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: rgba(255,255,255,.95);
+    color: var(--navy);
+    font-size: 11px; font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .pc-slider { position: absolute; inset: 0; }
+  .pc-slide {
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
+  .pc-slide.active { opacity: 1; }
+  .pc-slide img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .pc-arrow {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.92);
+    border: 1px solid var(--line);
+    color: var(--navy);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; line-height: 1;
+    box-shadow: var(--shadow-sm);
+    transition: all .15s;
+    z-index: 2;
+    opacity: 0;
+  }
+  .portf-card:hover .pc-arrow { opacity: 1; }
+  .pc-arrow:hover { background: #fff; color: var(--accent); }
+  .pc-prev { left: 10px; }
+  .pc-next { right: 10px; }
+  .pc-dots {
+    position: absolute;
+    bottom: 10px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 5px;
+    z-index: 2;
+  }
+  .pc-dots button {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.55);
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: all .2s;
+  }
+  .pc-dots button.active {
+    width: 18px;
+    border-radius: 3px;
+    background: #fff;
+  }
+  .pc-body { padding: 16px 20px 18px; }
+  .pc-body h3 {
+    font-size: 16px; font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 4px;
+    line-height: 1.3;
+  }
+  .pc-meta {
+    color: var(--muted); font-size: 12.5px;
+  }
+
+  @media (max-width: 1080px) {
+    .portf-grid { grid-template-columns: repeat(2, 1fr); }
+    .proc-slide { padding: 0 56px; }
+    .ps-illust { height: 340px; }
+    .ps-content { padding: 8px 16px 0; }
+    .ps-content h3 { font-size: 22px; }
+  }
+  @media (max-width: 640px) {
+    .portf-grid { grid-template-columns: 1fr; }
+    .proc-slider-wrap { grid-template-columns: 1fr; gap: 12px; }
+    .proc-arrow { display: none; }
+    .ps-content { padding: 24px 22px 28px; }
+    .proc-stepper { max-width: 320px; margin-bottom: 24px; }
+    .ps-step span { width: 36px; height: 36px; font-size: 15px; }
+  }
+
+  /* Estimasi Biaya (Section 07) */
+  .est-cats {
+    display: flex; flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .est-cat {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: transparent; border: 0;
+    color: var(--muted);
+    padding: 8px 14px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color .15s, border-color .15s;
+  }
+  .est-cat-ico { display: inline-flex; align-items: center; justify-content: center; opacity: .8; }
+  .est-cat-ico svg { width: 15px; height: 15px; }
+  .est-cat:hover { color: var(--navy); }
+  .est-cat.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .est-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: var(--gap);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  .est-form { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .est-photo {
+    aspect-ratio: 16/9;
+    max-height: 200px;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--soft) 0%, var(--soft-2) 100%);
+    border: 1px solid var(--line);
+  }
+  .est-photo-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+  }
+  .est-photo-ph {
+    color: var(--muted);
+    font-size: 13px; font-weight: 500;
+    text-align: center;
+    padding: 20px;
+  }
+  .est-photo-cap {
+    position: absolute;
+    left: 12px; bottom: 12px;
+    background: rgba(15, 26, 46, 0.78);
+    color: #fff;
+    font-size: 11px; font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 6px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
+  .est-controls { display: flex; flex-direction: column; gap: 14px; }
+  .est-field label {
+    display: block;
+    font-size: 12px; font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .est-unit-lbl { color: var(--muted); font-weight: 500; }
+  .est-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .est-chip {
+    background: #fff; border: 1px solid var(--line);
+    color: var(--text);
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .est-chip:hover { border-color: var(--accent); color: var(--accent); }
+  .est-chip.active {
+    background: var(--soft-2);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .est-input-wrap {
+    display: flex; align-items: center;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 7px 12px;
+    transition: border-color .15s;
+  }
+  .est-input-wrap:focus-within { border-color: var(--accent); }
+  .est-input {
+    flex: 1; border: 0; outline: 0;
+    font-family: var(--h-font);
+    font-size: 17px; font-weight: 700;
+    color: var(--navy);
+    background: transparent;
+  }
+  .est-input-unit {
+    color: var(--muted);
+    font-size: 13px; font-weight: 500;
+  }
+  .est-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+  .est-components { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .est-comp {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .est-comp { padding: 9px 12px; border-radius: 8px; cursor: pointer; transition: all .15s; }
+  .est-comp:hover { border-color: var(--accent); }
+  .est-comp.active { background: var(--soft-2); border-color: var(--accent); }
+  .est-comp input[type="checkbox"] {
+    width: 16px; height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .est-comp-body { flex: 1; }
+  .est-comp-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.3; }
+  .est-comp-desc { font-size: 11px; color: var(--muted); margin-top: 1px; line-height: 1.35; }
+  .est-preset {
+    background: transparent; border: 1px solid var(--line);
+    color: var(--muted); font-size: 11.5px;
+    padding: 4px 9px; border-radius: 12px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .est-preset:hover { border-color: var(--accent); color: var(--accent); }
+  .est-hint { font-size: 11.5px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
+
+  .est-result {
+    background: linear-gradient(160deg, var(--navy) 0%, #1a2942 100%);
+    color: #fff;
+    padding: 24px 26px 22px;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .est-result::before {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 100% 0%, rgba(42,111,219,.25) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .est-r-label {
+    font-size: 11px; font-weight: 600;
+    color: rgba(255,255,255,.6);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .est-r-amount {
+    font-family: var(--h-font);
+    font-size: 36px; font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.02em;
+    margin-bottom: 4px;
+    display: flex; align-items: baseline; gap: 5px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .est-r-amount .prefix { font-size: 17px; color: rgba(255,255,255,.7); font-weight: 500; }
+  .est-r-amount .sep { color: rgba(255,255,255,.5); font-weight: 400; }
+  .est-r-amount .suffix { font-size: 17px; color: rgba(255,255,255,.7); font-weight: 500; }
+  .est-r-detail { font-size: 12px; color: rgba(255,255,255,.7); margin-bottom: 14px; position: relative; line-height: 1.45; }
+  .est-r-bd {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 12px;
+    display: flex; flex-direction: column; gap: 7px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .est-r-bd > div { display: flex; justify-content: space-between; font-size: 12px; gap: 14px; }
+  .est-r-bd span { color: rgba(255,255,255,.65); }
+  .est-r-bd strong { color: #fff; font-weight: 600; text-align: right; }
+  .est-cta {
+    background: var(--accent); color: #fff !important;
+    padding: 10px 18px; text-align: center;
+    border-radius: 8px;
+    font-size: 13px; font-weight: 600;
+    text-decoration: none;
+    transition: background .15s, transform .15s;
+    position: relative;
+  }
+  .est-cta:hover { background: #1f5cc4; transform: translateY(-1px); }
+  .est-r-note { font-size: 11px; color: rgba(255,255,255,.55); margin-top: 10px; line-height: 1.45; position: relative; }
+
+  /* Paket Layanan (Section 07) */
+  .pkg-cats {
+    display: flex; flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0;
+  }
+  .pkg-cat {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; border: 0;
+    color: var(--muted);
+    padding: 12px 18px;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color .15s, border-color .15s;
+  }
+  .pkg-cat-ico {
+    display: inline-flex; align-items: center; justify-content: center;
+    color: currentColor;
+    opacity: .8;
+  }
+  .pkg-cat:hover { color: var(--navy); }
+  .pkg-cat.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+  }
+  .pkg-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px 26px 26px;
+    display: flex; flex-direction: column;
+    position: relative;
+    transition: box-shadow .2s, border-color .2s, transform .2s;
+  }
+  .pkg-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+  }
+  .pkg-card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 8px 28px rgba(42,111,219,.14);
+  }
+  .pkg-featured-tag {
+    position: absolute;
+    top: 0; right: 24px;
+    transform: translateY(-50%);
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px; font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: .04em;
+  }
+  .pkg-tier {
+    font-size: 12px; font-weight: 600;
+    color: var(--accent);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .pkg-name {
+    font-family: var(--h-font);
+    font-size: 22px; font-weight: 700;
+    color: var(--navy);
+    margin: 8px 0 4px;
+    letter-spacing: -.01em;
+    line-height: 1.2;
+  }
+  .pkg-sub {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .pkg-price {
+    font-family: var(--h-font);
+    font-size: 28px; font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    letter-spacing: -.01em;
+    margin-bottom: 4px;
+  }
+  .pkg-price .pp-pre { font-size: 14px; color: var(--muted); font-weight: 500; margin-right: 4px; }
+  .pkg-price .pp-suffix { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .pkg-price-note {
+    font-size: 12px; color: var(--muted);
+    margin-bottom: 20px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pkg-features {
+    list-style: none; padding: 0; margin: 0 0 22px;
+    display: flex; flex-direction: column; gap: 10px;
+    flex: 1;
+  }
+  .pkg-features li {
+    font-size: 13px; color: var(--text);
+    padding-left: 22px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .pkg-features li::before {
+    content: ""; position: absolute;
+    left: 0; top: 4px;
+    width: 14px; height: 14px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A6FDB' stroke-width='3'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") no-repeat center / contain;
+  }
+  .pkg-cta {
+    display: block;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--navy);
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-size: 13.5px; font-weight: 600;
+    text-decoration: none;
+    transition: all .15s;
+  }
+  .pkg-cta:hover { border-color: var(--accent); color: var(--accent); }
+  .pkg-card.featured .pkg-cta {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  .pkg-card.featured .pkg-cta:hover { background: #1f5cc4; border-color: #1f5cc4; }
+  .pkg-note {
+    font-size: 12px; color: var(--muted);
+    margin: 22px 0 0;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  /* Tim & Workshop (Section 08) */
+  .tim-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: var(--gap);
+    align-items: stretch;
+  }
+  .tim-photo {
+    position: relative;
+    aspect-ratio: auto;
+    align-self: stretch;
+    min-height: 100%;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--soft);
+  }
+  .tim-photo .ph { position: absolute; inset: 0; }
+  .tim-slider { position: absolute; inset: 0; }
+  .tim-slide {
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity .5s ease;
+  }
+  .tim-slide.active { opacity: 1; }
+  .tim-slide .ph { position: absolute; inset: 0; }
+  .tim-arrow {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.95);
+    border: 1px solid var(--line);
+    color: var(--navy);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow-sm);
+    transition: all .15s;
+    z-index: 2;
+  }
+  .tim-arrow:hover { background: #fff; color: var(--accent); }
+  .tim-prev { left: 16px; }
+  .tim-next { right: 16px; }
+  .tim-dots {
+    position: absolute;
+    bottom: 16px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 6px;
+    z-index: 2;
+  }
+  .tim-dots button {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.5);
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+    transition: all .2s;
+  }
+  .tim-dots button.active {
+    width: 22px;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .tim-badge {
+    position: absolute;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: var(--shadow-md);
+    bottom: 24px; left: 24px;
+  }
+  .tim-badge-2 { bottom: auto; top: 24px; left: auto; right: 24px; }
+  .tb-num {
+    font-family: var(--h-font);
+    font-size: 22px; font-weight: 700;
+    color: var(--navy); line-height: 1;
+    letter-spacing: -.01em;
+  }
+  .tb-label {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .tim-content { padding-top: 8px; }
+  .tim-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 22px;
+  }
+  .tim-stats > div { display: flex; flex-direction: column; }
+  .tim-stats strong {
+    font-family: var(--h-font);
+    font-size: 28px; font-weight: 700;
+    color: var(--navy); line-height: 1;
+    letter-spacing: -.02em;
+  }
+  .tim-stats span {
+    font-size: 12.5px; color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .tim-people {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .tp-card {
+    display: flex; flex-direction: column; align-items: stretch; gap: 14px;
+    padding: 14px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .tp-avatar {
+    width: 100%; aspect-ratio: 1 / 1; height: auto;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--soft);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .tp-avatar .ph { position: absolute; inset: 0; }
+  .tp-name {
+    font-size: 13.5px; font-weight: 700;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+  .tp-role {
+    font-size: 11.5px; color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  .tim-addr {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px 18px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .ta-ico {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: var(--soft-2);
+    color: var(--accent);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .tim-addr strong {
+    display: block;
+    font-size: 13.5px; color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .tim-addr span {
+    display: block;
+    font-size: 12.5px; color: var(--muted);
+    line-height: 1.5;
+  }
+
+  @media (max-width: 1080px) {
+    .calc { grid-template-columns: 1fr; }
+    .tim-layout { grid-template-columns: 1fr; }
+    .tim-photo { aspect-ratio: 16/9; max-height: 380px; }
+  }
+  @media (max-width: 640px) {
+    .tim-people { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tp-card { padding: 10px; gap: 10px; }
+    .tp-avatar { border-radius: 8px; }
+    .tim-stats { grid-template-columns: 1fr 1fr; }
+    .calc-form { padding: 24px; }
+    .calc-result { padding: 28px 24px; }
+    .calc-r-amount { font-size: 36px; }
+    .pkg-grid { grid-template-columns: 1fr; }
+    .est-card { grid-template-columns: 1fr; }
+    .est-result { padding: 28px 24px; }
+    .est-r-amount { font-size: 36px; }
+  }
+
+  /* FAQ (Section 09) */
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .faq-item[open] {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 18px 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    font-size: 14.5px; font-weight: 600;
+    color: var(--navy);
+    line-height: 1.4;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-ico {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--soft);
+    flex-shrink: 0;
+    position: relative;
+    transition: background .2s, transform .3s;
+  }
+  .faq-ico::before, .faq-ico::after {
+    content: ""; position: absolute;
+    top: 50%; left: 50%;
+    background: var(--navy);
+    border-radius: 1px;
+    transition: transform .25s;
+  }
+  .faq-ico::before {
+    width: 12px; height: 2px;
+    transform: translate(-50%, -50%);
+  }
+  .faq-ico::after {
+    width: 2px; height: 12px;
+    transform: translate(-50%, -50%);
+  }
+  .faq-item[open] .faq-ico {
+    background: var(--accent);
+  }
+  .faq-item[open] .faq-ico::before,
+  .faq-item[open] .faq-ico::after {
+    background: #fff;
+  }
+  .faq-item[open] .faq-ico::after {
+    transform: translate(-50%, -50%) scaleY(0);
+  }
+  .faq-body {
+    padding: 0 22px 20px;
+  }
+  .faq-body p {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* CTA Section (Section 10) */
+  .cta-section { padding: var(--section-py) 0; }
+  .cta-card {
+    position: relative;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    background: var(--navy);
+    color: #fff;
+    padding: 64px 56px;
+  }
+  .cta-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 100% 100%, rgba(42,111,219,.35) 0%, transparent 55%),
+      radial-gradient(circle at 0% 0%, rgba(42,111,219,.18) 0%, transparent 50%),
+      linear-gradient(160deg, var(--navy) 0%, #1a2942 100%);
+  }
+  .cta-content {
+    position: relative;
+    max-width: 720px;
+  }
+  .cta-content .eyebrow {
+    color: rgba(255,255,255,.75);
+    border: 0;
+    background: transparent;
+    padding: 0;
+    margin-bottom: 16px;
+  }
+  .cta-content h2 {
+    font-size: 44px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    margin-bottom: 14px;
+    text-wrap: balance;
+  }
+  .cta-content > p {
+    font-size: 16px;
+    color: rgba(255,255,255,.75);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 580px;
+  }
+  .cta-actions {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 24px;
+  }
+  .btn-cta-primary {
+    background: var(--accent);
+    color: #fff !important;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 10px;
+    transition: background .15s, transform .15s;
+  }
+  .btn-cta-primary:hover { background: #1f5cc4; transform: translateY(-1px); }
+  .btn-cta-ghost {
+    background: rgba(255,255,255,.08);
+    color: #fff !important;
+    padding: 14px 22px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 10px;
+    font-size: 15px; font-weight: 500;
+    text-decoration: none;
+    transition: background .15s;
+  }
+  .btn-cta-ghost:hover { background: rgba(255,255,255,.14); }
+  .cta-trust {
+    display: flex; flex-wrap: wrap; gap: 24px;
+    font-size: 13px;
+    color: rgba(255,255,255,.7);
+  }
+
+  @media (max-width: 1080px) {
+    .faq-grid { grid-template-columns: 1fr; }
+    .cta-card { padding: 48px 32px; }
+    .cta-content h2 { font-size: 32px; }
+  }
+
+  /* Material (Section 11) */
+  .mat-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+    margin-bottom: 28px;
+  }
+  .mat-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: box-shadow .2s, border-color .2s;
+  }
+  .mat-card:hover { box-shadow: var(--shadow-md); border-color: #cdd5e3; }
+  .mat-photo {
+    aspect-ratio: 16/9;
+    max-height: 200px;
+    position: relative;
+    overflow: hidden;
+    background: var(--soft);
+  }
+  .mat-photo .ph { position: absolute; inset: 0; }
+  .mat-body { padding: 22px 24px 24px; }
+  .mat-tag {
+    display: inline-block;
+    padding: 3px 10px;
+    background: var(--soft-2);
+    color: var(--accent);
+    font-size: 11px; font-weight: 600;
+    border-radius: 20px;
+    letter-spacing: .04em;
+    margin-bottom: 12px;
+  }
+  .mat-body h3 {
+    font-size: 17px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .mat-body > p {
+    font-size: 13px; color: var(--text);
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+  .mat-list {
+    list-style: none; padding: 0; margin: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .mat-list li {
+    font-size: 12.5px; color: var(--text);
+    padding: 4px 0 4px 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .mat-list li::before {
+    content: ""; position: absolute;
+    left: 0; top: 9px;
+    width: 10px; height: 10px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A6FDB' stroke-width='3'%3E%3Cpath d='M5 13l4 4L19 7'/%3E%3C/svg%3E") no-repeat center / contain;
+  }
+
+  .warranty-card {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 28px;
+    align-items: center;
+    background: linear-gradient(135deg, var(--soft-2) 0%, #fff 100%);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px 32px;
+  }
+  .wc-ico {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    background: var(--accent);
+    color: #fff;
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .wc-content h3 {
+    font-size: 20px; font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+    letter-spacing: -.01em;
+  }
+  .wc-content p {
+    font-size: 13.5px; color: var(--text);
+    line-height: 1.55;
+    margin: 0;
+  }
+  .wc-meta {
+    display: flex; gap: 24px;
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+  }
+  .wc-meta strong {
+    display: block;
+    font-family: var(--h-font);
+    font-size: 22px; font-weight: 700;
+    color: var(--navy); line-height: 1;
+    letter-spacing: -.01em;
+  }
+  .wc-meta span {
+    display: block;
+    font-size: 11px; color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* Trust / Liputan (Section 12) */
+  .trust-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 40px;
+  }
+  .trust-head h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    margin-top: 8px;
+    text-wrap: balance;
+  }
+  .trust-logos {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .tl-item {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-family: var(--h-font);
+    font-size: 14px; font-weight: 600;
+    letter-spacing: -.01em;
+    transition: color .2s, border-color .2s;
+  }
+  .tl-item:hover { color: var(--navy); border-color: #cdd5e3; }
+  .trust-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .ts-item {
+    padding: 28px 24px;
+    border-right: 1px solid var(--line);
+  }
+  .ts-item:last-child { border-right: none; }
+  .ts-num {
+    font-family: var(--h-font);
+    font-size: 36px; font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    letter-spacing: -.02em;
+    margin-bottom: 10px;
+  }
+  .ts-label {
+    font-size: 13.5px; font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .ts-sub {
+    font-size: 12px; color: var(--muted);
+    line-height: 1.4;
+  }
+
+  @media (max-width: 1080px) {
+    .mat-grid { grid-template-columns: 1fr; }
+    .warranty-card { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
+    .wc-meta { padding-left: 0; border-left: none; border-top: 1px solid var(--line); padding-top: 16px; flex-wrap: wrap; }
+    .trust-logos { grid-template-columns: repeat(2, 1fr); }
+    .trust-stats { grid-template-columns: 1fr 1fr; }
+    .ts-item:nth-child(2) { border-right: none; }
+    .ts-item:nth-child(1), .ts-item:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .trust-head h2 { font-size: 26px; }
+  }
+
+  /* Footer (Section 14) */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,.75);
+    padding: 64px 0 28px;
+  }
+  .footer .logo { color: #fff; }
+  .ft-top {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.3fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .ft-brand { max-width: 320px; }
+  .ft-tag {
+    font-family: var(--h-font);
+    font-size: 18px; font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+    margin-bottom: 12px;
+  }
+  .ft-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,.6);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .ft-social { display: flex; gap: 10px; }
+  .ft-soc {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.08);
+    color: rgba(255,255,255,.85);
+    display: grid; place-items: center;
+    transition: background .15s, color .15s;
+  }
+  .ft-soc:hover { background: var(--accent); color: #fff; }
+
+  .ft-col h4 {
+    font-size: 13px; font-weight: 700;
+    color: #fff;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .ft-col a {
+    display: block;
+    font-size: 13.5px;
+    color: rgba(255,255,255,.65);
+    text-decoration: none;
+    padding: 5px 0;
+    transition: color .15s;
+  }
+  .ft-col a:hover { color: #fff; }
+
+  .ft-contact { max-width: 280px; }
+  .ft-ci {
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .ft-ci-l {
+    display: block;
+    font-size: 11px;
+    color: rgba(255,255,255,.45);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-bottom: 2px;
+  }
+  .ft-ci a { color: #fff; text-decoration: none; }
+  .ft-ci a:hover { color: var(--accent); }
+  .ft-ci span:not(.ft-ci-l) { color: rgba(255,255,255,.7); }
+
+  .ft-bottom {
+    display: flex; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    padding-top: 28px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,.45);
+  }
+  .ft-legal { display: flex; gap: 20px; }
+  .ft-legal a {
+    color: rgba(255,255,255,.55);
+    text-decoration: none;
+    transition: color .15s;
+  }
+  .ft-legal a:hover { color: #fff; }
+
+  @media (max-width: 1080px) {
+    .ft-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 640px) {
+    .ft-top { grid-template-columns: 1fr; gap: 32px; }
+  }
+
+  /* Floating WA */
+  .fab-wa {
+    position: fixed; right: 22px; bottom: 22px;
+    background: #25D366; color: #fff;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    box-shadow: 0 6px 20px rgba(37,211,102,.35);
+    z-index: 50;
+    transition: transform .15s;
+  }
+  .fab-wa:hover { transform: scale(1.06); }
+
+  /* responsive */
+  @media (max-width: 1080px) {
+    .reviews-track .review-card { flex: 0 0 calc((100% - var(--gap) * 2) / 3); }
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+    .hero-strip { grid-template-columns: 1fr; }
+    .reviews-track .review-card { flex: 0 0 calc((100% - var(--gap)) / 2); }
+    .reviews-slider-wrap { grid-template-columns: 1fr; gap: 12px; }
+    .rv-arrow { display: none; }
+    .menu { display: none; }
+    .review-stats { grid-template-columns: 1fr; gap: 16px; }
+    .hv-rating { left: 12px; }
+    .hv-progress { right: 12px; }
+  }
+  @media (max-width: 540px) {
+    .reviews-track .review-card { flex: 0 0 100%; }
+  }
+
+  /* Mobile tightening — keep grids denser, reduce vertical scroll */
+  @media (max-width: 860px) {
+    :root { --section-py: 36px; --gap: 12px; }
+    body { font-size: 13px; }
+    .wrap { padding: 0 16px; }
+    .section-head { margin-bottom: 20px; flex-direction: column; align-items: flex-start; gap: 8px; }
+    .section-head h2 { font-size: 22px !important; line-height: 1.18; }
+    .section-head .sub { font-size: 13px; }
+    .section-head .more { font-size: 12.5px; }
+    .eyebrow { font-size: 10px; padding: 4px 9px; }
+
+    .hero { padding: 24px 0 28px; }
+    .hero h1 { font-size: 30px !important; margin: 12px 0 12px; }
+    .hero p.lede { font-size: 13.5px; margin: 0 0 16px; }
+    .hero-strip { grid-template-columns: 1fr 1fr !important; gap: 10px; margin-top: 18px; padding-top: 16px; }
+    .hero-strip .item:last-child { grid-column: 1 / -1; }
+    .hero-strip .h { font-size: 12px; }
+    .hero-strip .s { font-size: 11px; }
+    .btn-lg { padding: 11px 16px; font-size: 13.5px; }
+
+    /* 2-column grids on mobile */
+    .services-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    .sc-body { padding: 12px 12px 14px; }
+    .sc-body h3 { font-size: 14px; margin-bottom: 4px; }
+    .sc-body p { font-size: 12px; line-height: 1.45; margin-bottom: 6px; }
+    .sc-link { font-size: 12px; }
+
+    .why-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    .why-card { padding: 14px 14px 14px; }
+    .why-ico { width: 36px; height: 36px; margin-bottom: 10px; }
+    .why-card h3 { font-size: 13.5px; margin-bottom: 6px; }
+    .why-card p { font-size: 12px; line-height: 1.45; }
+
+    .portf-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    .pc-body { padding: 10px 12px 12px; }
+    .pc-body h3 { font-size: 13px; line-height: 1.25; }
+    .pc-meta { font-size: 11px; }
+    .pc-tag { font-size: 10px; padding: 4px 8px; }
+    .portf-filter { gap: 6px; margin-bottom: 16px; }
+    .pf-chip { padding: 6px 12px; font-size: 12px; }
+    .portf-pagination { margin-top: 20px; }
+
+    .mat-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; margin-bottom: 16px; }
+    .mat-photo { aspect-ratio: 4/3; max-height: 120px; }
+    .mat-body { padding: 12px 14px 14px; }
+    .mat-tag { font-size: 10px; padding: 3px 8px; margin-bottom: 8px; }
+    .mat-body h3 { font-size: 13.5px; margin-bottom: 6px; }
+    .mat-body > p { font-size: 11.5px; line-height: 1.45; margin-bottom: 10px; }
+    .mat-list li { font-size: 11px; padding: 2px 0 2px 16px; }
+    .mat-list li::before { width: 9px; height: 9px; top: 6px; }
+    .warranty-card { padding: 18px 18px !important; gap: 14px !important; }
+    .wc-ico { width: 44px; height: 44px; border-radius: 10px; }
+    .wc-content h3 { font-size: 16px; }
+    .wc-content p { font-size: 12px; }
+    .wc-meta { gap: 14px; padding-top: 12px; }
+    .wc-meta strong { font-size: 17px; }
+    .wc-meta span { font-size: 10.5px; }
+
+    .pkg-grid { grid-template-columns: 1fr !important; }
+    .pkg-card { padding: 22px 20px 20px; }
+
+    .faq-grid { grid-template-columns: 1fr !important; gap: 8px; }
+    .faq-item summary { padding: 14px 16px; font-size: 13px; gap: 12px; }
+    .faq-body { padding: 0 16px 14px; }
+    .faq-body p { font-size: 12.5px; line-height: 1.55; }
+
+    /* Process slider mobile */
+    .proc-slide { padding: 0 !important; }
+    .ps-illust { height: 220px; }
+    .ps-content h3 { font-size: 18px; }
+    .ps-content p { font-size: 13px; }
+    .ps-content { padding: 16px 8px 0 !important; }
+
+    /* Tim section mobile */
+    .tim-photo { aspect-ratio: 4/3 !important; max-height: 280px !important; }
+    .tim-stats { gap: 10px; padding-bottom: 14px; margin-bottom: 14px; grid-template-columns: 1fr 1fr 1fr !important; }
+    .tim-stats strong { font-size: 20px; }
+    .tim-stats span { font-size: 11px; margin-top: 4px; }
+    .tim-people { grid-template-columns: 1fr 1fr 1fr !important; gap: 8px !important; margin-bottom: 14px; }
+    .tp-card { padding: 8px !important; gap: 6px !important; }
+    .tp-avatar { border-radius: 6px; }
+    .tp-name { font-size: 11.5px; line-height: 1.2; }
+    .tp-role { font-size: 10px; margin-top: 2px; }
+    .tim-addr { padding: 12px 14px; gap: 10px; }
+    .tim-addr strong { font-size: 12.5px; }
+    .tim-addr span { font-size: 11.5px; }
+    .ta-ico { width: 30px; height: 30px; }
+
+    /* Estimasi mobile */
+    .est-cat { padding: 8px 12px; font-size: 12px; gap: 4px; }
+    .est-cat-ico svg { width: 13px; height: 13px; }
+    .est-form { padding: 14px 16px; gap: 10px; }
+    .est-photo { max-height: 160px; }
+    .est-input { font-size: 15px; }
+    .est-comp { padding: 8px 10px; }
+    .est-comp-name { font-size: 12px; }
+    .est-comp-desc { font-size: 10.5px; }
+    .est-result { padding: 18px 18px 18px !important; }
+    .est-r-amount { font-size: 28px !important; }
+    .est-cta { font-size: 12.5px; padding: 9px 14px; }
+    .est-r-detail { font-size: 11px; margin-bottom: 10px; }
+    .est-r-bd { padding-top: 10px; margin-bottom: 10px; gap: 5px; }
+    .est-r-bd > div { font-size: 11px; }
+    .est-r-note { font-size: 10px; }
+
+    /* CTA mobile */
+    .cta-card { padding: 28px 22px !important; }
+    .cta-content h2 { font-size: 22px !important; }
+    .cta-content > p { font-size: 13px; margin-bottom: 18px; }
+    .cta-actions { gap: 8px; margin-bottom: 16px; }
+    .btn-cta-primary, .btn-cta-ghost { padding: 11px 16px; font-size: 13px; }
+    .cta-trust { gap: 14px; font-size: 11px; }
+
+    /* Trust mobile */
+    .trust-head h2 { font-size: 22px; }
+    .trust-head { margin-bottom: 24px; }
+    .trust-logos { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 24px; }
+    .tl-item { padding: 14px 10px; font-size: 12px; }
+
+    /* Testimoni mobile - keep 2 per row */
+    .reviews-track .review-card { flex: 0 0 calc((100% - var(--gap)) / 2) !important; }
+    .rc-body { padding: 10px 12px 12px; }
+    .rc-quote { font-size: 11.5px; -webkit-line-clamp: 5; }
+    .rc-name { font-size: 12px; }
+    .rc-loc { font-size: 10px; }
+    .rc-budget { font-size: 10px; }
+    .rc-avatar { width: 26px; height: 26px; font-size: 10px; }
+    .rc-tag { font-size: 10px; padding: 3px 6px; }
+    .rc-rating { font-size: 10px; padding: 3px 6px; }
+
+    /* Footer mobile - 2 cols */
+    .ft-top { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+    .ft-brand { grid-column: 1 / -1; }
+    .ft-col h4 { font-size: 13px; }
+
+    /* Promo strip - hide on tiny */
+    .promo-strip { font-size: 11px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 26px !important; }
+    .section-head h2 { font-size: 20px !important; }
+    .ps-illust { height: 180px; }
+    .est-cats { gap: 2px; }
+    .est-cat { padding: 7px 10px; font-size: 11.5px; }
+    /* keep grids 2-col but slightly tighter */
+    .services-grid, .why-grid, .portf-grid, .mat-grid { gap: 8px !important; }
+  }
+</style>
+</head>
+<body data-density="balanced">
+
+<!-- 01a: Promo strip -->
+<div class="promo-strip">
+  <span class="pill">
+    <span>✦ Konsultasi gratis · Tim arsitek datang ke lokasi</span>
+    <span class="dot">•</span>
+    <span><strong>100+ proyek selesai</strong> di Tapal Kuda</span>
+    <span class="dot">•</span>
+    <span>Workshop furniture sendiri</span>
+  </span>
+</div>
+
+<!-- 01b: Header -->
+<header class="main">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Moona Architect">
+      <img src="assets/moona-logo.png" alt="Moona Architect" />
+    </a>
+    <nav class="menu">
+      <a href="#beranda">Beranda</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#estimasi">Estimasi Biaya</a>
+      <a href="#portofolio">Portfolio</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://whatsform.com/v5mrrk" class="btn btn-accent">
+        Konsultasi
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- 02: HERO -->
+<section class="hero" id="beranda">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <span class="eyebrow">Studio Arsitek Jawa Timur</span>
+      <h1>Masa depan yang cerah,<br/>dimulai dari rumah yang tenang.</h1>
+      <p class="lede">
+        Studio arsitek + workshop furniture sendiri untuk keluarga muda di Jawa Timur.
+        Biaya pasti dari awal, hasil sesuai desain, garansi pengerjaan.
+      </p>
+      <div class="ctas">
+        <a href="https://whatsform.com/v5mrrk" class="btn btn-primary btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
+          Tanya Harga via WhatsApp
+        </a>
+        <a href="#portofolio" class="secondary">Lihat Portfolio →</a>
+      </div>
+      <div class="hero-strip">
+        <div class="item">
+          <div class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+          </div>
+          <div>
+            <div class="h">Konsultasi gratis</div>
+            <div class="s">Tim arsitek datang ke lokasi</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h6M9 13h6M9 17h6"/></svg>
+          </div>
+          <div>
+            <div class="h">100+ proyek selesai</div>
+            <div class="s">Biaya pasti dari awal · ~0 overrun</div>
+          </div>
+        </div>
+        <div class="item">
+          <div class="ico">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <div>
+            <div class="h">Workshop in-house</div>
+            <div class="s">Furniture diproduksi sendiri 100%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hv-slides" id="hv-slides">
+        <div class="hv-slide active" style="background-image:url('assets/portfolio/bayu-1.jpg')" data-label="Kitchen Set Kak Bayu · Surabaya · 2024"></div>
+        <div class="hv-slide" style="background-image:url('assets/portfolio/rio-1.jpg')" data-label="Rumah Pak Rio Prayogo · Jakarta · 2024"></div>
+        <div class="hv-slide" style="background-image:url('assets/portfolio/indri-bed-1.jpg')" data-label="Kamar Utama Ibu Indri · Besuki · 2024"></div>
+        <div class="hv-slide" style="background-image:url('assets/portfolio/david-1.jpg')" data-label="Rumah Pak David · Situbondo · 2024"></div>
+        <div class="hv-slide" style="background-image:url('assets/portfolio/adhim-1.jpg')" data-label="AE House Pak Adhim · Situbondo · 2025"></div>
+        <div class="hv-slide" style="background-image:url('assets/portfolio/atika-1.jpg')" data-label="Kitchen Set Kak Atika · Surabaya · 2024"></div>
+        <div class="hv-slide" style="background-image:url('assets/portfolio/lukman-1.jpg')" data-label="IN House Pak Lukman · Situbondo · 2025"></div>
+      </div>
+      <div class="hv-arrows">
+        <button id="hv-prev" aria-label="Sebelumnya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button id="hv-next" aria-label="Berikutnya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+      <div class="hv-dots" id="hv-dots"></div>
+      <div class="hv-label" id="hv-label"><span class="dot"></span> Kitchen Set Kak Bayu · Surabaya · 2024</div>
+
+
+    </div>
+  </div>
+</section>
+
+<!-- 03: KATEGORI LAYANAN -->
+<section class="section" id="layanan">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Layanan Moona untuk Rumahmu</h2>
+        <p class="sub">Pilih sesuai kebutuhanmu — semua kami tangani dengan tim arsitek dan workshop sendiri.</p>
+      </div>
+    </div>
+    <div class="services-grid">
+      <a href="#portofolio" class="service-card" data-svc-cat="kitchen">
+        <div class="sc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/atika-1.jpg" alt="Kitchen Set Kak Atika - sage green cabinet" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-2.jpg" alt="Kitchen Set Kak Atika - countertop" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-3.jpg" alt="Kitchen Set Kak Atika - upper cabinet" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-4.jpg" alt="Kitchen Set Kak Atika - styling shelf" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <h3>Kitchen Set</h3>
+          <p>Dapur jadi pusat aktivitas keluarga. Kami bikin kitchen set custom yang sesuai layout dan kebiasaan masakmu.</p>
+          <span class="sc-link">Lihat 25+ proyek →</span>
+        </div>
+      </a>
+      <a href="#portofolio" class="service-card" data-svc-cat="wardrobe">
+        <div class="sc-photo"><img src="assets/portfolio/winda-2.jpg" alt="Lemari Pakaian Kak Winda" loading="lazy" /></div>
+        <div class="sc-body">
+          <h3>Lemari Pakaian</h3>
+          <p>Wardrobe built-in atau standar, custom sesuai bentuk kamarmu. Kapasitas penuh tanpa makan ruang.</p>
+          <span class="sc-link">Lihat 18+ proyek →</span>
+        </div>
+      </a>
+      <a href="#portofolio" class="service-card" data-svc-cat="living">
+        <div class="sc-photo"><img src="assets/portfolio/andi-1.jpg" alt="Living Room Pak Andi" loading="lazy" /></div>
+        <div class="sc-body">
+          <h3>Interior Ruang Keluarga</h3>
+          <p>Backdrop TV, credenza, partition, built-in storage — semua jadi satu konsep yang nyatu.</p>
+          <span class="sc-link">Lihat 30+ proyek →</span>
+        </div>
+      </a>
+      <a href="#portofolio" class="service-card" data-svc-cat="bedroom">
+        <div class="sc-photo"><img src="assets/portfolio/devi-1.jpg" alt="Kamar Ibu Devi" loading="lazy" /></div>
+        <div class="sc-body">
+          <h3>Interior Kamar Tidur</h3>
+          <p>Headboard, vanity, lemari, bed frame — kamar tidur yang fungsional dan tenang.</p>
+          <span class="sc-link">Lihat 15+ proyek →</span>
+        </div>
+      </a>
+      <a href="#portofolio" class="service-card" data-svc-cat="interior">
+        <div class="sc-photo"><img src="assets/portfolio/dinar-1.jpg" alt="Dinar House - fasad rumah" loading="lazy" /></div>
+        <div class="sc-body">
+          <h3>Renovasi Rumah Lengkap</h3>
+          <p>Renov interior rumah dari ruang tamu sampai kamar mandi. Satu tim, satu workflow, satu kontrak.</p>
+          <span class="sc-link">Lihat 12+ proyek →</span>
+        </div>
+      </a>
+      <a href="#portofolio" class="service-card" data-svc-cat="eksterior">
+        <div class="sc-photo"><img src="assets/portfolio/sigit-1.jpg" alt="SL House Pak Sigit" loading="lazy" /></div>
+        <div class="sc-body">
+          <h3>Eksterior &amp; Fasad</h3>
+          <p>Layanan selektif untuk eksterior, fasad, dan area outdoor. Konsultasi dulu untuk cek kesesuaian.</p>
+          <span class="sc-link">Lihat 5+ proyek →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 04: MENGAPA MEMILIH MOONA -->
+<section class="section section-alt" id="mengapa">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Empat ketakutan yang bukan jadi masalahmu lagi.</h2>
+        <p class="sub">Renovasi rumah pertama nggak harus jadi drama. Begini cara Moona bantu.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h2M12 15h2"/></svg>
+        </div>
+        <h3>Biaya Pasti, Bukan Bengkak</h3>
+        <p>Takut "Pak ternyata bahan kurang", "Pak material naik"? Setelah desain disetujui, biaya lock — tidak ada hidden cost di tengah jalan.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
+        </div>
+        <h3>Tim Ada Wujudnya, Bukan Ngilang</h3>
+        <p>Trauma cerita kontraktor mangkrak setelah DP? Tim arsitek dan tukang Moona berkantor tetap di workshop kami—bisa kamu datangi langsung.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586M11 11a2 2 0 1 0 2-2"/></svg>
+        </div>
+        <h3>Hasil Sesuai Gambar, Bukan Khayalan</h3>
+        <p>Takut bawa Pinterest, hasilnya melenceng jauh? Tim arsitek bersertifikat translate referensimu ke desain + 3D rendering. Workshop in-house produksi sesuai sketsa.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ico">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3>Timeline Jelas, Bukan Ngambang</h3>
+        <p>Capek ngontrak sambil nunggu rumah baru jadi? Tim arsitek + workshop satu atap bikin proses jauh lebih efisien — kamu dapat jadwal pasti dari awal, bukan janji "secepatnya".</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05: PROSES KERJA -->
+<section class="section" id="proses" style="padding-top:36px;padding-bottom:36px">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:18px">
+      <div>
+        <h2>Empat langkah, dari konsultasi sampai serah kunci.</h2>
+        <p class="sub">Transparan dari awal — kamu tahu persis sedang di tahap mana, biaya berapa, dan kapan selesai.</p>
+      </div>
+      <a href="https://whatsform.com/v5mrrk" class="more">Mulai konsultasi →</a>
+    </div>
+
+    <div class="proc-stepper" id="proc-stepper">
+      <button class="ps-step active" data-i="0"><span>1</span></button>
+      <button class="ps-step" data-i="1"><span>2</span></button>
+      <button class="ps-step" data-i="2"><span>3</span></button>
+      <button class="ps-step" data-i="3"><span>4</span></button>
+    </div>
+
+    <div class="proc-slider-wrap">
+      <button class="proc-arrow proc-prev" id="proc-prev" aria-label="Sebelumnya">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="proc-viewport">
+        <div class="proc-track" id="proc-track">
+          <div class="proc-slide" data-screen-label="Proses 1 Konsultasi">
+            <div class="ps-illust"><img src="assets/proses-1-konsultasi.jpg" alt="Konsultasi & Survei Lokasi" /></div>
+            <div class="ps-content">
+              <h3>Konsultasi &amp; Survei Lokasi</h3>
+              <p>Tim arsitek Moona datang langsung ke rumahmu — gratis, tanpa biaya transport. Kami ukur ruangan, dengarkan kebutuhan dan gaya hidup keluarga, lalu diskusi referensi yang kamu mau.</p>
+            </div>
+          </div>
+          <div class="proc-slide" data-screen-label="Proses 2 Desain">
+            <div class="ps-illust"><img src="assets/proses-2-design.jpg" alt="Desain & 3D Rendering" /></div>
+            <div class="ps-content">
+              <h3>Desain &amp; 3D Rendering</h3>
+              <p>Tim arsitek bersertifikat menerjemahkan idemu jadi gambar kerja, material board, dan 3D rendering yang realistis. Revisi sampai kamu puas — baru dilanjut ke tahap eksekusi.</p>
+            </div>
+          </div>
+          <div class="proc-slide" data-screen-label="Proses 3 Produksi">
+            <div class="ps-illust"><img src="assets/proses-3-produksi.jpg" alt="Produksi di Workshop" /></div>
+            <div class="ps-content">
+              <h3>Produksi &amp; Eksekusi</h3>
+              <p>Furniture diproduksi 100% di workshop kami sendiri. Tim eksekusi Moona kerja langsung di lokasi — bukan disubkon ke pihak ketiga. Update progress dikirim via WhatsApp.</p>
+            </div>
+          </div>
+          <div class="proc-slide" data-screen-label="Proses 4 Serah Kunci">
+            <div class="ps-illust"><img src="assets/proses-4-instalasi.jpg" alt="Instalasi & Serah Kunci" /></div>
+            <div class="ps-content">
+              <h3>Instalasi &amp; Serah Kunci</h3>
+              <p>Pasang semua furniture, finishing, dan QC walkthrough bareng klien. Garansi pengerjaan 1 tahun — keluhan pasca-handover akan ditangani tim kami secara gratis.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="proc-arrow proc-next" id="proc-next" aria-label="Berikutnya">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- 06: PORTFOLIO -->
+<section class="section section-alt" id="portofolio">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Portfolio: 100+ rumah di seluruh Jawa Timur.</h2>
+        <p class="sub">Filter berdasarkan kebutuhanmu. Setiap proyek punya cerita before-after lengkap dengan rincian biaya.</p>
+      </div>
+      <a href="#" class="more">Lihat semua proyek →</a>
+    </div>
+
+    <div class="portf-filter" id="portf-filter">
+      <button class="pf-chip active" data-cat="all">Semua</button>
+      <button class="pf-chip" data-cat="kitchen">Kitchen Set</button>
+      <button class="pf-chip" data-cat="wardrobe">Wardrobe</button>
+      <button class="pf-chip" data-cat="living">Living Room</button>
+      <button class="pf-chip" data-cat="bedroom">Bedroom</button>
+      <button class="pf-chip" data-cat="eksterior">Eksterior</button>
+      <button class="pf-chip" data-cat="interior">Renovasi Rumah Lengkap</button>
+    </div>
+
+    <div class="portf-grid" id="portf-grid">
+      <article class="portf-card" data-cat="interior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/dinar-1.jpg" alt="Dinar House - fasad rumah" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/dinar-3.jpg" alt="Dinar House - living room" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/dinar-5.jpg" alt="Dinar House - tampak samping carport" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/dinar-2.jpg" alt="Dinar House - inner courtyard" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/dinar-4.jpg" alt="Dinar House - skylight area service" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+              <button data-i="4" aria-label="Foto 5"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Renovasi KPR</span>
+        </div>
+        <div class="pc-body">
+          <h3>Dinar House · Renovasi rumah KPR jadi terang & lega</h3>
+          <div class="pc-meta">Situbondo · Glass block partition + skylight courtyard + black grid steel door + parquet kayu</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="kitchen">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/pendopo-1.jpg" alt="Kitchen Set Pendopo - dining & kitchen view" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/pendopo-2.jpg" alt="Kitchen Set Pendopo - countertop & green marble backsplash" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/pendopo-3.jpg" alt="Kitchen Set Pendopo - upper cabinet & LED ceiling" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/pendopo-4.jpg" alt="Kitchen Set Pendopo - shelf with decor" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kitchen Set</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kitchen Set Pendopo · Ibu Devi</h3>
+          <div class="pc-meta">Malang · L-Shape 3.6m</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="wardrobe">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/danar-1.jpg" alt="Wardrobe Pak Danar - full view dengan meja rias" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/danar-2.jpg" alt="Wardrobe Pak Danar - sliding rack & meja rias kayu" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/danar-3.jpg" alt="Wardrobe Pak Danar - sliding door terbuka" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/danar-4.jpg" alt="Wardrobe Pak Danar - panel sliding tertutup" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Wardrobe</span>
+        </div>
+        <div class="pc-body">
+          <h3>Wardrobe Pak Danar · Sliding + Meja Rias</h3>
+          <div class="pc-meta">Situbondo · Sliding door + sliding rack</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="wardrobe">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/winda-1.jpg" alt="Lemari Pakaian Kak Winda - semua pintu terbuka, tampak rak dalam dengan accent lighting" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/winda-2.jpg" alt="Lemari Pakaian Kak Winda - tampak depan tertutup, finish soft grey + display niche LED" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/winda-3.jpg" alt="Lemari Pakaian Kak Winda - detail rak hanger + drawer + sliding accessory rack" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Wardrobe Built-in</span>
+        </div>
+        <div class="pc-body">
+          <h3>Lemari Pakaian Kak Winda · Built-in floor-to-ceiling</h3>
+          <div class="pc-meta">Surabaya · Soft grey finish + display niche LED + sliding accessory rack</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="kitchen">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/indri-1.jpg" alt="Kitchen Set Ibu Indri - U-shape full view" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-2.jpg" alt="Kitchen Set Ibu Indri - corner cabinet" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-3.jpg" alt="Kitchen Set Ibu Indri - dining adjacent" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-4.jpg" alt="Kitchen Set Ibu Indri - upper cabinet & sink" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-5.jpg" alt="Kitchen Set Ibu Indri - cutlery drawer detail" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-6.jpg" alt="Kitchen Set Ibu Indri - storage drawer detail" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+              <button data-i="4" aria-label="Foto 5"></button>
+              <button data-i="5" aria-label="Foto 6"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kitchen Set</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kitchen Set Ibu Indri · U-Shape</h3>
+          <div class="pc-meta">Besuki · Klasik putih + gold</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="kitchen">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/atika-1.jpg" alt="Kitchen Set Kak Atika - L-shape full view dengan fluted wall sage green + cabinet kayu natural" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-5.jpg" alt="Kitchen Set Kak Atika - tampak depan tertutup, sage green clean dengan ventilasi" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-3.jpg" alt="Kitchen Set Kak Atika - storage bawah terbuka, gas + drawer + niche dispenser" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-6.jpg" alt="Kitchen Set Kak Atika - sisi sink dengan kulkas built-in" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-4.jpg" alt="Kitchen Set Kak Atika - detail rak piring + sink dengan keran hitam matte" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-2.jpg" alt="Kitchen Set Kak Atika - detail tall cabinet pull-out rack + niche air fryer" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+              <button data-i="4" aria-label="Foto 5"></button>
+              <button data-i="5" aria-label="Foto 6"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kitchen Set</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kitchen Set Kak Atika · Sage green + kayu natural</h3>
+          <div class="pc-meta">Surabaya · L-shape kompak + fluted wall sage + niche air fryer + pull-out rack</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="kitchen">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/ferlinda-3.jpg" alt="Kitchen Set Ibu Ferlinda - I-shape full view, kayu natural + putih dengan marble backsplash" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/ferlinda-2.jpg" alt="Kitchen Set Ibu Ferlinda - close-up upper cabinet dengan LED strip warm + niche kayu natural" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/ferlinda-4.jpg" alt="Kitchen Set Ibu Ferlinda - detail marble countertop + drawer kayu natural recessed handle" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/ferlinda-1.jpg" alt="Kitchen Set Ibu Ferlinda - perspektif rendah ke gas dengan ceiling kayu + LED cove + marble backsplash" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kitchen Set</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kitchen Set Ibu Ferlinda · Scandinavian warm</h3>
+          <div class="pc-meta">Situbondo · I-shape + kayu natural + marble backsplash + LED cove warm</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="kitchen">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/erika-3.jpg" alt="Kitchen Set Ibu Erika - I-shape full view, dark walnut + grey matte + marble backsplash dramatic" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erika-1.jpg" alt="Kitchen Set Ibu Erika - sisi sink dengan kulkas built-in + marble splash + LED warm under cabinet" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erika-2.jpg" alt="Kitchen Set Ibu Erika - perspektif sisi gas + jendela kayu solid + tall cabinet grey matte" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erika-4.jpg" alt="Kitchen Set Ibu Erika - detail sink hitam matte + keran black + marble splash + power outlet hitam" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kitchen Set</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kitchen Set Ibu Erika · Elegant modern dark</h3>
+          <div class="pc-meta">Situbondo · I-shape dark walnut + grey matte + marble dramatic + black hardware</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="kitchen">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/bayu-1.jpg" alt="Kitchen Set Kak Bayu - U-shape walnut + putih dengan calacatta backsplash + storage organizer terbuka" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/bayu-4.jpg" alt="Kitchen Set Kak Bayu - perspektif tampak depan walnut + calacatta + breakfast bar fluted" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/bayu-2.jpg" alt="Kitchen Set Kak Bayu - detail breakfast bar marble calacatta + stool kayu + label COPI/TEH/GULA" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/bayu-3.jpg" alt="Kitchen Set Kak Bayu - small kitchen L-shape dengan breakfast bar fluted + pendant copper" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kitchen Set</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kitchen Set Kak Bayu · Walnut + calacatta U-shape</h3>
+          <div class="pc-meta">Jember · Walnut + putih + marble calacatta + breakfast bar fluted + smart storage</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="living">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/andi-1.jpg" alt="Living Room Pak Andi - frontal view sofa abu + TV blue marble backdrop + bookshelf walnut symmetric" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/andi-4.jpg" alt="Living Room Pak Andi - perspektif dari window, parquet herringbone + sofa modular" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/andi-2.jpg" alt="Living Room Pak Andi - sisi swivel chair + bookshelf walnut + TV blue marble" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/andi-3.jpg" alt="Living Room Pak Andi - perspektif balkon dengan sliding glass door + reading chair" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Living Room</span>
+        </div>
+        <div class="pc-body">
+          <h3>Living Room Pak Andi · Modern walnut + blue marble</h3>
+          <div class="pc-meta">Jakarta · TV blue marble backdrop + bookshelf walnut symmetric + parquet herringbone</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="living">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/lukman-1.jpg" alt="IN House Pak Lukman - living room double height dengan onyx feature wall + chandelier crystal" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-2.jpg" alt="IN House Pak Lukman - chandelier crystal grand + onyx wall + railing besi tempa" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-3.jpg" alt="IN House Pak Lukman - sofa boucle cream + bookshelf gold trim + view garden" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-4.jpg" alt="IN House Pak Lukman - sitting area dengan marble book-match + ring chandelier gold" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-5.jpg" alt="IN House Pak Lukman - master bedroom dengan marble headboard + sconces gold" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+              <button data-i="4" aria-label="Foto 5"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Living Room</span>
+        </div>
+        <div class="pc-body">
+          <h3>IN House Pak Lukman · Glam classic double height</h3>
+          <div class="pc-meta">Besuki · Onyx feature wall + chandelier crystal + gold trim + marble book-match</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="bedroom">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/devi-1.jpg" alt="Kamar Ibu Devi - headboard upholstered cream dengan grid panel teal + walnut" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/devi-2.jpg" alt="Kamar Ibu Devi - detail panel headboard dengan pendant lamp gold" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/devi-3.jpg" alt="Kamar Ibu Devi - tampak depan tempat tidur dengan side table walnut" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/devi-4.jpg" alt="Kamar Ibu Devi - meja rias custom dengan wardrobe walnut + cove lighting" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kamar Tidur Utama</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kamar Ibu Devi · Hangat kontemporer teal + walnut</h3>
+          <div class="pc-meta">Malang · Headboard upholstered + grid panel + meja rias custom</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="bedroom">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/elfira-1.jpg" alt="Kamar Kak Elfira - wardrobe putih + working area dengan rak panel kayu + cove lighting" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/elfira-2.jpg" alt="Kamar Kak Elfira - tempat tidur + headboard cove lighting + nightstand walnut" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/elfira-3.jpg" alt="Kamar Kak Elfira - area belajar anak dengan meja walnut floating + lantai vinyl kayu" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kamar + Working Area</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kamar Kak Elfira · Multifungsi sempit jadi lega</h3>
+          <div class="pc-meta">Situbondo · Wardrobe + working area + ruang main anak dalam 1 kamar</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="bedroom">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/indri-bed-1.jpg" alt="Kamar Utama Ibu Indri - wardrobe LED + TV marble + tempat tidur classic" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-bed-2.jpg" alt="Kamar Utama Ibu Indri - headboard velvet + marble accent + wall sconce gold" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-bed-3.jpg" alt="Kamar Utama Ibu Indri - balkon wrought iron + ceiling decoration + fluted wall walnut" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-bed-4.jpg" alt="Kamar Utama Ibu Indri - detail wardrobe panel akrilik LED + handle gold + marble TV backdrop" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kamar Utama Classic</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kamar Utama Ibu Indri · Classic modern hangat & mewah</h3>
+          <div class="pc-meta">Situbondo · Wardrobe panel akrilik LED + marble TV backdrop + headboard velvet</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="bedroom">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/indri-anak-1.jpg" alt="Kamar Anak Ibu Indri - wide view tempat tidur + headboard panel + meja belajar + sliding door pink classic" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-anak-4.jpg" alt="Kamar Anak Ibu Indri - tempat tidur dengan boucle pink chair + cermin floor-to-ceiling pink classic" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-anak-5.jpg" alt="Kamar Anak Ibu Indri - close-up headboard fluted kayu + LED warm + cove ceiling decoration" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-anak-3.jpg" alt="Kamar Anak Ibu Indri - sisi meja belajar dengan wardrobe putih handle gold + open shelf" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-anak-2.jpg" alt="Kamar Anak Ibu Indri - detail sliding door pink classic + wardrobe putih handle gold" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+              <button data-i="4" aria-label="Foto 5"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Bedroom</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kamar Anak Ibu Indri · Classic pink anak perempuan</h3>
+          <div class="pc-meta">Situbondo · Sliding door pink + wardrobe putih handle gold + meja belajar + boucle chair</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="bedroom">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/lukman-1.jpg" alt="Kamar Anak Pak Lukman - wide view tempat tidur biru + wallpaper rocket + wardrobe putih + meja belajar" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-4.jpg" alt="Kamar Anak Pak Lukman - perspektif dari pintu, mural rocket + wardrobe + meja belajar bunny chair" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-3.jpg" alt="Kamar Anak Pak Lukman - tempat tidur dengan storage drawer dot pattern terbuka, multi storage" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-5.jpg" alt="Kamar Anak Pak Lukman - close-up wardrobe putih + display niche LED + meja belajar built-in" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-2.jpg" alt="Kamar Anak Pak Lukman - detail meja belajar + drawer terbuka + bunny chair" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+              <button data-i="4" aria-label="Foto 5"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Kamar Anak</span>
+        </div>
+        <div class="pc-body">
+          <h3>Kamar Anak Pak Lukman · Tema rocket biru ceria</h3>
+          <div class="pc-meta">Situbondo · Mural rocket + tempat tidur storage drawer + wardrobe putih + meja belajar built-in</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/indri-ext-1.jpg" alt="In House Ibu Indri - fasad depan simetris" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-ext-2.jpg" alt="In House Ibu Indri - tampak perspektif kanan" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-ext-3.jpg" alt="In House Ibu Indri - tampak perspektif kiri dengan pagar wrought iron" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>In House Ibu Indri · Klasik 2 lantai</h3>
+          <div class="pc-meta">Situbondo · Fasad putih + balkon wrought iron</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/sigit-1.jpg" alt="SL House Pak Sigit - perspektif kanan dengan carport" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/sigit-2.jpg" alt="SL House Pak Sigit - tampak depan vertical louvre kayu" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/sigit-3.jpg" alt="SL House Pak Sigit - perspektif kiri dengan rooftop pergola" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>SL House Pak Sigit · Tropical modern 2 lantai</h3>
+          <div class="pc-meta">Situbondo · Vertical louvre + atap pelana</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/rio-1.jpg" alt="Rumah Pak Rio Prayogo - tampak depan simetris dengan canopy kaca" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/rio-2.jpg" alt="Rumah Pak Rio Prayogo - perspektif kanan dengan carport" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/rio-3.jpg" alt="Rumah Pak Rio Prayogo - perspektif kiri" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>Rumah Pak Rio Prayogo · Modern tropis 2 lantai</h3>
+          <div class="pc-meta">Jakarta · Atap limasan + canopy kaca + vertical louvre</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/erlisa-1.jpg" alt="Rumah Ibu Erlisa - tampak depan simetris flat roof + concrete finish" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erlisa-2.jpg" alt="Rumah Ibu Erlisa - perspektif kanan louvre kayu" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erlisa-3.jpg" alt="Rumah Ibu Erlisa - perspektif kiri detail door panel kayu" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>Rumah Ibu Erlisa · Kontemporer concrete + wood</h3>
+          <div class="pc-meta">Jember · Flat roof + louvre kayu + door panel custom</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/winata-1.jpg" alt="Rumah Pak Winata - perspektif sudut dengan louvre kayu vertikal" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/winata-2.jpg" alt="Rumah Pak Winata - tampak depan simetris dengan travertine accent" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>Rumah Pak Winata · Tropis kontemporer louvre kayu</h3>
+          <div class="pc-meta">Sidoarjo · Concrete frame + travertine accent + pagar louvre</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/david-1.jpg" alt="Rumah Pak David - perspektif sudut neo classic dengan pagar besi tempa" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/david-2.jpg" alt="Rumah Pak David - tampak depan simetris atap mansard" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/david-3.jpg" alt="Rumah Pak David - detail entrance pintu biru signature" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>Rumah Pak David · Neo classic dengan pintu biru signature</h3>
+          <div class="pc-meta">Pandaan · Atap mansard + ornamen besi tempa + arched window</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/billah-1.jpg" alt="Billah House - tampak depan simetris classic minimalis dengan portico" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/billah-2.jpg" alt="Billah House - perspektif sudut dengan roster putih dekoratif" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/billah-3.jpg" alt="Billah House - detail samping roster pattern + landscape" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>Billah House · Classic minimalis 1 lantai</h3>
+          <div class="pc-meta">Situbondo · Portico simetris + roster dekoratif + black trim</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/fanji-1.jpg" alt="Fanji House - tampak depan double gable putih dengan rolling door dua warna kuning + maroon" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/fanji-2.jpg" alt="Fanji House - tampak frontal dengan teras pagar besi + jendela kayu solid" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/fanji-3.jpg" alt="Fanji House - perspektif sudut dengan double gable putih + carport" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>Fanji House · Double gable scandinavian putih</h3>
+          <div class="pc-meta">Situbondo · Atap pelana ganda + rolling door dua warna + jendela kayu solid</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/adhim-1.jpg" alt="AE House Pak Adhim - tampak depan night render dengan warm landscape lighting + reflektif jalan basah" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/adhim-3.jpg" alt="AE House Pak Adhim - tampak depan dramatic dengan moody overcast sky" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/adhim-5.jpg" alt="AE House Pak Adhim - daytime full view dengan tropical landscape + driveway" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/adhim-4.jpg" alt="AE House Pak Adhim - twilight dengan strip LED carport + cloudy sky" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/adhim-2.jpg" alt="AE House Pak Adhim - perspektif sudut samping dengan orang berpayung + suasana hujan" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+              <button data-i="4" aria-label="Foto 5"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>AE House Pak Adhim · Modern flat roof tropical</h3>
+          <div class="pc-meta">Situbondo · Atap datar + batu alam textured + slat kayu + carport LED + lansekap tropis</div>
+        </div>
+      </article>
+      <article class="portf-card" data-cat="eksterior">
+        <div class="pc-photo">
+          <div class="pc-slider" data-slider>
+            <div class="pc-slide active"><img src="assets/portfolio/asyheri-1.jpg" alt="Rumah Pak Asyheri - teras dengan vertical wood cladding + cantilever overhang + cactus planter" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/asyheri-3.jpg" alt="Rumah Pak Asyheri - rain perspektif folding glass door full open + atap limasan tropis" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/asyheri-4.jpg" alt="Rumah Pak Asyheri - planter pampas grass + vertical wood + cantilever pergola" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/asyheri-2.jpg" alt="Rumah Pak Asyheri - night render dengan moon + uplighter pagar + atap limasan" loading="lazy" /></div>
+            <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
+            <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
+            <div class="pc-dots">
+              <button class="active" data-i="0" aria-label="Foto 1"></button>
+              <button data-i="1" aria-label="Foto 2"></button>
+              <button data-i="2" aria-label="Foto 3"></button>
+              <button data-i="3" aria-label="Foto 4"></button>
+            </div>
+          </div>
+          <span class="pc-tag">Fasad Rumah</span>
+        </div>
+        <div class="pc-body">
+          <h3>Rumah Pak Asyheri · Tropical mid-century</h3>
+          <div class="pc-meta">Situbondo · Atap limasan + cantilever pergola + vertical wood + folding glass door + planter</div>
+        </div>
+      </article>
+      <article class="portf-card real" data-cat="interior" data-photos='["assets/portfolio/great-1.jpg","assets/portfolio/great-2.jpg","assets/portfolio/great-3.jpg","assets/portfolio/great-4.jpg","assets/portfolio/great-5.jpg"]'>
+        <div class="pc-photo">
+          <img src="assets/portfolio/great-1.jpg" alt="Great Studio Situbondo" loading="lazy" />
+          <span class="pc-tag">Interior Komersial</span>
+          <button class="pc-nav prev" aria-label="Foto sebelumnya">‹</button>
+          <button class="pc-nav next" aria-label="Foto berikutnya">›</button>
+          <div class="pc-dots"></div>
+        </div>
+        <div class="pc-body">
+          <h3>Great Studio · Toko seserahan</h3>
+          <div class="pc-meta">Situbondo · Arch + niche LED</div>
+        </div>
+      </article>
+    </div>
+    <div class="portf-pagination" id="portf-pagination" aria-label="Halaman portfolio"></div>
+  </div>
+</section>
+
+<!-- 07: ESTIMASI BIAYA -->
+<section class="section" id="estimasi">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Hitung perkiraan biaya — sebelum konsultasi.</h2>
+        <p class="sub">Pilih ruangan, pilih sub-paket, masukkan ukuran ruanganmu. Estimasi muncul otomatis. Bukan harga final — angka pasti diberikan setelah survei lokasi.</p>
+      </div>
+    </div>
+
+    <div class="est-cats">
+      <button class="est-cat active" data-cat="kitchen">
+        <span class="est-cat-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11h18v10H3zM5 11V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6M9 16h6"/></svg>
+        </span>
+        Kitchen Set
+      </button>
+      <button class="est-cat" data-cat="wardrobe">
+        <span class="est-cat-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M9 11h.01M15 11h.01"/></svg>
+        </span>
+        Wardrobe
+      </button>
+      <button class="est-cat" data-cat="backdrop">
+        <span class="est-cat-ico">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M3 9h18M8 4v14M16 4v14"/></svg>
+        </span>
+        Backdrop
+      </button>
+    </div>
+
+    <div class="est-card">
+      <div class="est-form">
+        <div class="est-photo">
+          <div class="est-photo-inner" id="est-photo">
+            <div class="est-photo-ph">Foto contoh tampilan paket akan tampil di sini</div>
+          </div>
+        </div>
+
+        <div class="est-controls">
+          <div class="est-field" id="est-components-field">
+            <label>Komponen yang dibutuhkan</label>
+            <div class="est-components" id="est-components"></div>
+          </div>
+
+          <div class="est-field">
+            <label>Ukuran ruanganmu <span class="est-unit-lbl" id="est-unit-lbl">(meter linear)</span></label>
+            <div class="est-input-wrap">
+              <input type="number" id="est-size" min="1" max="20" step="0.1" value="3" class="est-input" />
+              <span class="est-input-unit" id="est-input-unit">m'</span>
+            </div>
+            <div class="est-presets" id="est-presets"></div>
+            <p class="est-hint" id="est-hint">Ukur sepanjang dinding tempat kabinet akan dipasang.</p>
+          </div>
+
+          <div class="est-field" id="est-width-field" style="display:none">
+            <label>Lebar kabinet TV <span class="est-unit-lbl">(meter linear)</span></label>
+            <div class="est-input-wrap">
+              <input type="number" id="est-width" min="0.5" max="6" step="0.1" value="1.6" class="est-input" />
+              <span class="est-input-unit">m'</span>
+            </div>
+            <div class="est-presets" id="est-width-presets"></div>
+            <p class="est-hint">Ukur lebar kabinet TV (gantung atau duduk) sepanjang dinding.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="est-result">
+        <div class="est-r-label">Estimasi biaya</div>
+        <div class="est-r-amount">
+          <span class="prefix">Rp</span>
+          <span id="est-min">25</span>
+          <span class="sep">–</span>
+          <span id="est-max">38</span>
+          <span class="suffix">jt</span>
+        </div>
+        <div class="est-r-detail" id="est-r-detail">Kitchen Set · L-Shape · 3,6 m'</div>
+        <div class="est-r-bd">
+          <div><span>Estimasi terendah</span><strong>Rp <span id="est-min-full">25.200.000</span></strong></div>
+          <div><span>Estimasi tertinggi</span><strong>Rp <span id="est-max-full">37.800.000</span></strong></div>
+          <div><span>Lingkup paket</span><strong id="est-scope">Kabinet + finishing + hardware</strong></div>
+        </div>
+        <a href="https://whatsform.com/v5mrrk" class="btn btn-primary est-cta">
+          Lanjut Konsultasi via WhatsApp →
+        </a>
+        <p class="est-r-note">Estimasi sudah termasuk material, tenaga, dan instalasi. Belum termasuk pajak &amp; transport luar kota (50+ km dari Situbondo).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08: TIM & WORKSHOP -->
+<section class="section section-alt" id="tim">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Tim Moona ada wujudnya — datang &amp; lihat sendiri.</h2>
+        <p class="sub">Workshop kami di Situbondo terbuka untuk klien. Mau ngobrol langsung dengan tim arsitek atau lihat proses produksi furniture? Silakan mampir.</p>
+      </div>
+      <a href="https://whatsform.com/v5mrrk" class="more">Atur kunjungan →</a>
+    </div>
+
+    <div class="tim-layout">
+      <div class="tim-photo">
+        <div class="tim-slider" id="tim-slider">
+          <div class="tim-slide active"><img src="assets/tim/workshop-1.jpg" alt="Workshop Moona - tukang ukur material" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+          <div class="tim-slide"><img src="assets/tim/workshop-2.jpg" alt="Survei lokasi bersama klien" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+          <div class="tim-slide"><img src="assets/tim/workshop-3.jpg" alt="Gambar kerja kitchen set Moona" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+          <div class="tim-slide"><img src="assets/tim/workshop-4.jpg" alt="Finishing fasad rumah" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+          <div class="tim-slide"><img src="assets/tim/workshop-5.jpg" alt="Tim eksekusi di workshop" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+        </div>
+        <button class="tim-arrow tim-prev" id="tim-prev" aria-label="Sebelumnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button class="tim-arrow tim-next" id="tim-next" aria-label="Berikutnya">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+        <div class="tim-dots" id="tim-dots"></div>
+      </div>
+
+      <div class="tim-content">
+        <div class="tim-stats">
+          <div><strong>2018</strong><span>Berdiri di Situbondo</span></div>
+          <div><strong>100+</strong><span>Proyek selesai</span></div>
+          <div><strong>4</strong><span>Kota dilayani</span></div>
+        </div>
+
+        <div class="tim-people">
+          <div class="tp-card">
+            <div class="tp-avatar"><img src="assets/tim/team-4.jpg" alt="Fahmi Zulfikar Hamdan" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div>
+              <div class="tp-name">Fahmi Zulfikar Hamdan, S.Ars.</div>
+              <div class="tp-role">Principal Architect</div>
+            </div>
+          </div>
+          <div class="tp-card">
+            <div class="tp-avatar"><img src="assets/tim/team-2.jpg" alt="Antina Nuliantika" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div>
+              <div class="tp-name">Antina Nuliantika, S.Ars.</div>
+              <div class="tp-role">Project Manager</div>
+            </div>
+          </div>
+          <div class="tp-card">
+            <div class="tp-avatar"><img src="assets/tim/team-5.jpg" alt="Elfira Kusuwa Wardani" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div>
+              <div class="tp-name">Elfira Kusuwa Wardani, S.Ars.</div>
+              <div class="tp-role">Account Executive</div>
+            </div>
+          </div>
+          <div class="tp-card">
+            <div class="tp-avatar"><img src="assets/tim/team-3.jpg" alt="Darma Anggun Saputra" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div>
+              <div class="tp-name">Darma Anggun Saputra, S.I.Kom.</div>
+              <div class="tp-role">Workshop Manager</div>
+            </div>
+          </div>
+          <div class="tp-card">
+            <div class="tp-avatar"><img src="assets/tim/team-1.jpg" alt="Pak Iman Nur" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div>
+              <div class="tp-name">Pak Iman Nur</div>
+              <div class="tp-role">Workshop · Eksekusi</div>
+            </div>
+          </div>
+          <div class="tp-card">
+            <div class="tp-avatar"><img src="assets/tim/team-6.jpg" alt="Pak Sunaryadi" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div>
+              <div class="tp-name">Pak Sunaryadi</div>
+              <div class="tp-role">Workshop · Eksekusi</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tim-addr">
+          <div class="ta-ico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <strong>Workshop &amp; Office Moona</strong>
+            <span>Situbondo: Jl. Tembus Baru, Sumber Kolak, Panarukan · Malang: Jl. Raya Gondowangi, Wagir · Senin–Sabtu 08.00–17.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09: FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Pertanyaan yang sering ditanyakan keluarga muda.</h2>
+        <p class="sub">Jawaban langsung — tanpa basa-basi marketing.</p>
+      </div>
+      <a href="https://whatsform.com/v5mrrk" class="more">Tanya langsung →</a>
+    </div>
+
+    <div class="faq-grid">
+      <details class="faq-item" open>
+        <summary>
+          <span>Berapa minimum budget untuk pakai jasa Moona?</span>
+          <span class="faq-ico"></span>
+        </summary>
+        <div class="faq-body">
+          <p>Untuk furniture custom (kitchen set / wardrobe), proyek terkecil kami pernah Rp 18 juta. Untuk renovasi interior rumah, biasanya mulai Rp 60 juta untuk tipe 36. Tidak ada minimum baku — silakan konsultasi dulu, gratis.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>Bagaimana kalau di tengah jalan biaya bengkak?</span>
+          <span class="faq-ico"></span>
+        </summary>
+        <div class="faq-body">
+          <p>Tidak akan. Setelah desain disetujui dan kontrak ditandatangani, biaya lock. Kalau ada perubahan dari pihak kami (kesalahan ukur, material salah), itu tanggungan kami. Yang bisa nambah hanya kalau kamu yang minta tambahan/perubahan di tengah jalan — itupun di-quote dulu sebelum dikerjakan.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>Saya di luar Situbondo, masih bisa dilayani?</span>
+          <span class="faq-ico"></span>
+        </summary>
+        <div class="faq-body">
+          <p>Bisa. Kami melayani area Tapal Kuda — Situbondo, Bondowoso, Jember, Banyuwangi, Probolinggo. Untuk lokasi 50+ km dari workshop kami di Situbondo, ada tambahan biaya transport (akan dijelaskan saat survei).</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>Berapa lama proses dari konsultasi sampai selesai?</span>
+          <span class="faq-ico"></span>
+        </summary>
+        <div class="faq-body">
+          <p>Furniture custom: 2–3 minggu. Renovasi interior tipe 36/45: 3–4 minggu. Tipe 60+: 4–6 minggu. Hari pertama konsultasi sampai serah kunci, lengkap. Update progress dikirim mingguan via WhatsApp.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>Ada garansi setelah serah kunci?</span>
+          <span class="faq-ico"></span>
+        </summary>
+        <div class="faq-body">
+          <p>Ya. Garansi pengerjaan 1 tahun untuk semua furniture &amp; instalasi. Kalau ada masalah (engsel kendor, finishing pecah, dll. yang bukan akibat pemakaian abnormal), kami perbaiki gratis.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>Sistem pembayarannya gimana?</span>
+          <span class="faq-ico"></span>
+        </summary>
+        <div class="faq-body">
+          <p>Termin 3x: 30% setelah desain disetujui (mulai produksi), 50% saat material masuk lokasi, 20% setelah serah kunci &amp; QC bareng klien. Tidak ada DP sebelum desain selesai — kamu lihat dulu hasilnya, baru bayar.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>Saya cuma punya Pinterest, belum punya konsep jelas. Bisa?</span>
+          <span class="faq-ico"></span>
+        </summary>
+        <div class="faq-body">
+          <p>Justru itu yang paling sering. Bawa saja screenshot/link referensi, kami bantu translate ke desain yang realistis sesuai luasan rumah dan budget. Tim arsitek akan kasih saran apa yang bisa direplikasi 1:1, apa yang perlu disesuaikan.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>
+          <span>Bedanya Moona dengan kontraktor biasa apa?</span>
+          <span class="faq-ico"></span>
+        </summary>
+        <div class="faq-body">
+          <p>Kontraktor biasa: kamu kasih konsep, mereka eksekusi. Moona: tim arsitek bersertifikat IAI yang desain, workshop sendiri yang produksi, tim eksekusi tetap (bukan subkon). Satu pintu — tidak ada saling lempar tanggung jawab kalau ada masalah.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 10: CTA KONSULTASI moved to right before footer -->
+
+<!-- 11: MATERIAL & GARANSI -->
+<section class="section" id="material">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Material yang kami pakai — dan yang tidak.</h2>
+        <p class="sub">Transparan soal kualitas: kami sebut merk, sumber, dan grade-nya. Tidak ada "pokoknya bagus, Bu" tanpa bukti.</p>
+      </div>
+    </div>
+
+    <div class="mat-grid">
+      <div class="mat-card">
+        <div class="mat-photo"><img src="assets/material/plywood.jpg" alt="Plywood multipleks - sample stack di workshop" loading="lazy" /></div>
+        <div class="mat-body">
+          <div class="mat-tag">Material kayu</div>
+          <h3>Plywood lokal grade A &amp; HMR Indo</h3>
+          <p>Untuk box furniture &amp; struktur. Tahan lembap, anti rayap (treated). HMR untuk area basah seperti kitchen set bawah sink.</p>
+          <ul class="mat-list">
+            <li>Plywood Wijaya / Sumber Subur 18mm</li>
+            <li>HMR (High Moisture Resistance) untuk dapur</li>
+            <li>MDF only kalau klien minta finishing duco</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-photo"><img src="assets/material/hpl.jpg" alt="Sample HPL Taco - kayu, putih, magenta, kuning, biru" loading="lazy" /></div>
+        <div class="mat-body">
+          <div class="mat-tag">Finishing</div>
+          <h3>HPL Taco &amp; setara</h3>
+          <p>HPL pilihan utama (anti gores, mudah dibersihkan, 100+ motif). Duco PU untuk yang mau finishing solid color premium.</p>
+          <ul class="mat-list">
+            <li>HPL Taco (>200 motif tersedia)</li>
+            <li>HPL setara grade premium untuk meja makan</li>
+            <li>Cat duco PU water-based (low odor)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mat-card">
+        <div class="mat-photo"><img src="assets/material/hardware-taco.jpg" alt="Engsel soft-close Taco Hardware - close-up" loading="lazy" /></div>
+        <div class="mat-body">
+          <div class="mat-tag">Hardware</div>
+          <h3>Hardware Taco &amp; Hubben</h3>
+          <p>Engsel &amp; rel laci pakai brand yang ada warranty pabrikan. Kunci wardrobe pakai Yale / Solex. Bukan hardware OEM tanpa merk.</p>
+          <ul class="mat-list">
+            <li>Engsel soft-close Taco / Hubben (garansi pabrikan)</li>
+            <li>Rel laci undermount Taco / Hubben</li>
+            <li>Handle &amp; knob brand SUS304</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="warranty-card">
+      <div class="wc-ico">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6l9-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      </div>
+      <div class="wc-content">
+        <h3>Garansi Pengerjaan 1 Tahun</h3>
+        <p>Engsel kendor, finishing pecah, sambungan retak, atau cacat produksi lainnya — kami perbaiki gratis selama 1 tahun pasca-handover. Klaim cukup via WhatsApp, tim datang dalam 3 hari kerja.</p>
+      </div>
+      <div class="wc-meta">
+        <div><strong>1 thn</strong><span>Pengerjaan Moona</span></div>
+        <div><strong>5 thn</strong><span>Hardware Taco/Hubben</span></div>
+        <div><strong>3 hari</strong><span>Respons klaim</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12: LIPUTAN / TRUST -->
+<section class="section section-alt" id="liputan">
+  <div class="wrap">
+    <div class="trust-head">
+      <span class="eyebrow">DIPERCAYA &amp; DILIPUT</span>
+      <h2>100+ keluarga di Jawa Timur sudah memilih Moona.</h2>
+    </div>
+
+    <div class="trust-logos">
+      <div class="tl-item"><span>Radar Banyuwangi</span></div>
+      <div class="tl-item"><span>Jawa Pos Radar Jember</span></div>
+      <div class="tl-item"><span>Memo Timur</span></div>
+      <div class="tl-item"><span>Situbondo Today</span></div>
+      <div class="tl-item"><span>Jatim Times</span></div>
+    </div>
+
+    <div class="trust-stats" style="display:none">
+      <div class="ts-item">
+        <div class="ts-num">100+</div>
+        <div class="ts-label">Proyek selesai</div>
+        <div class="ts-sub">2018 – sekarang</div>
+      </div>
+      <div class="ts-item">
+        <div class="ts-num">4 kota</div>
+        <div class="ts-label">Area Jawa Timur</div>
+        <div class="ts-sub">Situbondo · Bondowoso · Jember · Banyuwangi · Probolinggo</div>
+      </div>
+      <div class="ts-item">
+        <div class="ts-num">28 hari</div>
+        <div class="ts-label">Rata-rata pengerjaan</div>
+        <div class="ts-sub">Dari konsultasi sampai serah kunci</div>
+      </div>
+      <div class="ts-item">
+        <div class="ts-num">~0</div>
+        <div class="ts-label">Cost overrun</div>
+        <div class="ts-sub">Biaya pasti dari kontrak</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13: TESTIMONI -->
+<section class="section section-alt" id="testimoni">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Cerita keluarga yang sudah pulang ke rumah impiannya.</h2>
+        <p class="sub">100+ keluarga di Jawa Timur. Cerita & hasil aslinya — apa adanya, tanpa skrip.</p>
+      </div>
+      <a href="#" class="more">Lihat semua →</a>
+    </div>
+
+    <div class="reviews-slider-wrap">
+      <button class="rv-arrow rv-prev" id="rv-prev" aria-label="Sebelumnya">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="reviews-viewport" id="reviews-viewport">
+        <div class="reviews-track" id="reviews-grid"></div>
+      </div>
+      <button class="rv-arrow rv-next" id="rv-next" aria-label="Berikutnya">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+    <div class="reviews-dots" id="reviews-dots"></div>
+  </div>
+</section>
+
+<!-- 10: CTA KONSULTASI -->
+<section class="section cta-section">
+  <div class="wrap">
+    <div class="cta-card">
+      <div class="cta-bg"></div>
+      <div class="cta-content">
+        <span class="eyebrow">KONSULTASI GRATIS · TIM ARSITEK DATANG KE LOKASI</span>
+        <h2>Siap mewujudkan rumah impian tanpa drama?</h2>
+        <p>Cerita konsep, kebutuhan, dan budget kamu lewat WhatsApp. Tim arsitek Moona akan jadwalkan survei lokasi gratis dalam 24 jam.</p>
+        <div class="cta-actions">
+          <a href="https://whatsform.com/v5mrrk" class="btn btn-cta-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
+            Tanya Harga via WhatsApp
+          </a>
+          <a href="#estimasi" class="btn btn-cta-ghost">Hitung Estimasi Dulu →</a>
+        </div>
+        <div class="cta-trust">
+          <span>✓ Konsultasi gratis</span>
+          <span>✓ Tanpa biaya transport</span>
+          <span>✓ Respons &lt; 24 jam</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14: FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <a href="#" class="logo" style="display:inline-block;margin-bottom:18px;" aria-label="Moona Architect"><img src="assets/moona-logo.png" alt="Moona Architect" style="height:36px;width:auto;display:block;filter:brightness(0) invert(1);" /></a>
+        <p class="ft-tag">Masa depan yang cerah,<br>dimulai dari rumah yang tenang.</p>
+        <p class="ft-desc">Studio arsitek + workshop furniture untuk keluarga muda di Jawa Timur. Berdiri 2018 di Situbondo.</p>
+        <div class="ft-social">
+          <a href="https://whatsform.com/v5mrrk" aria-label="WhatsApp" class="ft-soc">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
+          </a>
+          <a href="https://www.instagram.com/moona_arch/" target="_blank" rel="noopener" aria-label="Instagram" class="ft-soc">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@moona__architect" target="_blank" rel="noopener" aria-label="TikTok" class="ft-soc">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.3a4.8 4.8 0 0 1-3-1.7 4.8 4.8 0 0 1-1-2.6h-3.4v13.5a2.7 2.7 0 0 1-4.9 1.5 2.7 2.7 0 0 1 3.6-3.6V9.9a6 6 0 1 0 4.6 5.8V8.8a8.2 8.2 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-.6-.4z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h4>Layanan</h4>
+        <a href="#layanan">Interior Residensial</a>
+        <a href="#layanan">Custom Furniture</a>
+        <a href="#layanan">Kitchen Set</a>
+        <a href="#layanan">Wardrobe</a>
+        <a href="#layanan">Living Room</a>
+      </div>
+
+      <div class="ft-col">
+        <h4>Perusahaan</h4>
+        <a href="#mengapa">Mengapa Moona</a>
+        <a href="#proses">Proses Kerja</a>
+        <a href="#tim">Tim &amp; Workshop</a>
+        <a href="#portofolio">Portfolio</a>
+        <a href="#faq">FAQ</a>
+      </div>
+
+      <div class="ft-col ft-contact">
+        <h4>Hubungi Kami</h4>
+        <div class="ft-ci">
+          <span class="ft-ci-l">WhatsApp</span>
+          <a href="https://whatsform.com/v5mrrk">+62 823-3669-9007</a>
+        </div>
+        <div class="ft-ci">
+          <span class="ft-ci-l">Email</span>
+          <a href="mailto:hi.moonaarchitect@gmail.com">hi.moonaarchitect@gmail.com</a>
+        </div>
+        <div class="ft-ci">
+          <span class="ft-ci-l">Office Situbondo</span>
+          <a href="https://maps.app.goo.gl/Civ7d7GN1VoD3hoq8" target="_blank" rel="noopener">Jl. Tembus Baru, Sumber Kolak,<br>Panarukan — Situbondo</a>
+        </div>
+        <div class="ft-ci">
+          <span class="ft-ci-l">Office Malang</span>
+          <a href="https://maps.app.goo.gl/9Ux11D8Qz1edAzhb7" target="_blank" rel="noopener">Jl. Raya Gondowangi,<br>Wagir — Malang</a>
+        </div>
+        <div class="ft-ci">
+          <span class="ft-ci-l">Jam buka</span>
+          <span>Senin–Sabtu · 08.00–17.00 WIB</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ft-bottom">
+      <span>© 2025 Moona Architect &amp; Interior. Studio arsitek &amp; workshop furniture.</span>
+      <div class="ft-legal">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Garansi</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- TESTIMONI (preview, akan jadi Section 13) -->
+<section class="section" id="review" style="display:none">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>Apa kata mereka tentang interior impian yang terwujud.</h2>
+      </div>
+    </div>
+    <div class="reviews-grid"></div>
+  </div>
+</section>
+
+<!-- Floating WhatsApp -->
+<a href="https://whatsform.com/v5mrrk" class="fab-wa" aria-label="Chat via WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
+</a>
+
+<script>
+  // Estimasi Biaya (Section 07)
+  (function initEst() {
+    const cats = document.querySelectorAll('.est-cat');
+    const compsEl = document.getElementById('est-components');
+    const compsField = document.getElementById('est-components-field');
+    const sizeEl = document.getElementById('est-size');
+    const presetsEl = document.getElementById('est-presets');
+    const unitLbl = document.getElementById('est-unit-lbl');
+    const inputUnit = document.getElementById('est-input-unit');
+    const hintEl = document.getElementById('est-hint');
+    const photoEl = document.getElementById('est-photo');
+    const minEl = document.getElementById('est-min');
+    const maxEl = document.getElementById('est-max');
+    const minFull = document.getElementById('est-min-full');
+    const maxFull = document.getElementById('est-max-full');
+    const detail = document.getElementById('est-r-detail');
+    const scope = document.getElementById('est-scope');
+    if (!cats.length) return;
+
+    const RP = (n) => Math.round(n).toLocaleString('id-ID');
+    const fmtJt = (n) => {
+      const v = n / 1_000_000;
+      return v >= 100 ? Math.round(v).toString() : v.toFixed(1).replace('.0', '').replace('.', ',');
+    };
+    const sizeStr = (s, unit) => (Number.isInteger(s) ? s : s.toFixed(1).replace('.', ',')) + ' ' + unit;
+
+    const data = {
+      kitchen: {
+        label: 'Kitchen Set', unit: "m'", unitLong: 'meter linear',
+        hint: 'Ukur sepanjang dinding tempat kabinet akan dipasang.',
+        photo: 'assets/material/est-kitchen.jpg',
+        photoCaption: 'Kitchen Set Moona · ragam layout & finishing',
+        presets: [{ label: '2,4 m', val: 2.4 }, { label: '3 m', val: 3 }, { label: '3,6 m', val: 3.6 }, { label: '4,8 m', val: 4.8 }],
+        comps: [
+          { id: 'atas', name: 'Kabinet Atas', desc: 'Standar ketinggian 60-70 cm', price: 2300000 },
+          { id: 'bawah', name: 'Kabinet Bawah', desc: 'Standar ketinggian 80-85 cm', price: 2700000 },
+          { id: 'bawah-top', name: 'Kabinet Bawah + Top Table', desc: 'Top Table Keramik Platinum, ketinggian 80-85 cm', price: 3000000, mutexWith: 'bawah' },
+        ],
+        defaultActive: ['atas', 'bawah-top'],
+      },
+      wardrobe: {
+        label: 'Wardrobe', unit: "m'", unitLong: 'meter linear',
+        hint: 'Ukur lebar dinding tempat wardrobe akan dipasang.',
+        photo: 'assets/material/est-wardrobe.jpg',
+        photoCaption: 'Wardrobe Moona · swing, sliding, & built-in',
+        presets: [{ label: '1,2 m', val: 1.2 }, { label: '2 m', val: 2 }, { label: '2,4 m', val: 2.4 }, { label: '3,2 m', val: 3.2 }],
+        flat: { name: 'Wardrobe Custom', desc: 'Standar tinggi 200 cm × lebar 50 cm', price: 7000000 },
+      },
+      backdrop: {
+        label: 'Backdrop', unit: 'm²', unitLong: 'meter persegi',
+        hint: 'Centang komponen yang dibutuhkan, lalu isi luas area.',
+        photo: 'assets/material/est-backdrop.jpg',
+        photoCaption: 'Backdrop Moona · TV wall & built-in storage',
+        presets: [{ label: '2 m²', val: 2 }, { label: '4 m²', val: 4 }, { label: '6 m²', val: 6 }, { label: '9 m²', val: 9 }],
+        comps: [
+          { id: 'backdrop', name: 'Backdrop Custom', desc: 'Multipleks 18 mm + HPL setara Taco + List U 10 mm', price: 950000, unit: 'm²' },
+          { id: 'tv-gantung', name: 'TV Kabinet Gantung', desc: 'Standar ketinggian 20 cm × lebar 40 cm · dihitung per m\u2032 lebar', price: 2500000, unit: "m'", useWidth: true },
+          { id: 'tv-duduk', name: 'TV Kabinet Duduk', desc: 'Standar ketinggian 60 cm × lebar 50 cm · dihitung per m\u2032 lebar', price: 2800000, unit: "m'", useWidth: true, mutexWith: 'tv-gantung' },
+        ],
+        defaultActive: ['backdrop'],
+      },
+    };
+
+    const SPEC_COMMON = 'Multipleks 18/15/9 mm · HPL setara Taco · Engsel & rel Soft Close Taco/Huben';
+
+    const state = {
+      cat: 'kitchen',
+      size: 3.6,
+      activeComps: new Set(['atas', 'bawah-top']),
+    };
+
+    function renderComps() {
+      const cfg = data[state.cat];
+      if (!cfg.comps) {
+        compsField.style.display = 'none';
+        return;
+      }
+      compsField.style.display = '';
+      compsEl.innerHTML = cfg.comps.map(c => {
+        const checked = state.activeComps.has(c.id);
+        return `<label class="est-comp${checked ? ' active' : ''}" data-id="${c.id}">
+          <input type="checkbox" ${checked ? 'checked' : ''} data-id="${c.id}" />
+          <span class="est-comp-body">
+            <span class="est-comp-name">${c.name}</span>
+            <span class="est-comp-desc">${c.desc}</span>
+          </span>
+        </label>`;
+      }).join('');
+      compsEl.querySelectorAll('input[type="checkbox"]').forEach(input => {
+        input.addEventListener('change', () => {
+          const id = input.dataset.id;
+          const comp = cfg.comps.find(c => c.id === id);
+          if (input.checked) {
+            state.activeComps.add(id);
+            if (comp.mutexWith) state.activeComps.delete(comp.mutexWith);
+            cfg.comps.forEach(c => { if (c.mutexWith === id) state.activeComps.delete(c.id); });
+          } else {
+            state.activeComps.delete(id);
+          }
+          renderComps();
+          update();
+        });
+      });
+    }
+
+    function renderPresets() {
+      const cfg = data[state.cat];
+      presetsEl.innerHTML = cfg.presets.map(p => `<button class="est-preset" data-val="${p.val}">${p.label}</button>`).join('');
+      presetsEl.querySelectorAll('.est-preset').forEach(b => b.addEventListener('click', () => {
+        sizeEl.value = b.dataset.val;
+        state.size = parseFloat(b.dataset.val);
+        update();
+      }));
+    }
+
+    function update() {
+      const cfg = data[state.cat];
+      const size = parseFloat(sizeEl.value) || 0;
+      state.size = size;
+      const widthEl = document.getElementById('est-width');
+      const widthFieldEl = document.getElementById('est-width-field');
+      const width = parseFloat(widthEl.value) || 0;
+      state.width = width;
+
+      unitLbl.textContent = `(${cfg.unitLong})`;
+      inputUnit.textContent = cfg.unit;
+      hintEl.textContent = cfg.hint;
+
+      let total = 0;
+      let detailParts = [];
+      let needsWidth = false;
+
+      if (cfg.comps) {
+        const active = cfg.comps.filter(c => state.activeComps.has(c.id));
+        active.forEach(c => {
+          if (c.useWidth) {
+            total += c.price * width;
+            needsWidth = true;
+          } else {
+            total += c.price * size;
+          }
+        });
+        detailParts = active.map(c => c.useWidth ? `${c.name} ${width.toString().replace('.', ',')} m\u2032` : c.name);
+      } else {
+        total = cfg.flat.price * size;
+        detailParts = [cfg.flat.name];
+      }
+
+      widthFieldEl.style.display = needsWidth ? '' : 'none';
+
+      minEl.textContent = total > 0 ? fmtJt(total) : '0';
+      const sepSpan = document.querySelector('.est-r-amount .sep');
+      const maxSpan = document.getElementById('est-max');
+      if (sepSpan) sepSpan.style.display = 'none';
+      if (maxSpan) maxSpan.style.display = 'none';
+
+      minFull.textContent = RP(total);
+      if (maxFull && maxFull.parentElement) maxFull.parentElement.style.display = 'none';
+
+      const sStr = sizeStr(size, cfg.unit);
+      detail.textContent = detailParts.length
+        ? `${cfg.label} · ${detailParts.join(' + ')} · ${sStr}`
+        : `${cfg.label} · ${sStr} · belum ada komponen dipilih`;
+      scope.textContent = SPEC_COMMON;
+
+      if (cfg.photo) {
+        photoEl.innerHTML = `<img src="${cfg.photo}" alt="${cfg.photoCaption}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <div class="est-photo-cap">${cfg.photoCaption}</div>`;
+      } else {
+        photoEl.innerHTML = `<div class="est-photo-ph">${cfg.label}</div>`;
+      }
+    }
+
+    cats.forEach(c => c.addEventListener('click', () => {
+      cats.forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      state.cat = c.dataset.cat;
+      const cfg = data[state.cat];
+      state.activeComps = new Set(cfg.defaultActive || []);
+      const defaultPreset = cfg.presets[Math.floor(cfg.presets.length / 2)];
+      sizeEl.value = defaultPreset.val;
+      state.size = defaultPreset.val;
+      sizeEl.min = 1;
+      sizeEl.max = cfg.unit === 'm²' ? 30 : 10;
+      sizeEl.step = 0.1;
+      renderComps();
+      renderPresets();
+      update();
+    }));
+
+    sizeEl.addEventListener('input', update);
+    document.getElementById('est-width').addEventListener('input', update);
+    (function initWidthPresets(){
+      const el = document.getElementById('est-width-presets');
+      const widthEl = document.getElementById('est-width');
+      const presets = [{ label: '1,2 m', val: 1.2 }, { label: '1,6 m', val: 1.6 }, { label: '2 m', val: 2 }, { label: '2,4 m', val: 2.4 }];
+      el.innerHTML = presets.map(p => `<button class="est-preset" data-val="${p.val}">${p.label}</button>`).join('');
+      el.querySelectorAll('.est-preset').forEach(b => b.addEventListener('click', () => {
+        widthEl.value = b.dataset.val;
+        update();
+      }));
+    })();
+    renderComps();
+    renderPresets();
+    update();
+  })();
+
+  (function initEstOLD_DISABLED() {
+    const cats = document.querySelectorAll('.est-cat-DISABLED');
+    const subsEl = document.getElementById('est-subs');
+    const sizeEl = document.getElementById('est-size');
+    const presetsEl = document.getElementById('est-presets');
+    const unitLbl = document.getElementById('est-unit-lbl');
+    const inputUnit = document.getElementById('est-input-unit');
+    const hintEl = document.getElementById('est-hint');
+    const photoEl = document.getElementById('est-photo');
+    const minEl = document.getElementById('est-min');
+    const maxEl = document.getElementById('est-max');
+    const minFull = document.getElementById('est-min-full');
+    const maxFull = document.getElementById('est-max-full');
+    const detail = document.getElementById('est-r-detail');
+    const scope = document.getElementById('est-scope');
+    if (!cats.length) return;
+
+    const data = {
+      kitchen: {
+        label: 'Kitchen Set', unit: "m'", unitLong: 'meter linear',
+        hint: 'Ukur sepanjang dinding tempat kabinet akan dipasang.',
+        presets: [{ label: '2,4 m', val: 2.4 }, { label: '3 m', val: 3 }, { label: '3,6 m', val: 3.6 }, { label: '4,8 m', val: 4.8 }],
+        subs: [
+          { id: 'linear', name: 'Linear', min: 5500000, max: 8500000, scope: 'Kabinet HPL + top granit + sink', photo: 'Linear Kitchen — kabinet sepanjang dinding' },
+          { id: 'l-shape', name: 'L-Shape', min: 7000000, max: 11000000, scope: 'Kabinet + top granit/kuarsa + hardware Hettich', photo: 'L-Shape Kitchen — layout siku', featured: true },
+          { id: 'island', name: 'Island & Pantry', min: 11000000, max: 16000000, scope: 'Kabinet duco + island + top kuarsa import', photo: 'Island & Pantry — kitchen dengan meja island' },
+        ],
+      },
+      wardrobe: {
+        label: 'Wardrobe', unit: "m'", unitLong: 'meter linear',
+        hint: 'Ukur lebar dinding tempat wardrobe akan dipasang.',
+        presets: [{ label: '1,2 m', val: 1.2 }, { label: '2 m', val: 2 }, { label: '2,4 m', val: 2.4 }, { label: '3,2 m', val: 3.2 }],
+        subs: [
+          { id: 'swing', name: 'Swing 2 Pintu', min: 4500000, max: 7500000, scope: 'Frame multipleks + HPL + engsel sendok', photo: 'Wardrobe 2 pintu — kamar kecil/kos' },
+          { id: 'sliding', name: 'Sliding 3-4 Pintu', min: 6500000, max: 10500000, scope: 'HPL/cermin + rel Hettich + LED', photo: 'Wardrobe sliding — paling diminati', featured: true },
+          { id: 'walkin', name: 'Walk-in Closet', min: 11000000, max: 18000000, scope: 'Duco/veneer + hardware Blum + island', photo: 'Walk-in closet — master bedroom' },
+        ],
+      },
+      living: {
+        label: 'Living Room', unit: 'm²', unitLong: 'meter persegi',
+        hint: 'Ukur luas ruangan (panjang × lebar dalam meter).',
+        presets: [{ label: '6 m²', val: 6 }, { label: '12 m²', val: 12 }, { label: '18 m²', val: 18 }, { label: '25 m²', val: 25 }],
+        subs: [
+          { id: 'tv', name: 'TV Cabinet & Backdrop', min: 1800000, max: 3000000, scope: 'TV cabinet + backdrop + ambalan', photo: 'TV Cabinet & Backdrop — fokus area TV' },
+          { id: 'set', name: 'Living Room Set', min: 2500000, max: 4200000, scope: 'TV cabinet + display + coffee table + lighting', photo: 'Living Room Set — paket lengkap', featured: true },
+          { id: 'open', name: 'Living + Dining Open', min: 3500000, max: 5500000, scope: 'Built-in storage + dining + drop ceiling', photo: 'Living + Dining open — konsep terbuka' },
+        ],
+      },
+    };
+
+    const state = { cat: 'kitchen', subId: 'l-shape', size: 3.6 };
+
+    function fmt(n) { return Math.round(n).toLocaleString('id-ID'); }
+    function fmtJt(n) {
+      const v = n / 1_000_000;
+      return v >= 100 ? Math.round(v).toString() : v.toFixed(1).replace('.0', '').replace('.', ',');
+    }
+
+    function renderSubs() {
+      const cfg = data[state.cat];
+      subsEl.innerHTML = cfg.subs.map(s => `<button class="est-chip${s.id === state.subId ? ' active' : ''}" data-sub="${s.id}">${s.name}</button>`).join('');
+      subsEl.querySelectorAll('.est-chip').forEach(b => b.addEventListener('click', () => {
+        state.subId = b.dataset.sub;
+        renderSubs();
+        update();
+      }));
+    }
+
+    function renderPresets() {
+      const cfg = data[state.cat];
+      presetsEl.innerHTML = cfg.presets.map(p => `<button class="est-preset" data-val="${p.val}">${p.label}</button>`).join('');
+      presetsEl.querySelectorAll('.est-preset').forEach(b => b.addEventListener('click', () => {
+        sizeEl.value = b.dataset.val;
+        state.size = parseFloat(b.dataset.val);
+        update();
+      }));
+    }
+
+    function update() {
+      const cfg = data[state.cat];
+      const sub = cfg.subs.find(s => s.id === state.subId) || cfg.subs[1] || cfg.subs[0];
+      state.subId = sub.id;
+      const size = parseFloat(sizeEl.value) || 0;
+      state.size = size;
+
+      unitLbl.textContent = `(${cfg.unitLong})`;
+      inputUnit.textContent = cfg.unit;
+      hintEl.textContent = cfg.hint;
+
+      const tMin = sub.min * size;
+      const tMax = sub.max * size;
+      minEl.textContent = fmtJt(tMin);
+      maxEl.textContent = fmtJt(tMax);
+      minFull.textContent = fmt(tMin);
+      maxFull.textContent = fmt(tMax);
+
+      const sizeStr = (Number.isInteger(size) ? size : size.toFixed(1).replace('.', ',')) + ' ' + cfg.unit;
+      detail.textContent = `${cfg.label} · ${sub.name} · ${sizeStr}`;
+      scope.textContent = sub.scope;
+
+      photoEl.innerHTML = `<div class="est-photo-ph">${sub.photo}<br><span style="opacity:.65;font-size:11px;">(foto akan ditambahkan)</span></div>`;
+    }
+
+    cats.forEach(c => c.addEventListener('click', () => {
+      cats.forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+      state.cat = c.dataset.cat;
+      const cfg = data[state.cat];
+      state.subId = (cfg.subs.find(s => s.featured) || cfg.subs[0]).id;
+      const defaultPreset = cfg.presets[Math.floor(cfg.presets.length / 2)];
+      sizeEl.value = defaultPreset.val;
+      state.size = defaultPreset.val;
+      sizeEl.min = cfg.unit === 'm²' ? 4 : 1;
+      sizeEl.max = cfg.unit === 'm²' ? 60 : 10;
+      sizeEl.step = 0.1;
+      renderSubs();
+      renderPresets();
+      update();
+    }));
+
+    sizeEl.addEventListener('input', update);
+
+    renderSubs();
+    renderPresets();
+    update();
+  })();
+  (function initPkg() {
+    const cats = document.querySelectorAll('.pkg-cat');
+    const panels = document.querySelectorAll('.pkg-panel');
+    if (!cats.length) return;
+
+    const data = {
+      kitchen: [
+        {
+          tier: 'Esensial', name: 'Linear Kitchen', sub: 'Pas untuk dapur sempit / apartemen.',
+          price: 18, suffix: '–28 jt', note: 'Untuk kabinet 2,4 m linear',
+          features: ['Kabinet atas + bawah HPL', 'Top table granit lokal', 'Sink + kran standar', 'Pengerjaan 2 minggu', 'Garansi 1 tahun'],
+        },
+        {
+          tier: 'Populer', name: 'L-Shape Kitchen', sub: 'Layout paling diminati keluarga muda.', featured: true,
+          price: 32, suffix: '–48 jt', note: 'Untuk kabinet 3,6 m L-shape',
+          features: ['HPL premium / duco putih', 'Top table granit / kuarsa', 'Hardware Hettich/Blum', 'Sink granit + kran fleksibel', 'Backsplash & pencahayaan', 'Garansi 1 tahun'],
+        },
+        {
+          tier: 'Lengkap', name: 'Island & Pantry', sub: 'Dapur lengkap dengan island + pantry.',
+          price: 65, suffix: '–95 jt', note: 'Layout U-shape / dengan island',
+          features: ['Duco premium full custom', 'Top table kuarsa import', 'Hardware Blum soft-close', 'Sink double bowl', 'Storage tarikan & spice rack', 'Pencahayaan LED tertanam', 'Garansi 1 tahun'],
+        },
+      ],
+      wardrobe: [
+        {
+          tier: 'Esensial', name: 'Wardrobe 2 Pintu', sub: 'Untuk kamar tidur kecil / kos.',
+          price: 8, suffix: '–14 jt', note: 'Lebar 1,2 m · tinggi 2,1 m',
+          features: ['Frame multipleks lapis HPL', 'Engsel sendok lokal', 'Gantungan + rak dasar', 'Pengerjaan 10 hari', 'Garansi 1 tahun'],
+        },
+        {
+          tier: 'Populer', name: 'Wardrobe Sliding 3-4 Pintu', sub: 'Hemat ruang, paling diminati.', featured: true,
+          price: 18, suffix: '–28 jt', note: 'Lebar 2,4–3,2 m sliding',
+          features: ['HPL premium / cermin', 'Rel sliding Hettich', 'Internal: gantungan + laci + rak', 'LED strip otomatis', 'Soft-close opsional', 'Garansi 1 tahun'],
+        },
+        {
+          tier: 'Walk-in', name: 'Walk-in Closet', sub: 'Untuk master bedroom dengan ruang khusus.',
+          price: 35, suffix: '–60 jt', note: 'Modular U/L-shape · 4–6 m²',
+          features: ['Duco / veneer kayu premium', 'Hardware Blum / Häfele', 'Drawer + tray + island', 'Cermin full + pencahayaan', 'Storage sepatu & aksesori', 'Garansi 1 tahun'],
+        },
+      ],
+      living: [
+        {
+          tier: 'Esensial', name: 'TV Cabinet & Backdrop', sub: 'Fokus pada area televisi.',
+          price: 12, suffix: '–22 jt', note: 'Lebar 2,4–3 m',
+          features: ['TV cabinet HPL', 'Backdrop dinding + lis', 'Storage bawah & ambalan', 'Pengerjaan 12 hari', 'Garansi 1 tahun'],
+        },
+        {
+          tier: 'Populer', name: 'Living Room Set', sub: 'Paket lengkap ruang keluarga.', featured: true,
+          price: 35, suffix: '–55 jt', note: 'Untuk ruang 12–18 m²',
+          features: ['TV cabinet + backdrop accent', 'Display rak & storage', 'Coffee table + side table', 'Karpet + pencahayaan', 'Cat dinding accent', 'Garansi 1 tahun'],
+        },
+        {
+          tier: 'Premium', name: 'Living + Dining Open', sub: 'Konsep open space living + dining.',
+          price: 65, suffix: '–110 jt', note: 'Untuk ruang 20–35 m²',
+          features: ['Built-in storage full wall', 'Backdrop premium duco / veneer', 'Custom dining table + chair', 'Pencahayaan layered (LED + ambient)', 'Plafon drop ceiling', 'Garansi 1 tahun'],
+        },
+      ],
+    };
+
+    function render(cat) {
+      const panel = document.querySelector(`.pkg-panel[data-panel="${cat}"]`);
+      const grid = panel.querySelector('.pkg-grid');
+      grid.innerHTML = data[cat].map(p => `
+        <div class="pkg-card${p.featured ? ' featured' : ''}">
+          ${p.featured ? '<span class="pkg-featured-tag">PALING DIMINATI</span>' : ''}
+          <div class="pkg-tier">${p.tier}</div>
+          <h3 class="pkg-name">${p.name}</h3>
+          <p class="pkg-sub">${p.sub}</p>
+          <div class="pkg-price"><span class="pp-pre">Rp</span>${p.price}<span class="pp-suffix">${p.suffix}</span></div>
+          <div class="pkg-price-note">${p.note}</div>
+          <ul class="pkg-features">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
+          <a href="https://whatsform.com/v5mrrk" class="pkg-cta">Konsultasi paket ini →</a>
+        </div>
+      `).join('');
+    }
+
+    function show(cat) {
+      panels.forEach(p => p.hidden = (p.dataset.panel !== cat));
+      cats.forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+      render(cat);
+    }
+
+    cats.forEach(c => c.addEventListener('click', () => show(c.dataset.cat)));
+    show('kitchen');
+  })();
+
+  // Portfolio filter + pagination
+  (function initPortfFilter() {
+    const filter = document.getElementById('portf-filter');
+    const grid = document.getElementById('portf-grid');
+    const pager = document.getElementById('portf-pagination');
+    if (!filter || !grid || !pager) return;
+
+    const PER_PAGE = 6;
+    let currentCat = 'all';
+    let currentPage = 1;
+
+    const allCards = Array.from(grid.querySelectorAll('.portf-card'));
+
+    function render() {
+      const matching = allCards.filter(c => currentCat === 'all' || c.dataset.cat === currentCat);
+      const totalPages = Math.max(1, Math.ceil(matching.length / PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const start = (currentPage - 1) * PER_PAGE;
+      const end = start + PER_PAGE;
+      const visible = new Set(matching.slice(start, end));
+      allCards.forEach(c => { c.style.display = visible.has(c) ? '' : 'none'; });
+
+      // Build page nav
+      pager.innerHTML = '';
+      if (totalPages <= 1) return;
+      const mkBtn = (label, page, opts = {}) => {
+        const b = document.createElement('button');
+        b.className = 'pf-page' + (opts.arrow ? ' pf-page-arrow' : '') + (opts.active ? ' active' : '');
+        b.textContent = label;
+        if (opts.disabled) b.disabled = true;
+        b.addEventListener('click', () => {
+          currentPage = page;
+          render();
+          document.getElementById('portofolio').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        return b;
+      };
+      pager.appendChild(mkBtn('‹', currentPage - 1, { arrow: true, disabled: currentPage === 1 }));
+      for (let p = 1; p <= totalPages; p++) {
+        pager.appendChild(mkBtn(String(p), p, { active: p === currentPage }));
+      }
+      pager.appendChild(mkBtn('›', currentPage + 1, { arrow: true, disabled: currentPage === totalPages }));
+    }
+
+    filter.addEventListener('click', (e) => {
+      const btn = e.target.closest('.pf-chip');
+      if (!btn) return;
+      filter.querySelectorAll('.pf-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      currentPage = 1;
+      render();
+    });
+
+    render();
+  })();
+
+  // Portfolio card sliders (per-card auto + manual)
+  (function initPortfCardSliders() {
+    document.querySelectorAll('.pc-slider[data-slider]').forEach(slider => {
+      const slides = slider.querySelectorAll('.pc-slide');
+      const dots = slider.querySelectorAll('.pc-dots button');
+      const prev = slider.querySelector('.pc-prev');
+      const next = slider.querySelector('.pc-next');
+      let i = 0;
+      let timer = null;
+      const go = (n) => {
+        i = (n + slides.length) % slides.length;
+        slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+        dots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+      };
+      const start = () => { stop(); timer = setInterval(() => go(i + 1), 4500); };
+      const stop = () => { if (timer) clearInterval(timer); timer = null; };
+      prev && prev.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); go(i - 1); start(); });
+      next && next.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); go(i + 1); start(); });
+      dots.forEach(d => d.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        go(parseInt(d.dataset.i, 10) || 0);
+        start();
+      }));
+      slider.addEventListener('mouseenter', stop);
+      slider.addEventListener('mouseleave', start);
+      start();
+    });
+  })();
+
+  // Process slider (Section 05)
+  (function initProcSlider() {
+    const track = document.getElementById('proc-track');
+    const stepper = document.getElementById('proc-stepper');
+    const prev = document.getElementById('proc-prev');
+    const next = document.getElementById('proc-next');
+    if (!track || !stepper) return;
+    const slides = track.querySelectorAll('.proc-slide');
+    const steps = stepper.querySelectorAll('.ps-step');
+    let idx = 0;
+    function go(n) {
+      idx = (n + slides.length) % slides.length;
+      track.style.transform = `translateX(-${idx * 100}%)`;
+      steps.forEach((s, i) => {
+        s.classList.toggle('active', i === idx);
+        s.classList.toggle('done', i < idx);
+      });
+    }
+    steps.forEach((s, i) => s.addEventListener('click', () => go(i)));
+    prev.addEventListener('click', () => go(idx - 1));
+    next.addEventListener('click', () => go(idx + 1));
+    go(0);
+  })();
+
+  // Hero slider
+  (function initHeroSlider() {
+    const slides = document.querySelectorAll('.hv-slide');
+    const dotsEl = document.getElementById('hv-dots');
+    const labelEl = document.getElementById('hv-label');
+    let idx = 0; let timer;
+    slides.forEach((s, i) => {
+      const b = document.createElement('button');
+      if (i === 0) b.classList.add('active');
+      b.onclick = () => { go(i); reset(); };
+      dotsEl.appendChild(b);
+    });
+    const dots = dotsEl.querySelectorAll('button');
+    function go(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      labelEl.innerHTML = '<span class="dot"></span> ' + slides[idx].dataset.label;
+    }
+    function next() { go(idx + 1); }
+    function reset() { clearInterval(timer); timer = setInterval(next, 4000); }
+    document.getElementById('hv-prev').onclick = () => { go(idx - 1); reset(); };
+    document.getElementById('hv-next').onclick = () => { go(idx + 1); reset(); };
+    reset();
+  })();
+
+  const reviews = [
+    { name:"IN House", loc:"Situbondo · Bangun rumah klasik modern", budget:"Rumah privat", rating:5, tag:"Bangun Rumah", img:"assets/testimoni/indah-klinik.jpg",
+      quote:"Dari konsep, desain, sampai eksekusi semuanya dipegang Moona. Hasilnya rapi, detail, dan sesuai bayangan kami waktu konsultasi pertama." },
+    { name:"Dinar House", loc:"Situbondo · Renovasi rumah KPR", budget:"Renovasi total", rating:5, tag:"Renovasi Rumah", img:"assets/testimoni/dinar-house.jpg",
+      quote:"Rumah KPR yang awalnya sumpek jadi terang dan lega. Glass block partition + skylight bikin sirkulasi cahaya beda banget. Worth banget." },
+    { name:"Fanji House", loc:"Situbondo · Bangun rumah keluarga", budget:"Rumah privat", rating:5, tag:"Bangun Rumah", img:"assets/testimoni/fanji-house.jpg",
+      quote:"Komunikasi enak, progress dikabari rutin, dan tim eksekusi rapi. Anak-anak betah, istri seneng. Tinggal nempatin barang." },
+    { name:"Indah Klinik", loc:"Situbondo · Bangun klinik 2 lantai", budget:"Komersial", rating:5, tag:"Bangun Komersial", img:"assets/testimoni/in-house.jpg",
+      quote:"Fasad-nya jadi point of interest di area kami. Pasien sering komentar bangunannya cantik dan bersih. Terima kasih tim Moona." },
+    { name:"Pak Yoga", loc:"Banyuwangi · Custom furniture", budget:"Rp 22 jt", rating:5, tag:"Custom Furniture", ph:2,
+      quote:"Pesan lemari sliding 3,5m + meja TV custom. Bahannya plywood lapis HPL, kerjanya rapi banget. Beda jauh sama tukang biasa. Garansi pengerjaan bikin tenang." },
+    { name:"Mbak Nurul", loc:"Situbondo · Kitchen set 2,8m", budget:"Rp 16 jt", rating:5, tag:"Kitchen Set", ph:3,
+      quote:"Yang saya suka: harga di awal final, nggak ada biaya tambahan diam-diam. Survei gratis, desain dikasih 3 versi. Dapur jadi instagramable tapi fungsional." },
+    { name:"Ibu Lina", loc:"Jember · Kamar utama", budget:"Rp 12 jt", rating:5, tag:"Interior Kamar", ph:5,
+      quote:"Kamar tidur kami yang cuma 3×3m bisa muat tempat tidur, lemari, & meja kerja istri. Tim Moona ngerti banget gimana maksimalin ruang sempit." },
+    { name:"Pak Wahyu & Ibu Rini", loc:"Jember · Rumah baru 60m²", budget:"Rp 62 jt", rating:5, tag:"Full Interior", ph:8,
+      quote:"Rumah pertama setelah 7 tahun ngontrak. Moona bantu dari nol—layout, furniture, sampai pemilihan keramik. Worth every rupiah." }
+  ];
+  const initials = (n) => n.split(/\s+/).filter(w => /^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join('') || n.slice(0,2).toUpperCase();
+  document.getElementById('reviews-grid').innerHTML = reviews.map(r => `
+    <article class="review-card">
+      <div class="rc-photo">
+        ${r.img ? `<img src="${r.img}" alt="${r.name}" loading="lazy" class="rc-img" />` : `<div class="ph ph-${r.ph}"></div>`}
+        <span class="rc-tag">${r.tag}</span>
+        <span class="rc-rating">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="#F5A524"><path d="M12 2l3.1 6.3 7 1-5 4.9 1.2 6.8L12 17.8 5.7 21l1.2-6.8-5-4.9 7-1z"/></svg>
+          ${r.rating.toFixed(1)}
+        </span>
+      </div>
+      <div class="rc-body">
+        <p class="rc-quote">"${r.quote}"</p>
+        <div class="rc-meta">
+          <div class="rc-avatar">${initials(r.name)}</div>
+          <div class="rc-who">
+            <div class="rc-name">${r.name}</div>
+            <div class="rc-loc">${r.loc}</div>
+          </div>
+          <div class="rc-budget">${r.budget}</div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+
+  // Service cards → portfolio filter auto-activate
+  (function initSvcLinks() {
+    document.querySelectorAll('.service-card[data-svc-cat]').forEach(a => {
+      a.addEventListener('click', () => {
+        const cat = a.dataset.svcCat;
+        if (window.__moonaPortfFilter) {
+          setTimeout(() => window.__moonaPortfFilter(cat), 450);
+        }
+      });
+    });
+  })();
+
+  // Tim Moona slider (Section 08)
+  (function initTimSlider() {
+    const slides = document.querySelectorAll('#tim-slider .tim-slide');
+    const dotsEl = document.getElementById('tim-dots');
+    const prev = document.getElementById('tim-prev');
+    const next = document.getElementById('tim-next');
+    if (!slides.length || !dotsEl) return;
+    let idx = 0;
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      if (i === 0) b.classList.add('active');
+      b.addEventListener('click', () => go(i));
+      dotsEl.appendChild(b);
+    });
+    function go(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      dotsEl.querySelectorAll('button').forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    prev.addEventListener('click', () => go(idx - 1));
+    next.addEventListener('click', () => go(idx + 1));
+    setInterval(() => go(idx + 1), 5000);
+  })();
+
+  // Reviews slider (Section 13)
+  (function initReviewsSlider() {
+    const track = document.getElementById('reviews-grid');
+    const viewport = document.getElementById('reviews-viewport');
+    const prev = document.getElementById('rv-prev');
+    const next = document.getElementById('rv-next');
+    const dotsEl = document.getElementById('reviews-dots');
+    if (!track || !viewport) return;
+    const cards = track.querySelectorAll('.review-card');
+    if (!cards.length) return;
+
+    let perView = 4;
+    function getPerView() {
+      const w = window.innerWidth;
+      if (w <= 540) return 1;
+      if (w <= 860) return 2;
+      if (w <= 1080) return 3;
+      return 4;
+    }
+    let idx = 0;
+    function pages() { return Math.max(1, cards.length - perView + 1); }
+    function go(n) {
+      const p = pages();
+      idx = Math.max(0, Math.min(n, p - 1));
+      const card = cards[0];
+      const cardW = card.getBoundingClientRect().width;
+      const gap = parseFloat(getComputedStyle(track).gap) || 24;
+      track.style.transform = `translateX(-${idx * (cardW + gap)}px)`;
+      dotsEl.querySelectorAll('button').forEach((d, i) => d.classList.toggle('active', i === idx));
+      prev.disabled = idx === 0;
+      next.disabled = idx >= p - 1;
+    }
+    function rebuild() {
+      perView = getPerView();
+      dotsEl.innerHTML = '';
+      const p = pages();
+      for (let i = 0; i < p; i++) {
+        const b = document.createElement('button');
+        b.addEventListener('click', () => go(i));
+        dotsEl.appendChild(b);
+      }
+      go(Math.min(idx, p - 1));
+    }
+    prev.addEventListener('click', () => go(idx - 1));
+    next.addEventListener('click', () => go(idx + 1));
+    window.addEventListener('resize', rebuild);
+    rebuild();
+  })();
+
+  const t = TWEAK_DEFAULTS;
+  document.documentElement.style.setProperty('--accent', t.accent);
+  document.body.dataset.density = t.density;
+  const fontMap = {
+    "Plus Jakarta Sans": '"Plus Jakarta Sans", system-ui, sans-serif',
+    "Manrope": '"Manrope", system-ui, sans-serif',
+    "Inter": '"Inter", system-ui, sans-serif'
+  };
+  document.documentElement.style.setProperty('--h-font', fontMap[t.headingFont] || fontMap.Inter);
+
+  let tweaksEl = null;
+  function applyTweak(k, v) {
+    if (k === 'accent') document.documentElement.style.setProperty('--accent', v);
+    if (k === 'headingFont') document.documentElement.style.setProperty('--h-font', fontMap[v] || fontMap.Inter);
+    if (k === 'density') document.body.dataset.density = v;
+  }
+  function showTweaks() {
+    if (tweaksEl) { tweaksEl.style.display = 'block'; return; }
+    tweaksEl = document.createElement('div');
+    tweaksEl.style.cssText = `position:fixed;right:20px;bottom:90px;width:280px;background:#fff;border:1px solid #E5E5E5;border-radius:12px;box-shadow:0 10px 30px rgba(15,26,46,.15);padding:16px;z-index:100;font-family:Inter,sans-serif;font-size:13px;`;
+    tweaksEl.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-family:inherit;font-size:14px;color:#0F1A2E">Tweaks</strong>
+        <button id="tw-close" style="background:none;border:none;font-size:18px;color:#8A8A8A;cursor:pointer">×</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <span style="color:#8A8A8A;font-size:11px;text-transform:uppercase;letter-spacing:.06em">Accent</span>
+          <div style="display:flex;gap:6px;">
+            ${['#406EB6','#1F6F4F','#C2410C','#7C3AED','#0F1A2E'].map(c=>`<button data-color="${c}" style="width:32px;height:32px;border-radius:8px;border:2px solid ${c===t.accent?'#0F1A2E':'transparent'};background:${c};cursor:pointer"></button>`).join('')}
+          </div>
+        </div>
+        <label style="display:flex;flex-direction:column;gap:6px;">
+          <span style="color:#8A8A8A;font-size:11px;text-transform:uppercase;letter-spacing:.06em">Heading Font</span>
+          <select id="tw-font" style="padding:8px;border:1px solid #E5E5E5;border-radius:6px;font:inherit">
+            <option>Inter</option><option>Plus Jakarta Sans</option><option>Manrope</option>
+          </select>
+        </label>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <span style="color:#8A8A8A;font-size:11px;text-transform:uppercase;letter-spacing:.06em">Density</span>
+          <div style="display:flex;gap:4px;background:#F4F6FA;padding:3px;border-radius:8px">
+            ${['dense','balanced','medium'].map(d=>`<button data-density="${d}" style="flex:1;padding:6px;border:none;background:${d===t.density?'#fff':'transparent'};border-radius:5px;font:inherit;cursor:pointer;text-transform:capitalize;${d===t.density?'box-shadow:0 1px 2px rgba(0,0,0,.08);font-weight:600':''}">${d}</button>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(tweaksEl);
+    tweaksEl.querySelector('#tw-close').onclick = () => {
+      tweaksEl.style.display='none';
+      window.parent.postMessage({type:'__edit_mode_dismissed'},'*');
+    };
+    tweaksEl.querySelector('#tw-font').value = t.headingFont;
+    tweaksEl.querySelector('#tw-font').onchange = (e) => {
+      t.headingFont = e.target.value; applyTweak('headingFont', e.target.value);
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits:{headingFont:e.target.value}},'*');
+    };
+    tweaksEl.querySelectorAll('[data-color]').forEach(b => {
+      b.onclick = () => {
+        const c = b.dataset.color; t.accent = c; applyTweak('accent', c);
+        tweaksEl.querySelectorAll('[data-color]').forEach(x => x.style.borderColor = x.dataset.color===c?'#0F1A2E':'transparent');
+        window.parent.postMessage({type:'__edit_mode_set_keys', edits:{accent:c}},'*');
+      };
+    });
+    tweaksEl.querySelectorAll('[data-density]').forEach(b => {
+      b.onclick = () => {
+        const d = b.dataset.density; t.density = d; applyTweak('density', d);
+        tweaksEl.querySelectorAll('[data-density]').forEach(x => {
+          const a = x.dataset.density === d;
+          x.style.background = a?'#fff':'transparent';
+          x.style.fontWeight = a?'600':'400';
+          x.style.boxShadow = a?'0 1px 2px rgba(0,0,0,.08)':'none';
+        });
+        window.parent.postMessage({type:'__edit_mode_set_keys', edits:{density:d}},'*');
+      };
+    });
+  }
+  function hideTweaks() { if (tweaksEl) tweaksEl.style.display='none'; }
+  window.addEventListener('message', (e) => {
+    if (e.data?.type === '__activate_edit_mode') showTweaks();
+    if (e.data?.type === '__deactivate_edit_mode') hideTweaks();
+  });
+  window.parent.postMessage({type:'__edit_mode_available'},'*');
+</script>
+
+</body>
+</html>

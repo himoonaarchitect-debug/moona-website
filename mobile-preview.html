@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mobile Preview · Moona Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #1a1a1a; font-family: "Inter", system-ui, sans-serif; color: #fff; }
+  .wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 32px 16px 40px;
+    gap: 20px;
+  }
+  .head {
+    text-align: center;
+    max-width: 560px;
+  }
+  .head h1 { margin: 0 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .head p { margin: 0; font-size: 12.5px; color: #aaa; line-height: 1.5; }
+  .head a { color: #8aa9d6; text-decoration: none; }
+  .controls {
+    display: inline-flex;
+    background: #2a2a2a;
+    border: 1px solid #383838;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .controls button {
+    background: transparent;
+    border: 0;
+    color: #aaa;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .controls button:hover { color: #fff; }
+  .controls button.active {
+    background: #fff;
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+  .phone {
+    position: relative;
+    background: #0a0a0a;
+    border-radius: 44px;
+    padding: 12px;
+    box-shadow:
+      0 0 0 2px #2a2a2a inset,
+      0 30px 80px rgba(0,0,0,.6),
+      0 8px 24px rgba(0,0,0,.4);
+    transition: width .25s ease, height .25s ease;
+  }
+  .phone[data-size="phone"] { width: 414px; height: 820px; }
+  .phone[data-size="small"] { width: 360px; height: 760px; }
+  .phone[data-size="tablet"] { width: 768px; height: 820px; border-radius: 28px; padding: 16px; }
+  .phone[data-size="tablet"] .notch { display: none; }
+  .phone .notch {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 28px;
+    background: #0a0a0a;
+    border-radius: 18px;
+    z-index: 3;
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 32px;
+    overflow: hidden;
+    background: #fff;
+    position: relative;
+  }
+  .phone[data-size="tablet"] .screen { border-radius: 16px; }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .meta {
+    font-size: 11px;
+    color: #777;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+  @media (max-width: 480px) {
+    .phone[data-size="phone"] { width: calc(100vw - 24px); height: 720px; }
+    .phone[data-size="small"] { width: calc(100vw - 24px); height: 680px; }
+    .phone[data-size="tablet"] { width: calc(100vw - 24px); height: 720px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Tampilan Mobile · Moona Architect</h1>
+    <p>Preview tampilan website di layar HP. Scroll di dalam frame untuk lihat semua section. <br/><a href="index.html">Buka versi desktop →</a></p>
+  </div>
+
+  <div class="controls" id="ctrl">
+    <button data-size="small">Small Phone · 360</button>
+    <button data-size="phone" class="active">Phone · 414</button>
+    <button data-size="tablet">Tablet · 768</button>
+  </div>
+
+  <div class="phone" id="phone" data-size="phone">
+    <div class="notch"></div>
+    <div class="screen">
+      <iframe src="index.html" id="frame" title="Moona Architect mobile preview"></iframe>
+    </div>
+  </div>
+
+  <div class="meta">
+    <span><span class="dot"></span> Live preview</span>
+    <span id="size-label">414 × 820 px</span>
+  </div>
+</div>
+
+<script>
+  const sizes = {
+    small:  { w: '360 × 760 px' },
+    phone:  { w: '414 × 820 px' },
+    tablet: { w: '768 × 820 px' },
+  };
+  const ctrl = document.getElementById('ctrl');
+  const phone = document.getElementById('phone');
+  const label = document.getElementById('size-label');
+  ctrl.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-size]');
+    if (!b) return;
+    ctrl.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    phone.dataset.size = b.dataset.size;
+    label.textContent = sizes[b.dataset.size].w;
+  });
+</script>
+</body>
+</html>
