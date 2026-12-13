@@ -5,9 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Moona Architect — Studio Arsitek Tapal Kuda</title>
 <meta name="description" content="Studio arsitek + workshop furniture untuk renovasi interior keluarga muda di Situbondo, Jember, Bondowoso, Banyuwangi. 5 tahun, 100+ proyek, biaya pasti dari awal." />
+<link rel="canonical" href="https://moonaarchitect.com/" />
+<meta name="theme-color" content="#0F1A2E" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="geo.region" content="ID-JI" />
+<meta name="geo.placename" content="Situbondo" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:site_name" content="Moona Architect" />
+<meta property="og:url" content="https://moonaarchitect.com/" />
+<meta property="og:title" content="Moona Architect — Studio Arsitek Tapal Kuda" />
+<meta property="og:description" content="Studio arsitek dan workshop furniture di Situbondo. Melayani Situbondo, Bondowoso, Jember, Banyuwangi, dan Probolinggo. Konsultasi gratis." />
+<meta property="og:image" content="https://moonaarchitect.com/assets/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://moonaarchitect.com/assets/og-image.jpg" />
+<link rel="preload" as="image" href="assets/portfolio/bayu-1.webp" fetchpriority="high" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  "@id": "https://moonaarchitect.com/#bisnis",
+  "name": "Moona Architect",
+  "alternateName": "Moona Architect & Interior",
+  "description": "Studio arsitek dan workshop furniture di Situbondo untuk desain interior, eksterior, renovasi rumah, kitchen set, dan furniture custom di Tapal Kuda.",
+  "url": "https://moonaarchitect.com/",
+  "logo": "https://moonaarchitect.com/icon-512.png",
+  "image": "https://moonaarchitect.com/assets/og-image.jpg",
+  "telephone": "+62-823-3669-9007",
+  "email": "hi.moonaarchitect@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Tembus Baru, Sumber Kolak",
+    "addressLocality": "Panarukan, Situbondo",
+    "addressRegion": "Jawa Timur",
+    "addressCountry": "ID"
+  },
+  "hasMap": "https://maps.app.goo.gl/Civ7d7GN1VoD3hoq8",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "08:00",
+    "closes": "17:00"
+  }],
+  "areaServed": [
+    {"@type": "City", "name": "Situbondo"},
+    {"@type": "City", "name": "Bondowoso"},
+    {"@type": "City", "name": "Jember"},
+    {"@type": "City", "name": "Banyuwangi"},
+    {"@type": "City", "name": "Probolinggo"}
+  ],
+  "knowsAbout": ["Desain arsitektur", "Desain interior", "Desain eksterior dan fasad", "Renovasi rumah", "Kitchen set", "Lemari pakaian custom", "Furniture custom"],
+  "sameAs": ["https://www.instagram.com/moona_arch/", "https://www.tiktok.com/@moona__architect"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script>
   const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
     "accent": "#406EB6",
@@ -2028,6 +2087,314 @@
     /* keep grids 2-col but slightly tighter */
     .services-grid, .why-grid, .portf-grid, .mat-grid { gap: 8px !important; }
   }
+
+  /* =====================================================================
+     REDESIGN 2026-12 — lapisan tampilan baru (hero penuh, background,
+     portfolio besar, tipografi, mobile). Ditaruh paling akhir supaya
+     menimpa gaya lama tanpa mengubah struktur.
+     ===================================================================== */
+  :root {
+    --navy: #0F1A2E;
+    --navy-2: #16243F;
+    --tint: #EEF3FA;
+    --grid-line: rgba(64,110,182,.08);
+    --radius-lg: 16px;
+  }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body[data-density] { font-size: 15px; }
+  h1, h2, h3, h4 { font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif; }
+
+  /* Header kaca */
+  header.main {
+    background: rgba(255,255,255,.88);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+  }
+  .logo img { height: 30px; }
+
+  /* ---------- HERO layar penuh ---------- */
+  .hero {
+    position: relative;
+    min-height: min(88vh, 800px);
+    display: flex; align-items: flex-end;
+    padding: 140px 0 56px;
+    background: var(--navy);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-grid { display: block; position: static; width: 100%; }
+  .hero-text { position: relative; z-index: 3; max-width: 760px; }
+  .hero-visual {
+    position: absolute; inset: 0;
+    aspect-ratio: auto; border-radius: 0;
+    background: var(--navy);
+    z-index: 0;
+  }
+  .hv-slide { transform: scale(1.06); transition: opacity 1.2s ease, transform 7s ease-out; }
+  .hv-slide.active { transform: scale(1); }
+  .hero-visual::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(10,18,34,.88) 0%, rgba(10,18,34,.62) 42%, rgba(10,18,34,.18) 100%),
+      linear-gradient(0deg, rgba(10,18,34,.7) 0%, transparent 45%);
+  }
+  .hero .eyebrow {
+    background: rgba(255,255,255,.12); color: #fff;
+    border: 1px solid rgba(255,255,255,.22);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    border-radius: 999px;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: clamp(38px, 4.9vw, 66px);
+    line-height: 1.02; letter-spacing: -.035em;
+    margin: 22px 0 20px;
+    text-wrap: balance;
+  }
+  .hero p.lede { color: rgba(255,255,255,.86); font-size: 18px; max-width: 580px; }
+  .hero .btn-primary { background: var(--accent); }
+  .hero .btn-primary:hover { background: #355c9a; }
+  .hero .ctas .secondary {
+    color: #fff; border: 1px solid rgba(255,255,255,.4);
+    border-radius: 8px; padding: 13px 20px;
+  }
+  .hero .ctas .secondary:hover { background: rgba(255,255,255,.1); text-decoration: none; }
+  .hero-strip { border-top-color: rgba(255,255,255,.18); max-width: 720px; }
+  .hero-strip .h { color: #fff; }
+  .hero-strip .s { color: rgba(255,255,255,.68); }
+  .hero-strip .ico { background: rgba(255,255,255,.12); color: #fff; }
+  .hv-arrows {
+    top: auto; bottom: 56px; right: max(24px, calc((100vw - var(--maxw)) / 2 + 24px));
+    left: auto; width: auto; transform: none;
+    gap: 10px; padding: 0;
+  }
+  .hv-arrows button { background: rgba(255,255,255,.14); color: #fff; border: 1px solid rgba(255,255,255,.3); box-shadow: none; backdrop-filter: blur(6px); }
+  .hv-arrows button:hover { background: rgba(255,255,255,.28); }
+  .hv-dots { left: auto; right: max(24px, calc((100vw - var(--maxw)) / 2 + 24px)); bottom: 112px; }
+  .hv-label {
+    left: auto; right: max(24px, calc((100vw - var(--maxw)) / 2 + 24px)); bottom: 132px;
+    background: rgba(10,18,34,.5); border: 1px solid rgba(255,255,255,.18);
+  }
+
+  /* ---------- Background bertekstur ---------- */
+  .section-alt {
+    background-color: var(--tint);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(rgba(64,110,182,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(64,110,182,.05) 1px, transparent 1px);
+    background-size: 160px 160px, 160px 160px, 32px 32px, 32px 32px;
+  }
+  #layanan, #faq {
+    background:
+      radial-gradient(900px 420px at 100% 0%, rgba(64,110,182,.10), transparent 70%),
+      radial-gradient(700px 380px at 0% 100%, rgba(64,110,182,.07), transparent 70%),
+      #fff;
+  }
+  /* Section gelap: Mengapa Moona */
+  #mengapa {
+    background-color: var(--navy);
+    background-image:
+      radial-gradient(800px 400px at 85% 0%, rgba(64,110,182,.35), transparent 70%),
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: auto, 48px 48px, 48px 48px;
+    color: rgba(255,255,255,.78);
+  }
+  #mengapa h2, #mengapa h3 { color: #fff; }
+  #mengapa .section-head .sub { color: rgba(255,255,255,.72); }
+  #mengapa .why-card {
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(4px);
+  }
+  #mengapa .why-card:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.25); }
+  #mengapa .why-card p { color: rgba(255,255,255,.72); }
+  #mengapa .why-ico { background: rgba(64,110,182,.35); color: #fff; }
+
+  /* ---------- Tipografi section ---------- */
+  .section { padding: clamp(56px, 8vw, 104px) 0; }
+  .section-head { margin-bottom: 36px; }
+  .section-head h2 {
+    font-size: clamp(30px, 3.8vw, 50px);
+    letter-spacing: -.03em; line-height: 1.08;
+    max-width: 820px; text-wrap: balance;
+  }
+  .section-head .sub { font-size: 16.5px; max-width: 640px; }
+  .section-head .more { font-size: 15px; }
+
+  /* ---------- PORTFOLIO besar ---------- */
+  .mat-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .portf-filter { gap: 10px; margin-bottom: 28px; }
+  .pf-chip { padding: 10px 18px; font-size: 14px; }
+  .portf-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; grid-auto-flow: dense; }
+  .portf-card {
+    position: relative; border: 0; border-radius: 18px;
+    background: var(--navy);
+    box-shadow: 0 10px 30px rgba(15,26,46,.12);
+  }
+  .portf-card:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(15,26,46,.22); }
+  .portf-card .pc-photo { aspect-ratio: 4/5; }
+  .portf-card.is-featured { grid-column: span 2; grid-row: span 2; order: -1; }
+  .portf-card.is-featured .pc-photo { aspect-ratio: auto; height: 100%; min-height: 100%; }
+  .pc-slide img { transition: transform .8s ease; }
+  .portf-card:hover .pc-slide.active img { transform: scale(1.05); }
+  .pc-body {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 80px 24px 22px;
+    background: linear-gradient(0deg, rgba(8,14,28,.9) 0%, rgba(8,14,28,.55) 55%, transparent 100%);
+    pointer-events: none;
+  }
+  .pc-body h3 { color: #fff; font-size: 19px; line-height: 1.25; }
+  .portf-card.is-featured .pc-body h3 { font-size: clamp(22px, 2.2vw, 30px); }
+  .pc-meta { color: rgba(255,255,255,.75); font-size: 13.5px; }
+  .pc-tag { top: 16px; left: 16px; font-size: 12px; padding: 6px 12px; z-index: 3; }
+  .pc-dots { top: 20px; bottom: auto; left: auto; right: 16px; transform: none; z-index: 3; }
+  .pc-zoom {
+    position: absolute; right: 16px; bottom: 18px; z-index: 3;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35);
+    backdrop-filter: blur(6px); pointer-events: none;
+  }
+  .portf-card .pc-body { padding-right: 72px; }
+  .pf-page { min-width: 44px; height: 44px; }
+
+  /* ---------- Lightbox galeri ---------- */
+  .lb { position: fixed; inset: 0; z-index: 100; background: #060a14; display: none; flex-direction: column; color: #fff; }
+  .lb.open { display: flex; }
+  .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+  .lb-count { font-size: 14px; opacity: .75; font-variant-numeric: tabular-nums; }
+  .lb-close, .lb-nav { width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; display: grid; place-items: center; }
+  .lb-close:hover, .lb-nav:hover { background: rgba(255,255,255,.18); }
+  .lb-stage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
+  .lb-stage img { max-width: calc(100% - 140px); max-height: 100%; object-fit: contain; border-radius: 6px; user-select: none; -webkit-user-drag: none; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); }
+  .lb-prev { left: 18px; } .lb-next { right: 18px; }
+  .lb-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 24px 22px; flex-wrap: wrap; }
+  .lb-title { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 700; font-size: 19px; }
+  .lb-meta { font-size: 14px; opacity: .72; margin-top: 2px; }
+  .lb-wa { background: #25D366; color: #fff; padding: 13px 20px; border-radius: 10px; font-weight: 600; display: inline-flex; gap: 8px; align-items: center; }
+  .lb-wa:hover { background: #1fb457; }
+  body.lb-lock { overflow: hidden; }
+
+  /* ---------- CTA, form alternatif, bar bawah ---------- */
+  .cta-form-alt { margin: 0 0 18px; font-size: 14px; opacity: .85; }
+  .cta-form-alt a { text-decoration: underline; font-weight: 600; }
+  .mbar { display: none; }
+
+  /* ---------- Animasi muncul ---------- */
+  .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rv { opacity: 1; transform: none; transition: none; }
+    .hv-slide, .hv-slide.active { transform: none; transition: opacity .3s; }
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1080px) {
+    .portf-grid { grid-template-columns: repeat(2, 1fr); }
+    .portf-card.is-featured { grid-column: span 2; grid-row: span 1; }
+    .portf-card.is-featured .pc-photo { aspect-ratio: 16/11; height: auto; }
+  }
+
+  /* ---------- HP: lebih lega dan mudah diketuk ---------- */
+  @media (max-width: 860px) {
+    :root { --gap: 14px; }
+    body[data-density] { font-size: 15.5px; padding-bottom: 68px; }
+    .wrap { padding: 0 18px; }
+    .section { padding: 56px 0; }
+    .section-head h2 { font-size: 28px !important; line-height: 1.12; }
+    .section-head .sub { font-size: 15px; }
+    .section-head .more { font-size: 15px; padding: 6px 0; }
+
+    .hero { min-height: calc(100svh - 100px); padding: 96px 0 32px; }
+    .hero-visual::after { background: linear-gradient(0deg, rgba(10,18,34,.95) 0%, rgba(10,18,34,.72) 45%, rgba(10,18,34,.25) 100%); }
+    .hero h1 { font-size: 38px !important; margin: 16px 0 14px; }
+    .hero p.lede { font-size: 16px; margin-bottom: 20px; }
+    .hero .ctas { flex-direction: column; align-items: stretch; }
+    .hero .ctas .btn, .hero .ctas .secondary { justify-content: center; text-align: center; }
+    .hero-strip { grid-template-columns: 1fr 1fr !important; gap: 14px; }
+    .hero-strip .h { font-size: 13.5px; }
+    .hero-strip .s { font-size: 12.5px; }
+    .hv-arrows { display: none; }
+    .hv-label { top: 16px; bottom: auto; left: 18px; right: auto; font-size: 12px; }
+    .hv-dots { top: 54px; bottom: auto; left: 18px; right: auto; }
+    .btn-lg { padding: 15px 20px; font-size: 16px; }
+
+    .services-grid { gap: 12px !important; }
+    .sc-body h3 { font-size: 16px; }
+    .sc-body p { font-size: 13.5px; line-height: 1.5; }
+    .sc-link { font-size: 14px; }
+    .why-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+    .why-card { padding: 20px !important; }
+    .why-card h3 { font-size: 17px; }
+    .why-card p { font-size: 14.5px; line-height: 1.6; }
+
+    #portofolio > .wrap { padding: 0 12px; }
+    .portf-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+    .portf-card.is-featured { grid-column: auto; }
+    .portf-card.is-featured .pc-photo, .portf-card .pc-photo { aspect-ratio: 4/5; }
+    .pc-body { padding: 80px 18px 18px; padding-right: 66px; }
+    .pc-body h3, .portf-card.is-featured .pc-body h3 { font-size: 19px; }
+    .pc-meta { font-size: 13.5px; }
+    .pc-tag { font-size: 12px; padding: 6px 11px; }
+    .pc-arrow { display: none; }
+    .portf-filter { flex-wrap: nowrap; overflow-x: auto; margin: 0 -12px 18px; padding: 2px 12px; scrollbar-width: none; }
+    .portf-filter::-webkit-scrollbar { display: none; }
+    .pf-chip { padding: 10px 16px; font-size: 14px; white-space: nowrap; flex-shrink: 0; }
+
+    .mat-body h3 { font-size: 16px; }
+    .mat-body > p { font-size: 13.5px; }
+    .mat-list li { font-size: 13px; }
+    .faq-item summary { padding: 16px 18px; font-size: 15.5px; }
+    .faq-body p { font-size: 14.5px; line-height: 1.65; }
+    .ps-content p { font-size: 15px; }
+    .tp-name { font-size: 13px; }
+    .tp-role { font-size: 11.5px; }
+    .tim-addr strong { font-size: 14px; }
+    .tim-addr span { font-size: 13px; }
+    .est-cat { padding: 10px 14px; font-size: 14px; }
+    .est-comp-name { font-size: 14px; }
+    .est-comp-desc { font-size: 12px; }
+    .est-cta { font-size: 15px; padding: 13px 16px; }
+    .cta-content h2 { font-size: 28px !important; }
+    .cta-content > p { font-size: 15px; }
+    .btn-cta-primary, .btn-cta-ghost { padding: 14px 18px; font-size: 15px; justify-content: center; }
+    .cta-trust { font-size: 13px; }
+    .ft-col a, .ft-ci a, .ft-ci span { font-size: 14px; }
+    .ft-col a { padding: 5px 0; display: block; }
+    .mat-grid { grid-template-columns: 1fr !important; gap: 12px !important; }
+    .mat-photo { max-height: 200px; }
+
+    .lb-stage img { max-width: 100%; border-radius: 0; }
+    .lb-nav { display: none; }
+    .lb-foot { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
+    .lb-wa { width: 100%; justify-content: center; }
+
+    .nav-cta { margin-left: auto; }
+    /* Bar bawah tetap: chat & telepon */
+    .fab-wa { display: none; }
+    .mbar {
+      display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -6px 20px rgba(15,26,46,.08);
+    }
+    .mbar a { display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border-radius: 10px; font-weight: 700; font-size: 15px; }
+    .mbar .mb-call { border: 1px solid var(--line); color: var(--navy); }
+    .mbar .mb-wa { background: #25D366; color: #fff; }
+  }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 34px !important; }
+    .section-head h2 { font-size: 26px !important; }
+    .services-grid { grid-template-columns: 1fr 1fr !important; }
+  }
 </style>
 </head>
 <body data-density="balanced">
@@ -2046,7 +2413,7 @@
 <!-- 01b: Header -->
 <header class="main">
   <div class="wrap nav">
-    <a href="#" class="logo" aria-label="Moona Architect">
+    <a href="#beranda" class="logo" aria-label="Moona Architect">
       <img src="assets/moona-logo.png" alt="Moona Architect" />
     </a>
     <nav class="menu">
@@ -2056,7 +2423,7 @@
       <a href="#portofolio">Portfolio</a>
     </nav>
     <div class="nav-cta">
-      <a href="https://whatsform.com/v5mrrk" class="btn btn-accent">
+      <a href="https://whatsform.com/v5mrrk" data-wa="konsultasi" target="_blank" rel="noopener" class="btn btn-accent">
         Konsultasi
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
@@ -2068,14 +2435,14 @@
 <section class="hero" id="beranda">
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <span class="eyebrow">Studio Arsitek Jawa Timur</span>
+      <span class="eyebrow">Studio Arsitek Tapal Kuda · Situbondo</span>
       <h1>Masa depan yang cerah,<br/>dimulai dari rumah yang tenang.</h1>
       <p class="lede">
         Studio arsitek + workshop furniture sendiri untuk keluarga muda di Jawa Timur.
         Biaya pasti dari awal, hasil sesuai desain, garansi pengerjaan.
       </p>
       <div class="ctas">
-        <a href="https://whatsform.com/v5mrrk" class="btn btn-primary btn-lg">
+        <a href="https://whatsform.com/v5mrrk" data-wa="harga" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
           Tanya Harga via WhatsApp
         </a>
@@ -2113,13 +2480,13 @@
     </div>
     <div class="hero-visual">
       <div class="hv-slides" id="hv-slides">
-        <div class="hv-slide active" style="background-image:url('assets/portfolio/bayu-1.jpg')" data-label="Kitchen Set Kak Bayu · Surabaya · 2024"></div>
-        <div class="hv-slide" style="background-image:url('assets/portfolio/rio-1.jpg')" data-label="Rumah Pak Rio Prayogo · Jakarta · 2024"></div>
-        <div class="hv-slide" style="background-image:url('assets/portfolio/indri-bed-1.jpg')" data-label="Kamar Utama Ibu Indri · Besuki · 2024"></div>
-        <div class="hv-slide" style="background-image:url('assets/portfolio/david-1.jpg')" data-label="Rumah Pak David · Situbondo · 2024"></div>
-        <div class="hv-slide" style="background-image:url('assets/portfolio/adhim-1.jpg')" data-label="AE House Pak Adhim · Situbondo · 2025"></div>
-        <div class="hv-slide" style="background-image:url('assets/portfolio/atika-1.jpg')" data-label="Kitchen Set Kak Atika · Surabaya · 2024"></div>
-        <div class="hv-slide" style="background-image:url('assets/portfolio/lukman-1.jpg')" data-label="IN House Pak Lukman · Situbondo · 2025"></div>
+        <div class="hv-slide active" style="background-image:url('assets/portfolio/bayu-1.webp')" data-label="Kitchen Set Kak Bayu · Surabaya · 2024"></div>
+        <div class="hv-slide" data-bg="assets/portfolio/rio-1.webp" data-label="Rumah Pak Rio Prayogo · Jakarta · 2024"></div>
+        <div class="hv-slide" data-bg="assets/portfolio/indri-bed-1.webp" data-label="Kamar Utama Ibu Indri · Besuki · 2024"></div>
+        <div class="hv-slide" data-bg="assets/portfolio/david-1.webp" data-label="Rumah Pak David · Situbondo · 2024"></div>
+        <div class="hv-slide" data-bg="assets/portfolio/adhim-1.webp" data-label="AE House Pak Adhim · Situbondo · 2025"></div>
+        <div class="hv-slide" data-bg="assets/portfolio/atika-1.webp" data-label="Kitchen Set Kak Atika · Surabaya · 2024"></div>
+        <div class="hv-slide" data-bg="assets/portfolio/lukman-1.webp" data-label="IN House Pak Lukman · Situbondo · 2025"></div>
       </div>
       <div class="hv-arrows">
         <button id="hv-prev" aria-label="Sebelumnya"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -2146,10 +2513,10 @@
       <a href="#portofolio" class="service-card" data-svc-cat="kitchen">
         <div class="sc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/atika-1.jpg" alt="Kitchen Set Kak Atika - sage green cabinet" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/atika-2.jpg" alt="Kitchen Set Kak Atika - countertop" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/atika-3.jpg" alt="Kitchen Set Kak Atika - upper cabinet" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/atika-4.jpg" alt="Kitchen Set Kak Atika - styling shelf" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/atika-1-sm.webp" srcset="assets/portfolio/atika-1-sm.webp 576w, assets/portfolio/atika-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-1.webp" decoding="async" alt="Kitchen Set Kak Atika - sage green cabinet" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-2-sm.webp" srcset="assets/portfolio/atika-2-sm.webp 576w, assets/portfolio/atika-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-2.webp" decoding="async" alt="Kitchen Set Kak Atika - countertop" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-3-sm.webp" srcset="assets/portfolio/atika-3-sm.webp 576w, assets/portfolio/atika-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-3.webp" decoding="async" alt="Kitchen Set Kak Atika - upper cabinet" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-4-sm.webp" srcset="assets/portfolio/atika-4-sm.webp 576w, assets/portfolio/atika-4.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-4.webp" decoding="async" alt="Kitchen Set Kak Atika - styling shelf" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2166,8 +2533,16 @@
           <span class="sc-link">Lihat 25+ proyek →</span>
         </div>
       </a>
+      <a href="#portofolio" class="service-card" data-svc-cat="eksterior">
+        <div class="sc-photo"><img src="assets/portfolio/sigit-1-sm.webp" srcset="assets/portfolio/sigit-1-sm.webp 556w, assets/portfolio/sigit-1.webp 663w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/sigit-1.webp" decoding="async" alt="SL House Pak Sigit" loading="lazy" /></div>
+        <div class="sc-body">
+          <h3>Eksterior &amp; Fasad</h3>
+          <p>Desain fasad, eksterior, dan area outdoor rumahmu, dari konsep sampai gambar kerja.</p>
+          <span class="sc-link">Lihat 5+ proyek →</span>
+        </div>
+      </a>
       <a href="#portofolio" class="service-card" data-svc-cat="wardrobe">
-        <div class="sc-photo"><img src="assets/portfolio/winda-2.jpg" alt="Lemari Pakaian Kak Winda" loading="lazy" /></div>
+        <div class="sc-photo"><img src="assets/portfolio/winda-2-sm.webp" srcset="assets/portfolio/winda-2-sm.webp 576w, assets/portfolio/winda-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/winda-2.webp" decoding="async" alt="Lemari Pakaian Kak Winda" loading="lazy" /></div>
         <div class="sc-body">
           <h3>Lemari Pakaian</h3>
           <p>Wardrobe built-in atau standar, custom sesuai bentuk kamarmu. Kapasitas penuh tanpa makan ruang.</p>
@@ -2175,7 +2550,7 @@
         </div>
       </a>
       <a href="#portofolio" class="service-card" data-svc-cat="living">
-        <div class="sc-photo"><img src="assets/portfolio/andi-1.jpg" alt="Living Room Pak Andi" loading="lazy" /></div>
+        <div class="sc-photo"><img src="assets/portfolio/andi-1-sm.webp" srcset="assets/portfolio/andi-1-sm.webp 576w, assets/portfolio/andi-1.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/andi-1.webp" decoding="async" alt="Living Room Pak Andi" loading="lazy" /></div>
         <div class="sc-body">
           <h3>Interior Ruang Keluarga</h3>
           <p>Backdrop TV, credenza, partition, built-in storage — semua jadi satu konsep yang nyatu.</p>
@@ -2183,7 +2558,7 @@
         </div>
       </a>
       <a href="#portofolio" class="service-card" data-svc-cat="bedroom">
-        <div class="sc-photo"><img src="assets/portfolio/devi-1.jpg" alt="Kamar Ibu Devi" loading="lazy" /></div>
+        <div class="sc-photo"><img src="assets/portfolio/devi-1-sm.webp" srcset="assets/portfolio/devi-1-sm.webp 536w, assets/portfolio/devi-1.webp 568w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/devi-1.webp" decoding="async" alt="Kamar Ibu Devi" loading="lazy" /></div>
         <div class="sc-body">
           <h3>Interior Kamar Tidur</h3>
           <p>Headboard, vanity, lemari, bed frame — kamar tidur yang fungsional dan tenang.</p>
@@ -2191,19 +2566,11 @@
         </div>
       </a>
       <a href="#portofolio" class="service-card" data-svc-cat="interior">
-        <div class="sc-photo"><img src="assets/portfolio/dinar-1.jpg" alt="Dinar House - fasad rumah" loading="lazy" /></div>
+        <div class="sc-photo"><img src="assets/portfolio/dinar-1-sm.webp" srcset="assets/portfolio/dinar-1-sm.webp 576w, assets/portfolio/dinar-1.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/dinar-1.webp" decoding="async" alt="Dinar House - fasad rumah" loading="lazy" /></div>
         <div class="sc-body">
           <h3>Renovasi Rumah Lengkap</h3>
           <p>Renov interior rumah dari ruang tamu sampai kamar mandi. Satu tim, satu workflow, satu kontrak.</p>
           <span class="sc-link">Lihat 12+ proyek →</span>
-        </div>
-      </a>
-      <a href="#portofolio" class="service-card" data-svc-cat="eksterior">
-        <div class="sc-photo"><img src="assets/portfolio/sigit-1.jpg" alt="SL House Pak Sigit" loading="lazy" /></div>
-        <div class="sc-body">
-          <h3>Eksterior &amp; Fasad</h3>
-          <p>Layanan selektif untuk eksterior, fasad, dan area outdoor. Konsultasi dulu untuk cek kesesuaian.</p>
-          <span class="sc-link">Lihat 5+ proyek →</span>
         </div>
       </a>
     </div>
@@ -2216,7 +2583,7 @@
     <div class="section-head">
       <div>
         <h2>Empat ketakutan yang bukan jadi masalahmu lagi.</h2>
-        <p class="sub">Renovasi rumah pertama nggak harus jadi drama. Begini cara Moona bantu.</p>
+        <p class="sub">Renovasi rumah pertama tidak harus bikin cemas. Begini cara Moona membantu.</p>
       </div>
     </div>
     <div class="why-grid">
@@ -2231,7 +2598,7 @@
         <div class="why-ico">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>
         </div>
-        <h3>Tim Ada Wujudnya, Bukan Ngilang</h3>
+        <h3>Tim Nyata, Bisa Kamu Datangi</h3>
         <p>Trauma cerita kontraktor mangkrak setelah DP? Tim arsitek dan tukang Moona berkantor tetap di workshop kami—bisa kamu datangi langsung.</p>
       </div>
       <div class="why-card">
@@ -2260,7 +2627,7 @@
         <h2>Empat langkah, dari konsultasi sampai serah kunci.</h2>
         <p class="sub">Transparan dari awal — kamu tahu persis sedang di tahap mana, biaya berapa, dan kapan selesai.</p>
       </div>
-      <a href="https://whatsform.com/v5mrrk" class="more">Mulai konsultasi →</a>
+      <a href="https://whatsform.com/v5mrrk" data-wa="konsultasi" target="_blank" rel="noopener" class="more">Mulai konsultasi →</a>
     </div>
 
     <div class="proc-stepper" id="proc-stepper">
@@ -2278,28 +2645,28 @@
       <div class="proc-viewport">
         <div class="proc-track" id="proc-track">
           <div class="proc-slide" data-screen-label="Proses 1 Konsultasi">
-            <div class="ps-illust"><img src="assets/proses-1-konsultasi.jpg" alt="Konsultasi & Survei Lokasi" /></div>
+            <div class="ps-illust"><img src="assets/proses-1-konsultasi.webp" alt="Konsultasi & Survei Lokasi" /></div>
             <div class="ps-content">
               <h3>Konsultasi &amp; Survei Lokasi</h3>
               <p>Tim arsitek Moona datang langsung ke rumahmu — gratis, tanpa biaya transport. Kami ukur ruangan, dengarkan kebutuhan dan gaya hidup keluarga, lalu diskusi referensi yang kamu mau.</p>
             </div>
           </div>
           <div class="proc-slide" data-screen-label="Proses 2 Desain">
-            <div class="ps-illust"><img src="assets/proses-2-design.jpg" alt="Desain & 3D Rendering" /></div>
+            <div class="ps-illust"><img src="assets/proses-2-design.webp" alt="Desain & 3D Rendering" /></div>
             <div class="ps-content">
               <h3>Desain &amp; 3D Rendering</h3>
               <p>Tim arsitek bersertifikat menerjemahkan idemu jadi gambar kerja, material board, dan 3D rendering yang realistis. Revisi sampai kamu puas — baru dilanjut ke tahap eksekusi.</p>
             </div>
           </div>
           <div class="proc-slide" data-screen-label="Proses 3 Produksi">
-            <div class="ps-illust"><img src="assets/proses-3-produksi.jpg" alt="Produksi di Workshop" /></div>
+            <div class="ps-illust"><img src="assets/proses-3-produksi.webp" alt="Produksi di Workshop" /></div>
             <div class="ps-content">
               <h3>Produksi &amp; Eksekusi</h3>
               <p>Furniture diproduksi 100% di workshop kami sendiri. Tim eksekusi Moona kerja langsung di lokasi — bukan disubkon ke pihak ketiga. Update progress dikirim via WhatsApp.</p>
             </div>
           </div>
           <div class="proc-slide" data-screen-label="Proses 4 Serah Kunci">
-            <div class="ps-illust"><img src="assets/proses-4-instalasi.jpg" alt="Instalasi & Serah Kunci" /></div>
+            <div class="ps-illust"><img src="assets/proses-4-instalasi.webp" alt="Instalasi & Serah Kunci" /></div>
             <div class="ps-content">
               <h3>Instalasi &amp; Serah Kunci</h3>
               <p>Pasang semua furniture, finishing, dan QC walkthrough bareng klien. Garansi pengerjaan 1 tahun — keluhan pasca-handover akan ditangani tim kami secara gratis.</p>
@@ -2323,7 +2690,7 @@
         <h2>Portfolio: 100+ rumah di seluruh Jawa Timur.</h2>
         <p class="sub">Filter berdasarkan kebutuhanmu. Setiap proyek punya cerita before-after lengkap dengan rincian biaya.</p>
       </div>
-      <a href="#" class="more">Lihat semua proyek →</a>
+      
     </div>
 
     <div class="portf-filter" id="portf-filter">
@@ -2340,11 +2707,11 @@
       <article class="portf-card" data-cat="interior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/dinar-1.jpg" alt="Dinar House - fasad rumah" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/dinar-3.jpg" alt="Dinar House - living room" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/dinar-5.jpg" alt="Dinar House - tampak samping carport" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/dinar-2.jpg" alt="Dinar House - inner courtyard" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/dinar-4.jpg" alt="Dinar House - skylight area service" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/dinar-1-sm.webp" srcset="assets/portfolio/dinar-1-sm.webp 576w, assets/portfolio/dinar-1.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/dinar-1.webp" decoding="async" alt="Dinar House - fasad rumah" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/dinar-3-sm.webp" srcset="assets/portfolio/dinar-3-sm.webp 576w, assets/portfolio/dinar-3.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/dinar-3.webp" decoding="async" alt="Dinar House - living room" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/dinar-5-sm.webp" srcset="assets/portfolio/dinar-5-sm.webp 576w, assets/portfolio/dinar-5.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/dinar-5.webp" decoding="async" alt="Dinar House - tampak samping carport" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/dinar-2-sm.webp" srcset="assets/portfolio/dinar-2-sm.webp 576w, assets/portfolio/dinar-2.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/dinar-2.webp" decoding="async" alt="Dinar House - inner courtyard" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/dinar-4-sm.webp" srcset="assets/portfolio/dinar-4-sm.webp 576w, assets/portfolio/dinar-4.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/dinar-4.webp" decoding="async" alt="Dinar House - skylight area service" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2365,10 +2732,10 @@
       <article class="portf-card" data-cat="kitchen">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/pendopo-1.jpg" alt="Kitchen Set Pendopo - dining & kitchen view" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/pendopo-2.jpg" alt="Kitchen Set Pendopo - countertop & green marble backsplash" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/pendopo-3.jpg" alt="Kitchen Set Pendopo - upper cabinet & LED ceiling" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/pendopo-4.jpg" alt="Kitchen Set Pendopo - shelf with decor" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/pendopo-1-sm.webp" srcset="assets/portfolio/pendopo-1-sm.webp 540w, assets/portfolio/pendopo-1.webp 1200w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/pendopo-1.webp" decoding="async" alt="Kitchen Set Pendopo - dining & kitchen view" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/pendopo-2-sm.webp" srcset="assets/portfolio/pendopo-2-sm.webp 540w, assets/portfolio/pendopo-2.webp 1200w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/pendopo-2.webp" decoding="async" alt="Kitchen Set Pendopo - countertop & green marble backsplash" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/pendopo-3-sm.webp" srcset="assets/portfolio/pendopo-3-sm.webp 540w, assets/portfolio/pendopo-3.webp 1200w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/pendopo-3.webp" decoding="async" alt="Kitchen Set Pendopo - upper cabinet & LED ceiling" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/pendopo-4-sm.webp" srcset="assets/portfolio/pendopo-4-sm.webp 540w, assets/portfolio/pendopo-4.webp 1200w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/pendopo-4.webp" decoding="async" alt="Kitchen Set Pendopo - shelf with decor" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2388,10 +2755,10 @@
       <article class="portf-card" data-cat="wardrobe">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/danar-1.jpg" alt="Wardrobe Pak Danar - full view dengan meja rias" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/danar-2.jpg" alt="Wardrobe Pak Danar - sliding rack & meja rias kayu" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/danar-3.jpg" alt="Wardrobe Pak Danar - sliding door terbuka" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/danar-4.jpg" alt="Wardrobe Pak Danar - panel sliding tertutup" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/danar-1-sm.webp" srcset="assets/portfolio/danar-1-sm.webp 577w, assets/portfolio/danar-1.webp 848w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/danar-1.webp" decoding="async" alt="Wardrobe Pak Danar - full view dengan meja rias" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/danar-2-sm.webp" srcset="assets/portfolio/danar-2-sm.webp 581w, assets/portfolio/danar-2.webp 716w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/danar-2.webp" decoding="async" alt="Wardrobe Pak Danar - sliding rack & meja rias kayu" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/danar-3-sm.webp" srcset="assets/portfolio/danar-3-sm.webp 596w, assets/portfolio/danar-3.webp 714w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/danar-3.webp" decoding="async" alt="Wardrobe Pak Danar - sliding door terbuka" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/danar-4-sm.webp" srcset="assets/portfolio/danar-4-sm.webp 593w, assets/portfolio/danar-4.webp 712w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/danar-4.webp" decoding="async" alt="Wardrobe Pak Danar - panel sliding tertutup" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2411,9 +2778,9 @@
       <article class="portf-card" data-cat="wardrobe">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/winda-1.jpg" alt="Lemari Pakaian Kak Winda - semua pintu terbuka, tampak rak dalam dengan accent lighting" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/winda-2.jpg" alt="Lemari Pakaian Kak Winda - tampak depan tertutup, finish soft grey + display niche LED" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/winda-3.jpg" alt="Lemari Pakaian Kak Winda - detail rak hanger + drawer + sliding accessory rack" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/winda-1-sm.webp" srcset="assets/portfolio/winda-1-sm.webp 576w, assets/portfolio/winda-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/winda-1.webp" decoding="async" alt="Lemari Pakaian Kak Winda - semua pintu terbuka, tampak rak dalam dengan accent lighting" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/winda-2-sm.webp" srcset="assets/portfolio/winda-2-sm.webp 576w, assets/portfolio/winda-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/winda-2.webp" decoding="async" alt="Lemari Pakaian Kak Winda - tampak depan tertutup, finish soft grey + display niche LED" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/winda-3-sm.webp" srcset="assets/portfolio/winda-3-sm.webp 576w, assets/portfolio/winda-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/winda-3.webp" decoding="async" alt="Lemari Pakaian Kak Winda - detail rak hanger + drawer + sliding accessory rack" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2432,12 +2799,12 @@
       <article class="portf-card" data-cat="kitchen">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/indri-1.jpg" alt="Kitchen Set Ibu Indri - U-shape full view" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-2.jpg" alt="Kitchen Set Ibu Indri - corner cabinet" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-3.jpg" alt="Kitchen Set Ibu Indri - dining adjacent" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-4.jpg" alt="Kitchen Set Ibu Indri - upper cabinet & sink" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-5.jpg" alt="Kitchen Set Ibu Indri - cutlery drawer detail" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-6.jpg" alt="Kitchen Set Ibu Indri - storage drawer detail" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/indri-1-sm.webp" srcset="assets/portfolio/indri-1-sm.webp 540w, assets/portfolio/indri-1.webp 1200w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-1.webp" decoding="async" alt="Kitchen Set Ibu Indri - U-shape full view" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-2-sm.webp" srcset="assets/portfolio/indri-2-sm.webp 540w, assets/portfolio/indri-2.webp 1200w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-2.webp" decoding="async" alt="Kitchen Set Ibu Indri - corner cabinet" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-3-sm.webp" srcset="assets/portfolio/indri-3-sm.webp 540w, assets/portfolio/indri-3.webp 1200w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-3.webp" decoding="async" alt="Kitchen Set Ibu Indri - dining adjacent" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-4-sm.webp" srcset="assets/portfolio/indri-4-sm.webp 576w, assets/portfolio/indri-4.webp 1280w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-4.webp" decoding="async" alt="Kitchen Set Ibu Indri - upper cabinet & sink" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-5-sm.webp" srcset="assets/portfolio/indri-5-sm.webp 540w, assets/portfolio/indri-5.webp 1200w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-5.webp" decoding="async" alt="Kitchen Set Ibu Indri - cutlery drawer detail" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-6-sm.webp" srcset="assets/portfolio/indri-6-sm.webp 540w, assets/portfolio/indri-6.webp 1200w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-6.webp" decoding="async" alt="Kitchen Set Ibu Indri - storage drawer detail" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2459,12 +2826,12 @@
       <article class="portf-card" data-cat="kitchen">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/atika-1.jpg" alt="Kitchen Set Kak Atika - L-shape full view dengan fluted wall sage green + cabinet kayu natural" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/atika-5.jpg" alt="Kitchen Set Kak Atika - tampak depan tertutup, sage green clean dengan ventilasi" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/atika-3.jpg" alt="Kitchen Set Kak Atika - storage bawah terbuka, gas + drawer + niche dispenser" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/atika-6.jpg" alt="Kitchen Set Kak Atika - sisi sink dengan kulkas built-in" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/atika-4.jpg" alt="Kitchen Set Kak Atika - detail rak piring + sink dengan keran hitam matte" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/atika-2.jpg" alt="Kitchen Set Kak Atika - detail tall cabinet pull-out rack + niche air fryer" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/atika-1-sm.webp" srcset="assets/portfolio/atika-1-sm.webp 576w, assets/portfolio/atika-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-1.webp" decoding="async" alt="Kitchen Set Kak Atika - L-shape full view dengan fluted wall sage green + cabinet kayu natural" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-5-sm.webp" srcset="assets/portfolio/atika-5-sm.webp 576w, assets/portfolio/atika-5.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-5.webp" decoding="async" alt="Kitchen Set Kak Atika - tampak depan tertutup, sage green clean dengan ventilasi" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-3-sm.webp" srcset="assets/portfolio/atika-3-sm.webp 576w, assets/portfolio/atika-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-3.webp" decoding="async" alt="Kitchen Set Kak Atika - storage bawah terbuka, gas + drawer + niche dispenser" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-6-sm.webp" srcset="assets/portfolio/atika-6-sm.webp 576w, assets/portfolio/atika-6.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-6.webp" decoding="async" alt="Kitchen Set Kak Atika - sisi sink dengan kulkas built-in" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-4-sm.webp" srcset="assets/portfolio/atika-4-sm.webp 576w, assets/portfolio/atika-4.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-4.webp" decoding="async" alt="Kitchen Set Kak Atika - detail rak piring + sink dengan keran hitam matte" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/atika-2-sm.webp" srcset="assets/portfolio/atika-2-sm.webp 576w, assets/portfolio/atika-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/atika-2.webp" decoding="async" alt="Kitchen Set Kak Atika - detail tall cabinet pull-out rack + niche air fryer" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2486,10 +2853,10 @@
       <article class="portf-card" data-cat="kitchen">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/ferlinda-3.jpg" alt="Kitchen Set Ibu Ferlinda - I-shape full view, kayu natural + putih dengan marble backsplash" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/ferlinda-2.jpg" alt="Kitchen Set Ibu Ferlinda - close-up upper cabinet dengan LED strip warm + niche kayu natural" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/ferlinda-4.jpg" alt="Kitchen Set Ibu Ferlinda - detail marble countertop + drawer kayu natural recessed handle" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/ferlinda-1.jpg" alt="Kitchen Set Ibu Ferlinda - perspektif rendah ke gas dengan ceiling kayu + LED cove + marble backsplash" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/ferlinda-3-sm.webp" srcset="assets/portfolio/ferlinda-3-sm.webp 576w, assets/portfolio/ferlinda-3.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/ferlinda-3.webp" decoding="async" alt="Kitchen Set Ibu Ferlinda - I-shape full view, kayu natural + putih dengan marble backsplash" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/ferlinda-2-sm.webp" srcset="assets/portfolio/ferlinda-2-sm.webp 576w, assets/portfolio/ferlinda-2.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/ferlinda-2.webp" decoding="async" alt="Kitchen Set Ibu Ferlinda - close-up upper cabinet dengan LED strip warm + niche kayu natural" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/ferlinda-4-sm.webp" srcset="assets/portfolio/ferlinda-4-sm.webp 576w, assets/portfolio/ferlinda-4.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/ferlinda-4.webp" decoding="async" alt="Kitchen Set Ibu Ferlinda - detail marble countertop + drawer kayu natural recessed handle" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/ferlinda-1-sm.webp" srcset="assets/portfolio/ferlinda-1-sm.webp 576w, assets/portfolio/ferlinda-1.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/ferlinda-1.webp" decoding="async" alt="Kitchen Set Ibu Ferlinda - perspektif rendah ke gas dengan ceiling kayu + LED cove + marble backsplash" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2509,10 +2876,10 @@
       <article class="portf-card" data-cat="kitchen">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/erika-3.jpg" alt="Kitchen Set Ibu Erika - I-shape full view, dark walnut + grey matte + marble backsplash dramatic" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/erika-1.jpg" alt="Kitchen Set Ibu Erika - sisi sink dengan kulkas built-in + marble splash + LED warm under cabinet" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/erika-2.jpg" alt="Kitchen Set Ibu Erika - perspektif sisi gas + jendela kayu solid + tall cabinet grey matte" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/erika-4.jpg" alt="Kitchen Set Ibu Erika - detail sink hitam matte + keran black + marble splash + power outlet hitam" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/erika-3-sm.webp" srcset="assets/portfolio/erika-3-sm.webp 576w, assets/portfolio/erika-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/erika-3.webp" decoding="async" alt="Kitchen Set Ibu Erika - I-shape full view, dark walnut + grey matte + marble backsplash dramatic" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erika-1-sm.webp" srcset="assets/portfolio/erika-1-sm.webp 576w, assets/portfolio/erika-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/erika-1.webp" decoding="async" alt="Kitchen Set Ibu Erika - sisi sink dengan kulkas built-in + marble splash + LED warm under cabinet" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erika-2-sm.webp" srcset="assets/portfolio/erika-2-sm.webp 576w, assets/portfolio/erika-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/erika-2.webp" decoding="async" alt="Kitchen Set Ibu Erika - perspektif sisi gas + jendela kayu solid + tall cabinet grey matte" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erika-4-sm.webp" srcset="assets/portfolio/erika-4-sm.webp 576w, assets/portfolio/erika-4.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/erika-4.webp" decoding="async" alt="Kitchen Set Ibu Erika - detail sink hitam matte + keran black + marble splash + power outlet hitam" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2532,10 +2899,10 @@
       <article class="portf-card" data-cat="kitchen">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/bayu-1.jpg" alt="Kitchen Set Kak Bayu - U-shape walnut + putih dengan calacatta backsplash + storage organizer terbuka" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/bayu-4.jpg" alt="Kitchen Set Kak Bayu - perspektif tampak depan walnut + calacatta + breakfast bar fluted" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/bayu-2.jpg" alt="Kitchen Set Kak Bayu - detail breakfast bar marble calacatta + stool kayu + label COPI/TEH/GULA" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/bayu-3.jpg" alt="Kitchen Set Kak Bayu - small kitchen L-shape dengan breakfast bar fluted + pendant copper" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/bayu-1-sm.webp" srcset="assets/portfolio/bayu-1-sm.webp 576w, assets/portfolio/bayu-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/bayu-1.webp" decoding="async" alt="Kitchen Set Kak Bayu - U-shape walnut + putih dengan calacatta backsplash + storage organizer terbuka" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/bayu-4-sm.webp" srcset="assets/portfolio/bayu-4-sm.webp 576w, assets/portfolio/bayu-4.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/bayu-4.webp" decoding="async" alt="Kitchen Set Kak Bayu - perspektif tampak depan walnut + calacatta + breakfast bar fluted" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/bayu-2-sm.webp" srcset="assets/portfolio/bayu-2-sm.webp 576w, assets/portfolio/bayu-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/bayu-2.webp" decoding="async" alt="Kitchen Set Kak Bayu - detail breakfast bar marble calacatta + stool kayu + label COPI/TEH/GULA" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/bayu-3-sm.webp" srcset="assets/portfolio/bayu-3-sm.webp 576w, assets/portfolio/bayu-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/bayu-3.webp" decoding="async" alt="Kitchen Set Kak Bayu - small kitchen L-shape dengan breakfast bar fluted + pendant copper" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2555,10 +2922,10 @@
       <article class="portf-card" data-cat="living">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/andi-1.jpg" alt="Living Room Pak Andi - frontal view sofa abu + TV blue marble backdrop + bookshelf walnut symmetric" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/andi-4.jpg" alt="Living Room Pak Andi - perspektif dari window, parquet herringbone + sofa modular" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/andi-2.jpg" alt="Living Room Pak Andi - sisi swivel chair + bookshelf walnut + TV blue marble" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/andi-3.jpg" alt="Living Room Pak Andi - perspektif balkon dengan sliding glass door + reading chair" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/andi-1-sm.webp" srcset="assets/portfolio/andi-1-sm.webp 576w, assets/portfolio/andi-1.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/andi-1.webp" decoding="async" alt="Living Room Pak Andi - frontal view sofa abu + TV blue marble backdrop + bookshelf walnut symmetric" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/andi-4-sm.webp" srcset="assets/portfolio/andi-4-sm.webp 576w, assets/portfolio/andi-4.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/andi-4.webp" decoding="async" alt="Living Room Pak Andi - perspektif dari window, parquet herringbone + sofa modular" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/andi-2-sm.webp" srcset="assets/portfolio/andi-2-sm.webp 576w, assets/portfolio/andi-2.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/andi-2.webp" decoding="async" alt="Living Room Pak Andi - sisi swivel chair + bookshelf walnut + TV blue marble" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/andi-3-sm.webp" srcset="assets/portfolio/andi-3-sm.webp 576w, assets/portfolio/andi-3.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/andi-3.webp" decoding="async" alt="Living Room Pak Andi - perspektif balkon dengan sliding glass door + reading chair" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2578,11 +2945,11 @@
       <article class="portf-card" data-cat="living">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/lukman-1.jpg" alt="IN House Pak Lukman - living room double height dengan onyx feature wall + chandelier crystal" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/lukman-2.jpg" alt="IN House Pak Lukman - chandelier crystal grand + onyx wall + railing besi tempa" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/lukman-3.jpg" alt="IN House Pak Lukman - sofa boucle cream + bookshelf gold trim + view garden" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/lukman-4.jpg" alt="IN House Pak Lukman - sitting area dengan marble book-match + ring chandelier gold" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/lukman-5.jpg" alt="IN House Pak Lukman - master bedroom dengan marble headboard + sconces gold" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/lukman-1-sm.webp" srcset="assets/portfolio/lukman-1-sm.webp 576w, assets/portfolio/lukman-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-1.webp" decoding="async" alt="IN House Pak Lukman - living room double height dengan onyx feature wall + chandelier crystal" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-2-sm.webp" srcset="assets/portfolio/lukman-2-sm.webp 576w, assets/portfolio/lukman-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-2.webp" decoding="async" alt="IN House Pak Lukman - chandelier crystal grand + onyx wall + railing besi tempa" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-3-sm.webp" srcset="assets/portfolio/lukman-3-sm.webp 576w, assets/portfolio/lukman-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-3.webp" decoding="async" alt="IN House Pak Lukman - sofa boucle cream + bookshelf gold trim + view garden" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-4-sm.webp" srcset="assets/portfolio/lukman-4-sm.webp 576w, assets/portfolio/lukman-4.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-4.webp" decoding="async" alt="IN House Pak Lukman - sitting area dengan marble book-match + ring chandelier gold" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-5-sm.webp" srcset="assets/portfolio/lukman-5-sm.webp 576w, assets/portfolio/lukman-5.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-5.webp" decoding="async" alt="IN House Pak Lukman - master bedroom dengan marble headboard + sconces gold" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2603,10 +2970,10 @@
       <article class="portf-card" data-cat="bedroom">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/devi-1.jpg" alt="Kamar Ibu Devi - headboard upholstered cream dengan grid panel teal + walnut" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/devi-2.jpg" alt="Kamar Ibu Devi - detail panel headboard dengan pendant lamp gold" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/devi-3.jpg" alt="Kamar Ibu Devi - tampak depan tempat tidur dengan side table walnut" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/devi-4.jpg" alt="Kamar Ibu Devi - meja rias custom dengan wardrobe walnut + cove lighting" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/devi-1-sm.webp" srcset="assets/portfolio/devi-1-sm.webp 536w, assets/portfolio/devi-1.webp 568w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/devi-1.webp" decoding="async" alt="Kamar Ibu Devi - headboard upholstered cream dengan grid panel teal + walnut" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/devi-2-sm.webp" srcset="assets/portfolio/devi-2-sm.webp 540w, assets/portfolio/devi-2.webp 569w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/devi-2.webp" decoding="async" alt="Kamar Ibu Devi - detail panel headboard dengan pendant lamp gold" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/devi-3-sm.webp" srcset="assets/portfolio/devi-3-sm.webp 542w, assets/portfolio/devi-3.webp 569w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/devi-3.webp" decoding="async" alt="Kamar Ibu Devi - tampak depan tempat tidur dengan side table walnut" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/devi-4-sm.webp" srcset="assets/portfolio/devi-4-sm.webp 542w, assets/portfolio/devi-4.webp 568w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/devi-4.webp" decoding="async" alt="Kamar Ibu Devi - meja rias custom dengan wardrobe walnut + cove lighting" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2626,9 +2993,9 @@
       <article class="portf-card" data-cat="bedroom">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/elfira-1.jpg" alt="Kamar Kak Elfira - wardrobe putih + working area dengan rak panel kayu + cove lighting" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/elfira-2.jpg" alt="Kamar Kak Elfira - tempat tidur + headboard cove lighting + nightstand walnut" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/elfira-3.jpg" alt="Kamar Kak Elfira - area belajar anak dengan meja walnut floating + lantai vinyl kayu" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/elfira-1-sm.webp" srcset="assets/portfolio/elfira-1-sm.webp 576w, assets/portfolio/elfira-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/elfira-1.webp" decoding="async" alt="Kamar Kak Elfira - wardrobe putih + working area dengan rak panel kayu + cove lighting" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/elfira-2-sm.webp" srcset="assets/portfolio/elfira-2-sm.webp 576w, assets/portfolio/elfira-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/elfira-2.webp" decoding="async" alt="Kamar Kak Elfira - tempat tidur + headboard cove lighting + nightstand walnut" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/elfira-3-sm.webp" srcset="assets/portfolio/elfira-3-sm.webp 576w, assets/portfolio/elfira-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/elfira-3.webp" decoding="async" alt="Kamar Kak Elfira - area belajar anak dengan meja walnut floating + lantai vinyl kayu" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2647,10 +3014,10 @@
       <article class="portf-card" data-cat="bedroom">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/indri-bed-1.jpg" alt="Kamar Utama Ibu Indri - wardrobe LED + TV marble + tempat tidur classic" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-bed-2.jpg" alt="Kamar Utama Ibu Indri - headboard velvet + marble accent + wall sconce gold" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-bed-3.jpg" alt="Kamar Utama Ibu Indri - balkon wrought iron + ceiling decoration + fluted wall walnut" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-bed-4.jpg" alt="Kamar Utama Ibu Indri - detail wardrobe panel akrilik LED + handle gold + marble TV backdrop" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/indri-bed-1-sm.webp" srcset="assets/portfolio/indri-bed-1-sm.webp 576w, assets/portfolio/indri-bed-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-bed-1.webp" decoding="async" alt="Kamar Utama Ibu Indri - wardrobe LED + TV marble + tempat tidur classic" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-bed-2-sm.webp" srcset="assets/portfolio/indri-bed-2-sm.webp 576w, assets/portfolio/indri-bed-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-bed-2.webp" decoding="async" alt="Kamar Utama Ibu Indri - headboard velvet + marble accent + wall sconce gold" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-bed-3-sm.webp" srcset="assets/portfolio/indri-bed-3-sm.webp 576w, assets/portfolio/indri-bed-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-bed-3.webp" decoding="async" alt="Kamar Utama Ibu Indri - balkon wrought iron + ceiling decoration + fluted wall walnut" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-bed-4-sm.webp" srcset="assets/portfolio/indri-bed-4-sm.webp 576w, assets/portfolio/indri-bed-4.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-bed-4.webp" decoding="async" alt="Kamar Utama Ibu Indri - detail wardrobe panel akrilik LED + handle gold + marble TV backdrop" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2670,11 +3037,11 @@
       <article class="portf-card" data-cat="bedroom">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/indri-anak-1.jpg" alt="Kamar Anak Ibu Indri - wide view tempat tidur + headboard panel + meja belajar + sliding door pink classic" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-anak-4.jpg" alt="Kamar Anak Ibu Indri - tempat tidur dengan boucle pink chair + cermin floor-to-ceiling pink classic" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-anak-5.jpg" alt="Kamar Anak Ibu Indri - close-up headboard fluted kayu + LED warm + cove ceiling decoration" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-anak-3.jpg" alt="Kamar Anak Ibu Indri - sisi meja belajar dengan wardrobe putih handle gold + open shelf" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-anak-2.jpg" alt="Kamar Anak Ibu Indri - detail sliding door pink classic + wardrobe putih handle gold" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/indri-anak-1-sm.webp" srcset="assets/portfolio/indri-anak-1-sm.webp 576w, assets/portfolio/indri-anak-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-anak-1.webp" decoding="async" alt="Kamar Anak Ibu Indri - wide view tempat tidur + headboard panel + meja belajar + sliding door pink classic" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-anak-4-sm.webp" srcset="assets/portfolio/indri-anak-4-sm.webp 576w, assets/portfolio/indri-anak-4.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-anak-4.webp" decoding="async" alt="Kamar Anak Ibu Indri - tempat tidur dengan boucle pink chair + cermin floor-to-ceiling pink classic" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-anak-5-sm.webp" srcset="assets/portfolio/indri-anak-5-sm.webp 576w, assets/portfolio/indri-anak-5.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-anak-5.webp" decoding="async" alt="Kamar Anak Ibu Indri - close-up headboard fluted kayu + LED warm + cove ceiling decoration" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-anak-3-sm.webp" srcset="assets/portfolio/indri-anak-3-sm.webp 576w, assets/portfolio/indri-anak-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-anak-3.webp" decoding="async" alt="Kamar Anak Ibu Indri - sisi meja belajar dengan wardrobe putih handle gold + open shelf" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-anak-2-sm.webp" srcset="assets/portfolio/indri-anak-2-sm.webp 576w, assets/portfolio/indri-anak-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-anak-2.webp" decoding="async" alt="Kamar Anak Ibu Indri - detail sliding door pink classic + wardrobe putih handle gold" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2695,11 +3062,11 @@
       <article class="portf-card" data-cat="bedroom">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/lukman-1.jpg" alt="Kamar Anak Pak Lukman - wide view tempat tidur biru + wallpaper rocket + wardrobe putih + meja belajar" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/lukman-4.jpg" alt="Kamar Anak Pak Lukman - perspektif dari pintu, mural rocket + wardrobe + meja belajar bunny chair" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/lukman-3.jpg" alt="Kamar Anak Pak Lukman - tempat tidur dengan storage drawer dot pattern terbuka, multi storage" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/lukman-5.jpg" alt="Kamar Anak Pak Lukman - close-up wardrobe putih + display niche LED + meja belajar built-in" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/lukman-2.jpg" alt="Kamar Anak Pak Lukman - detail meja belajar + drawer terbuka + bunny chair" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/lukman-1-sm.webp" srcset="assets/portfolio/lukman-1-sm.webp 576w, assets/portfolio/lukman-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-1.webp" decoding="async" alt="Kamar Anak Pak Lukman - wide view tempat tidur biru + wallpaper rocket + wardrobe putih + meja belajar" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-4-sm.webp" srcset="assets/portfolio/lukman-4-sm.webp 576w, assets/portfolio/lukman-4.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-4.webp" decoding="async" alt="Kamar Anak Pak Lukman - perspektif dari pintu, mural rocket + wardrobe + meja belajar bunny chair" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-3-sm.webp" srcset="assets/portfolio/lukman-3-sm.webp 576w, assets/portfolio/lukman-3.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-3.webp" decoding="async" alt="Kamar Anak Pak Lukman - tempat tidur dengan storage drawer dot pattern terbuka, multi storage" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-5-sm.webp" srcset="assets/portfolio/lukman-5-sm.webp 576w, assets/portfolio/lukman-5.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-5.webp" decoding="async" alt="Kamar Anak Pak Lukman - close-up wardrobe putih + display niche LED + meja belajar built-in" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/lukman-2-sm.webp" srcset="assets/portfolio/lukman-2-sm.webp 576w, assets/portfolio/lukman-2.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/lukman-2.webp" decoding="async" alt="Kamar Anak Pak Lukman - detail meja belajar + drawer terbuka + bunny chair" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2720,9 +3087,9 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/indri-ext-1.jpg" alt="In House Ibu Indri - fasad depan simetris" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-ext-2.jpg" alt="In House Ibu Indri - tampak perspektif kanan" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/indri-ext-3.jpg" alt="In House Ibu Indri - tampak perspektif kiri dengan pagar wrought iron" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/indri-ext-1-sm.webp" srcset="assets/portfolio/indri-ext-1-sm.webp 720w, assets/portfolio/indri-ext-1.webp 1600w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-ext-1.webp" decoding="async" alt="In House Ibu Indri - fasad depan simetris" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-ext-2-sm.webp" srcset="assets/portfolio/indri-ext-2-sm.webp 720w, assets/portfolio/indri-ext-2.webp 1600w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-ext-2.webp" decoding="async" alt="In House Ibu Indri - tampak perspektif kanan" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/indri-ext-3-sm.webp" srcset="assets/portfolio/indri-ext-3-sm.webp 720w, assets/portfolio/indri-ext-3.webp 1599w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/indri-ext-3.webp" decoding="async" alt="In House Ibu Indri - tampak perspektif kiri dengan pagar wrought iron" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2741,9 +3108,9 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/sigit-1.jpg" alt="SL House Pak Sigit - perspektif kanan dengan carport" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/sigit-2.jpg" alt="SL House Pak Sigit - tampak depan vertical louvre kayu" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/sigit-3.jpg" alt="SL House Pak Sigit - perspektif kiri dengan rooftop pergola" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/sigit-1-sm.webp" srcset="assets/portfolio/sigit-1-sm.webp 556w, assets/portfolio/sigit-1.webp 663w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/sigit-1.webp" decoding="async" alt="SL House Pak Sigit - perspektif kanan dengan carport" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/sigit-2-sm.webp" srcset="assets/portfolio/sigit-2-sm.webp 574w, assets/portfolio/sigit-2.webp 663w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/sigit-2.webp" decoding="async" alt="SL House Pak Sigit - tampak depan vertical louvre kayu" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/sigit-3-sm.webp" srcset="assets/portfolio/sigit-3-sm.webp 574w, assets/portfolio/sigit-3.webp 668w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/sigit-3.webp" decoding="async" alt="SL House Pak Sigit - perspektif kiri dengan rooftop pergola" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2762,9 +3129,9 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/rio-1.jpg" alt="Rumah Pak Rio Prayogo - tampak depan simetris dengan canopy kaca" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/rio-2.jpg" alt="Rumah Pak Rio Prayogo - perspektif kanan dengan carport" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/rio-3.jpg" alt="Rumah Pak Rio Prayogo - perspektif kiri" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/rio-1-sm.webp" srcset="assets/portfolio/rio-1-sm.webp 720w, assets/portfolio/rio-1.webp 1364w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/rio-1.webp" decoding="async" alt="Rumah Pak Rio Prayogo - tampak depan simetris dengan canopy kaca" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/rio-2-sm.webp" srcset="assets/portfolio/rio-2-sm.webp 720w, assets/portfolio/rio-2.webp 1360w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/rio-2.webp" decoding="async" alt="Rumah Pak Rio Prayogo - perspektif kanan dengan carport" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/rio-3-sm.webp" srcset="assets/portfolio/rio-3-sm.webp 720w, assets/portfolio/rio-3.webp 1354w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/rio-3.webp" decoding="async" alt="Rumah Pak Rio Prayogo - perspektif kiri" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2783,9 +3150,9 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/erlisa-1.jpg" alt="Rumah Ibu Erlisa - tampak depan simetris flat roof + concrete finish" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/erlisa-2.jpg" alt="Rumah Ibu Erlisa - perspektif kanan louvre kayu" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/erlisa-3.jpg" alt="Rumah Ibu Erlisa - perspektif kiri detail door panel kayu" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/erlisa-1-sm.webp" srcset="assets/portfolio/erlisa-1-sm.webp 720w, assets/portfolio/erlisa-1.webp 1355w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/erlisa-1.webp" decoding="async" alt="Rumah Ibu Erlisa - tampak depan simetris flat roof + concrete finish" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erlisa-2-sm.webp" srcset="assets/portfolio/erlisa-2-sm.webp 720w, assets/portfolio/erlisa-2.webp 1357w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/erlisa-2.webp" decoding="async" alt="Rumah Ibu Erlisa - perspektif kanan louvre kayu" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/erlisa-3-sm.webp" srcset="assets/portfolio/erlisa-3-sm.webp 720w, assets/portfolio/erlisa-3.webp 1357w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/erlisa-3.webp" decoding="async" alt="Rumah Ibu Erlisa - perspektif kiri detail door panel kayu" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2804,8 +3171,8 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/winata-1.jpg" alt="Rumah Pak Winata - perspektif sudut dengan louvre kayu vertikal" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/winata-2.jpg" alt="Rumah Pak Winata - tampak depan simetris dengan travertine accent" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/winata-1-sm.webp" srcset="assets/portfolio/winata-1-sm.webp 720w, assets/portfolio/winata-1.webp 1060w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/winata-1.webp" decoding="async" alt="Rumah Pak Winata - perspektif sudut dengan louvre kayu vertikal" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/winata-2-sm.webp" srcset="assets/portfolio/winata-2-sm.webp 720w, assets/portfolio/winata-2.webp 1352w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/winata-2.webp" decoding="async" alt="Rumah Pak Winata - tampak depan simetris dengan travertine accent" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2823,9 +3190,9 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/david-1.jpg" alt="Rumah Pak David - perspektif sudut neo classic dengan pagar besi tempa" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/david-2.jpg" alt="Rumah Pak David - tampak depan simetris atap mansard" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/david-3.jpg" alt="Rumah Pak David - detail entrance pintu biru signature" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/david-1-sm.webp" srcset="assets/portfolio/david-1-sm.webp 720w, assets/portfolio/david-1.webp 1357w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/david-1.webp" decoding="async" alt="Rumah Pak David - perspektif sudut neo classic dengan pagar besi tempa" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/david-2-sm.webp" srcset="assets/portfolio/david-2-sm.webp 720w, assets/portfolio/david-2.webp 1356w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/david-2.webp" decoding="async" alt="Rumah Pak David - tampak depan simetris atap mansard" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/david-3-sm.webp" srcset="assets/portfolio/david-3-sm.webp 720w, assets/portfolio/david-3.webp 1352w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/david-3.webp" decoding="async" alt="Rumah Pak David - detail entrance pintu biru signature" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2844,9 +3211,9 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/billah-1.jpg" alt="Billah House - tampak depan simetris classic minimalis dengan portico" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/billah-2.jpg" alt="Billah House - perspektif sudut dengan roster putih dekoratif" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/billah-3.jpg" alt="Billah House - detail samping roster pattern + landscape" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/billah-1-sm.webp" srcset="assets/portfolio/billah-1-sm.webp 720w, assets/portfolio/billah-1.webp 1361w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/billah-1.webp" decoding="async" alt="Billah House - tampak depan simetris classic minimalis dengan portico" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/billah-2-sm.webp" srcset="assets/portfolio/billah-2-sm.webp 720w, assets/portfolio/billah-2.webp 1341w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/billah-2.webp" decoding="async" alt="Billah House - perspektif sudut dengan roster putih dekoratif" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/billah-3-sm.webp" srcset="assets/portfolio/billah-3-sm.webp 570w, assets/portfolio/billah-3.webp 570w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/billah-3.webp" decoding="async" alt="Billah House - detail samping roster pattern + landscape" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2865,9 +3232,9 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/fanji-1.jpg" alt="Fanji House - tampak depan double gable putih dengan rolling door dua warna kuning + maroon" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/fanji-2.jpg" alt="Fanji House - tampak frontal dengan teras pagar besi + jendela kayu solid" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/fanji-3.jpg" alt="Fanji House - perspektif sudut dengan double gable putih + carport" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/fanji-1-sm.webp" srcset="assets/portfolio/fanji-1-sm.webp 576w, assets/portfolio/fanji-1.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/fanji-1.webp" decoding="async" alt="Fanji House - tampak depan double gable putih dengan rolling door dua warna kuning + maroon" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/fanji-2-sm.webp" srcset="assets/portfolio/fanji-2-sm.webp 576w, assets/portfolio/fanji-2.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/fanji-2.webp" decoding="async" alt="Fanji House - tampak frontal dengan teras pagar besi + jendela kayu solid" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/fanji-3-sm.webp" srcset="assets/portfolio/fanji-3-sm.webp 576w, assets/portfolio/fanji-3.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/fanji-3.webp" decoding="async" alt="Fanji House - perspektif sudut dengan double gable putih + carport" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2886,11 +3253,11 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/adhim-1.jpg" alt="AE House Pak Adhim - tampak depan night render dengan warm landscape lighting + reflektif jalan basah" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/adhim-3.jpg" alt="AE House Pak Adhim - tampak depan dramatic dengan moody overcast sky" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/adhim-5.jpg" alt="AE House Pak Adhim - daytime full view dengan tropical landscape + driveway" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/adhim-4.jpg" alt="AE House Pak Adhim - twilight dengan strip LED carport + cloudy sky" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/adhim-2.jpg" alt="AE House Pak Adhim - perspektif sudut samping dengan orang berpayung + suasana hujan" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/adhim-1-sm.webp" srcset="assets/portfolio/adhim-1-sm.webp 577w, assets/portfolio/adhim-1.webp 865w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/adhim-1.webp" decoding="async" alt="AE House Pak Adhim - tampak depan night render dengan warm landscape lighting + reflektif jalan basah" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/adhim-3-sm.webp" srcset="assets/portfolio/adhim-3-sm.webp 577w, assets/portfolio/adhim-3.webp 865w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/adhim-3.webp" decoding="async" alt="AE House Pak Adhim - tampak depan dramatic dengan moody overcast sky" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/adhim-5-sm.webp" srcset="assets/portfolio/adhim-5-sm.webp 577w, assets/portfolio/adhim-5.webp 865w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/adhim-5.webp" decoding="async" alt="AE House Pak Adhim - daytime full view dengan tropical landscape + driveway" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/adhim-4-sm.webp" srcset="assets/portfolio/adhim-4-sm.webp 577w, assets/portfolio/adhim-4.webp 865w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/adhim-4.webp" decoding="async" alt="AE House Pak Adhim - twilight dengan strip LED carport + cloudy sky" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/adhim-2-sm.webp" srcset="assets/portfolio/adhim-2-sm.webp 577w, assets/portfolio/adhim-2.webp 865w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/adhim-2.webp" decoding="async" alt="AE House Pak Adhim - perspektif sudut samping dengan orang berpayung + suasana hujan" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2911,10 +3278,10 @@
       <article class="portf-card" data-cat="eksterior">
         <div class="pc-photo">
           <div class="pc-slider" data-slider>
-            <div class="pc-slide active"><img src="assets/portfolio/asyheri-1.jpg" alt="Rumah Pak Asyheri - teras dengan vertical wood cladding + cantilever overhang + cactus planter" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/asyheri-3.jpg" alt="Rumah Pak Asyheri - rain perspektif folding glass door full open + atap limasan tropis" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/asyheri-4.jpg" alt="Rumah Pak Asyheri - planter pampas grass + vertical wood + cantilever pergola" loading="lazy" /></div>
-            <div class="pc-slide"><img src="assets/portfolio/asyheri-2.jpg" alt="Rumah Pak Asyheri - night render dengan moon + uplighter pagar + atap limasan" loading="lazy" /></div>
+            <div class="pc-slide active"><img src="assets/portfolio/asyheri-1-sm.webp" srcset="assets/portfolio/asyheri-1-sm.webp 578w, assets/portfolio/asyheri-1.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/asyheri-1.webp" decoding="async" alt="Rumah Pak Asyheri - teras dengan vertical wood cladding + cantilever overhang + cactus planter" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/asyheri-3-sm.webp" srcset="assets/portfolio/asyheri-3-sm.webp 578w, assets/portfolio/asyheri-3.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/asyheri-3.webp" decoding="async" alt="Rumah Pak Asyheri - rain perspektif folding glass door full open + atap limasan tropis" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/asyheri-4-sm.webp" srcset="assets/portfolio/asyheri-4-sm.webp 578w, assets/portfolio/asyheri-4.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/asyheri-4.webp" decoding="async" alt="Rumah Pak Asyheri - planter pampas grass + vertical wood + cantilever pergola" loading="lazy" /></div>
+            <div class="pc-slide"><img src="assets/portfolio/asyheri-2-sm.webp" srcset="assets/portfolio/asyheri-2-sm.webp 578w, assets/portfolio/asyheri-2.webp 1080w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/asyheri-2.webp" decoding="async" alt="Rumah Pak Asyheri - night render dengan moon + uplighter pagar + atap limasan" loading="lazy" /></div>
             <button class="pc-arrow pc-prev" aria-label="Foto sebelumnya" type="button">‹</button>
             <button class="pc-arrow pc-next" aria-label="Foto berikutnya" type="button">›</button>
             <div class="pc-dots">
@@ -2931,9 +3298,9 @@
           <div class="pc-meta">Situbondo · Atap limasan + cantilever pergola + vertical wood + folding glass door + planter</div>
         </div>
       </article>
-      <article class="portf-card real" data-cat="interior" data-photos='["assets/portfolio/great-1.jpg","assets/portfolio/great-2.jpg","assets/portfolio/great-3.jpg","assets/portfolio/great-4.jpg","assets/portfolio/great-5.jpg"]'>
+      <article class="portf-card real" data-cat="interior" data-photos='["assets/portfolio/great-1.webp","assets/portfolio/great-2.webp","assets/portfolio/great-3.webp","assets/portfolio/great-4.webp","assets/portfolio/great-5.webp"]'>
         <div class="pc-photo">
-          <img src="assets/portfolio/great-1.jpg" alt="Great Studio Situbondo" loading="lazy" />
+          <img src="assets/portfolio/great-1-sm.webp" srcset="assets/portfolio/great-1-sm.webp 576w, assets/portfolio/great-1.webp 863w" sizes="(max-width: 860px) 100vw, (max-width: 1080px) 50vw, 400px" data-full="assets/portfolio/great-1.webp" decoding="async" alt="Great Studio Situbondo" loading="lazy" />
           <span class="pc-tag">Interior Komersial</span>
           <button class="pc-nav prev" aria-label="Foto sebelumnya">‹</button>
           <button class="pc-nav next" aria-label="Foto berikutnya">›</button>
@@ -2984,7 +3351,7 @@
       <div class="est-form">
         <div class="est-photo">
           <div class="est-photo-inner" id="est-photo">
-            <div class="est-photo-ph">Foto contoh tampilan paket akan tampil di sini</div>
+            <div class="est-photo-ph">Kitchen Set Moona</div>
           </div>
         </div>
 
@@ -3031,7 +3398,7 @@
           <div><span>Estimasi tertinggi</span><strong>Rp <span id="est-max-full">37.800.000</span></strong></div>
           <div><span>Lingkup paket</span><strong id="est-scope">Kabinet + finishing + hardware</strong></div>
         </div>
-        <a href="https://whatsform.com/v5mrrk" class="btn btn-primary est-cta">
+        <a href="https://whatsform.com/v5mrrk" data-wa="estimasi" target="_blank" rel="noopener" class="btn btn-primary est-cta">
           Lanjut Konsultasi via WhatsApp →
         </a>
         <p class="est-r-note">Estimasi sudah termasuk material, tenaga, dan instalasi. Belum termasuk pajak &amp; transport luar kota (50+ km dari Situbondo).</p>
@@ -3048,17 +3415,17 @@
         <h2>Tim Moona ada wujudnya — datang &amp; lihat sendiri.</h2>
         <p class="sub">Workshop kami di Situbondo terbuka untuk klien. Mau ngobrol langsung dengan tim arsitek atau lihat proses produksi furniture? Silakan mampir.</p>
       </div>
-      <a href="https://whatsform.com/v5mrrk" class="more">Atur kunjungan →</a>
+      <a href="https://whatsform.com/v5mrrk" data-wa="kunjungan" target="_blank" rel="noopener" class="more">Atur kunjungan →</a>
     </div>
 
     <div class="tim-layout">
       <div class="tim-photo">
         <div class="tim-slider" id="tim-slider">
-          <div class="tim-slide active"><img src="assets/tim/workshop-1.jpg" alt="Workshop Moona - tukang ukur material" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-          <div class="tim-slide"><img src="assets/tim/workshop-2.jpg" alt="Survei lokasi bersama klien" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-          <div class="tim-slide"><img src="assets/tim/workshop-3.jpg" alt="Gambar kerja kitchen set Moona" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-          <div class="tim-slide"><img src="assets/tim/workshop-4.jpg" alt="Finishing fasad rumah" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
-          <div class="tim-slide"><img src="assets/tim/workshop-5.jpg" alt="Tim eksekusi di workshop" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+          <div class="tim-slide active"><img src="assets/tim/workshop-1.webp" alt="Workshop Moona - tukang ukur material" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+          <div class="tim-slide"><img src="assets/tim/workshop-2.webp" alt="Survei lokasi bersama klien" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+          <div class="tim-slide"><img src="assets/tim/workshop-3.webp" alt="Gambar kerja kitchen set Moona" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+          <div class="tim-slide"><img src="assets/tim/workshop-4.webp" alt="Finishing fasad rumah" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
+          <div class="tim-slide"><img src="assets/tim/workshop-5.webp" alt="Tim eksekusi di workshop" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
         </div>
         <button class="tim-arrow tim-prev" id="tim-prev" aria-label="Sebelumnya">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg>
@@ -3071,49 +3438,49 @@
 
       <div class="tim-content">
         <div class="tim-stats">
-          <div><strong>2018</strong><span>Berdiri di Situbondo</span></div>
+          <div><strong>2020</strong><span>Berdiri di Situbondo</span></div>
           <div><strong>100+</strong><span>Proyek selesai</span></div>
-          <div><strong>4</strong><span>Kota dilayani</span></div>
+          <div><strong>Tapal Kuda</strong><span>Fokus area layanan</span></div>
         </div>
 
         <div class="tim-people">
           <div class="tp-card">
-            <div class="tp-avatar"><img src="assets/tim/team-4.jpg" alt="Fahmi Zulfikar Hamdan" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div class="tp-avatar"><img src="assets/tim/team-4.webp" alt="Fahmi Zulfikar Hamdan" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
             <div>
               <div class="tp-name">Fahmi Zulfikar Hamdan, S.Ars.</div>
-              <div class="tp-role">Principal Architect</div>
+              <div class="tp-role">Head of Studio &amp; PM Build</div>
             </div>
           </div>
           <div class="tp-card">
-            <div class="tp-avatar"><img src="assets/tim/team-2.jpg" alt="Antina Nuliantika" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div class="tp-avatar"><img src="assets/tim/team-2.webp" alt="Antina Nuliantika" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
             <div>
               <div class="tp-name">Antina Nuliantika, S.Ars.</div>
-              <div class="tp-role">Project Manager</div>
+              <div class="tp-role">Manager Operasional</div>
             </div>
           </div>
           <div class="tp-card">
-            <div class="tp-avatar"><img src="assets/tim/team-5.jpg" alt="Elfira Kusuwa Wardani" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div class="tp-avatar"><img src="assets/tim/team-5.webp" alt="Elfira Kusuma Wardani" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
             <div>
-              <div class="tp-name">Elfira Kusuwa Wardani, S.Ars.</div>
-              <div class="tp-role">Account Executive</div>
+              <div class="tp-name">Elfira Kusuma Wardani, S.Ars.</div>
+              <div class="tp-role">Finance Manager</div>
             </div>
           </div>
           <div class="tp-card">
-            <div class="tp-avatar"><img src="assets/tim/team-3.jpg" alt="Darma Anggun Saputra" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div class="tp-avatar"><img src="assets/tim/team-3.webp" alt="Darma Anggun Saputra" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
             <div>
               <div class="tp-name">Darma Anggun Saputra, S.I.Kom.</div>
-              <div class="tp-role">Workshop Manager</div>
+              <div class="tp-role">Head of Growth</div>
             </div>
           </div>
           <div class="tp-card">
-            <div class="tp-avatar"><img src="assets/tim/team-1.jpg" alt="Pak Iman Nur" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div class="tp-avatar"><img src="assets/tim/team-1.webp" alt="Pak Iman Nur" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
             <div>
               <div class="tp-name">Pak Iman Nur</div>
               <div class="tp-role">Workshop · Eksekusi</div>
             </div>
           </div>
           <div class="tp-card">
-            <div class="tp-avatar"><img src="assets/tim/team-6.jpg" alt="Pak Sunaryadi" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
+            <div class="tp-avatar"><img src="assets/tim/team-6.webp" alt="Pak Sunaryadi" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:inherit;" /></div>
             <div>
               <div class="tp-name">Pak Sunaryadi</div>
               <div class="tp-role">Workshop · Eksekusi</div>
@@ -3143,7 +3510,7 @@
         <h2>Pertanyaan yang sering ditanyakan keluarga muda.</h2>
         <p class="sub">Jawaban langsung — tanpa basa-basi marketing.</p>
       </div>
-      <a href="https://whatsform.com/v5mrrk" class="more">Tanya langsung →</a>
+      <a href="https://whatsform.com/v5mrrk" data-wa="tanya" target="_blank" rel="noopener" class="more">Tanya langsung →</a>
     </div>
 
     <div class="faq-grid">
@@ -3237,7 +3604,7 @@
 
     <div class="mat-grid">
       <div class="mat-card">
-        <div class="mat-photo"><img src="assets/material/plywood.jpg" alt="Plywood multipleks - sample stack di workshop" loading="lazy" /></div>
+        <div class="mat-photo"><img src="assets/material/plywood.webp" alt="Plywood multipleks - sample stack di workshop" loading="lazy" /></div>
         <div class="mat-body">
           <div class="mat-tag">Material kayu</div>
           <h3>Plywood lokal grade A &amp; HMR Indo</h3>
@@ -3250,7 +3617,7 @@
         </div>
       </div>
       <div class="mat-card">
-        <div class="mat-photo"><img src="assets/material/hpl.jpg" alt="Sample HPL Taco - kayu, putih, magenta, kuning, biru" loading="lazy" /></div>
+        <div class="mat-photo"><img src="assets/material/hpl.webp" alt="Sample HPL Taco - kayu, putih, magenta, kuning, biru" loading="lazy" /></div>
         <div class="mat-body">
           <div class="mat-tag">Finishing</div>
           <h3>HPL Taco &amp; setara</h3>
@@ -3263,7 +3630,7 @@
         </div>
       </div>
       <div class="mat-card">
-        <div class="mat-photo"><img src="assets/material/hardware-taco.jpg" alt="Engsel soft-close Taco Hardware - close-up" loading="lazy" /></div>
+        <div class="mat-photo"><img src="assets/material/hardware-taco.webp" alt="Engsel soft-close Taco Hardware - close-up" loading="lazy" /></div>
         <div class="mat-body">
           <div class="mat-tag">Hardware</div>
           <h3>Hardware Taco &amp; Hubben</h3>
@@ -3277,7 +3644,7 @@
       </div>
     </div>
 
-    <div class="warranty-card">
+    <div class="warranty-card" id="garansi">
       <div class="wc-ico">
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l9 4v6c0 5-4 9-9 10-5-1-9-5-9-10V6l9-4z"/><path d="M9 12l2 2 4-4"/></svg>
       </div>
@@ -3314,11 +3681,11 @@
       <div class="ts-item">
         <div class="ts-num">100+</div>
         <div class="ts-label">Proyek selesai</div>
-        <div class="ts-sub">2018 – sekarang</div>
+        <div class="ts-sub">2020 – sekarang</div>
       </div>
       <div class="ts-item">
-        <div class="ts-num">4 kota</div>
-        <div class="ts-label">Area Jawa Timur</div>
+        <div class="ts-num">Tapal Kuda</div>
+        <div class="ts-label">Fokus area layanan</div>
         <div class="ts-sub">Situbondo · Bondowoso · Jember · Banyuwangi · Probolinggo</div>
       </div>
       <div class="ts-item">
@@ -3336,14 +3703,15 @@
 </section>
 
 <!-- 13: TESTIMONI -->
-<section class="section section-alt" id="testimoni">
+<!-- Disembunyikan sampai minimal 5 testimoni asli dikonfirmasi (brief Tahap 1) -->
+<section class="section section-alt" id="testimoni" hidden>
   <div class="wrap">
     <div class="section-head">
       <div>
         <h2>Cerita keluarga yang sudah pulang ke rumah impiannya.</h2>
         <p class="sub">100+ keluarga di Jawa Timur. Cerita & hasil aslinya — apa adanya, tanpa skrip.</p>
       </div>
-      <a href="#" class="more">Lihat semua →</a>
+      
     </div>
 
     <div class="reviews-slider-wrap">
@@ -3368,10 +3736,10 @@
       <div class="cta-bg"></div>
       <div class="cta-content">
         <span class="eyebrow">KONSULTASI GRATIS · TIM ARSITEK DATANG KE LOKASI</span>
-        <h2>Siap mewujudkan rumah impian tanpa drama?</h2>
+        <h2>Siap mewujudkan rumah impian dengan tenang?</h2>
         <p>Cerita konsep, kebutuhan, dan budget kamu lewat WhatsApp. Tim arsitek Moona akan jadwalkan survei lokasi gratis dalam 24 jam.</p>
         <div class="cta-actions">
-          <a href="https://whatsform.com/v5mrrk" class="btn btn-cta-primary">
+          <a href="https://whatsform.com/v5mrrk" data-wa="harga" target="_blank" rel="noopener" class="btn btn-cta-primary">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
             Tanya Harga via WhatsApp
           </a>
@@ -3392,11 +3760,11 @@
   <div class="wrap">
     <div class="ft-top">
       <div class="ft-brand">
-        <a href="#" class="logo" style="display:inline-block;margin-bottom:18px;" aria-label="Moona Architect"><img src="assets/moona-logo.png" alt="Moona Architect" style="height:36px;width:auto;display:block;filter:brightness(0) invert(1);" /></a>
+        <a href="#beranda" class="logo" style="display:inline-block;margin-bottom:18px;" aria-label="Moona Architect"><img src="assets/moona-logo.png" alt="Moona Architect" style="height:36px;width:auto;display:block;filter:brightness(0) invert(1);" /></a>
         <p class="ft-tag">Masa depan yang cerah,<br>dimulai dari rumah yang tenang.</p>
-        <p class="ft-desc">Studio arsitek + workshop furniture untuk keluarga muda di Jawa Timur. Berdiri 2018 di Situbondo.</p>
+        <p class="ft-desc">Studio arsitek + workshop furniture untuk keluarga muda di Jawa Timur. Berdiri 2020 di Situbondo.</p>
         <div class="ft-social">
-          <a href="https://whatsform.com/v5mrrk" aria-label="WhatsApp" class="ft-soc">
+          <a href="https://whatsform.com/v5mrrk" data-wa="konsultasi" target="_blank" rel="noopener" aria-label="WhatsApp" class="ft-soc">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
           </a>
           <a href="https://www.instagram.com/moona_arch/" target="_blank" rel="noopener" aria-label="Instagram" class="ft-soc">
@@ -3411,6 +3779,7 @@
       <div class="ft-col">
         <h4>Layanan</h4>
         <a href="#layanan">Interior Residensial</a>
+        <a href="#layanan">Desain Eksterior &amp; Fasad</a>
         <a href="#layanan">Custom Furniture</a>
         <a href="#layanan">Kitchen Set</a>
         <a href="#layanan">Wardrobe</a>
@@ -3430,7 +3799,7 @@
         <h4>Hubungi Kami</h4>
         <div class="ft-ci">
           <span class="ft-ci-l">WhatsApp</span>
-          <a href="https://whatsform.com/v5mrrk">+62 823-3669-9007</a>
+          <a href="https://whatsform.com/v5mrrk" data-wa="konsultasi" target="_blank" rel="noopener">+62 823-3669-9007</a>
         </div>
         <div class="ft-ci">
           <span class="ft-ci-l">Email</span>
@@ -3454,9 +3823,7 @@
     <div class="ft-bottom">
       <span>© 2025 Moona Architect &amp; Interior. Studio arsitek &amp; workshop furniture.</span>
       <div class="ft-legal">
-        <a href="#">Privacy</a>
-        <a href="#">Terms</a>
-        <a href="#">Garansi</a>
+        <a href="#garansi">Garansi 1 Tahun</a>
       </div>
     </div>
   </div>
@@ -3475,7 +3842,7 @@
 </section>
 
 <!-- Floating WhatsApp -->
-<a href="https://whatsform.com/v5mrrk" class="fab-wa" aria-label="Chat via WhatsApp">
+<a href="https://whatsform.com/v5mrrk" data-wa="konsultasi" target="_blank" rel="noopener" class="fab-wa" aria-label="Chat via WhatsApp">
   <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
 </a>
 
@@ -3510,7 +3877,7 @@
       kitchen: {
         label: 'Kitchen Set', unit: "m'", unitLong: 'meter linear',
         hint: 'Ukur sepanjang dinding tempat kabinet akan dipasang.',
-        photo: 'assets/material/est-kitchen.jpg',
+        photo: 'assets/material/est-kitchen.webp',
         photoCaption: 'Kitchen Set Moona · ragam layout & finishing',
         presets: [{ label: '2,4 m', val: 2.4 }, { label: '3 m', val: 3 }, { label: '3,6 m', val: 3.6 }, { label: '4,8 m', val: 4.8 }],
         comps: [
@@ -3523,7 +3890,7 @@
       wardrobe: {
         label: 'Wardrobe', unit: "m'", unitLong: 'meter linear',
         hint: 'Ukur lebar dinding tempat wardrobe akan dipasang.',
-        photo: 'assets/material/est-wardrobe.jpg',
+        photo: 'assets/material/est-wardrobe.webp',
         photoCaption: 'Wardrobe Moona · swing, sliding, & built-in',
         presets: [{ label: '1,2 m', val: 1.2 }, { label: '2 m', val: 2 }, { label: '2,4 m', val: 2.4 }, { label: '3,2 m', val: 3.2 }],
         flat: { name: 'Wardrobe Custom', desc: 'Standar tinggi 200 cm × lebar 50 cm', price: 7000000 },
@@ -3531,7 +3898,7 @@
       backdrop: {
         label: 'Backdrop', unit: 'm²', unitLong: 'meter persegi',
         hint: 'Centang komponen yang dibutuhkan, lalu isi luas area.',
-        photo: 'assets/material/est-backdrop.jpg',
+        photo: 'assets/material/est-backdrop.webp',
         photoCaption: 'Backdrop Moona · TV wall & built-in storage',
         presets: [{ label: '2 m²', val: 2 }, { label: '4 m²', val: 4 }, { label: '6 m²', val: 6 }, { label: '9 m²', val: 9 }],
         comps: [
@@ -3787,7 +4154,7 @@
       detail.textContent = `${cfg.label} · ${sub.name} · ${sizeStr}`;
       scope.textContent = sub.scope;
 
-      photoEl.innerHTML = `<div class="est-photo-ph">${sub.photo}<br><span style="opacity:.65;font-size:11px;">(foto akan ditambahkan)</span></div>`;
+      photoEl.innerHTML = `<div class="est-photo-ph">${sub.photo}</div>`;
     }
 
     cats.forEach(c => c.addEventListener('click', () => {
@@ -3884,7 +4251,7 @@
           <div class="pkg-price"><span class="pp-pre">Rp</span>${p.price}<span class="pp-suffix">${p.suffix}</span></div>
           <div class="pkg-price-note">${p.note}</div>
           <ul class="pkg-features">${p.features.map(f => `<li>${f}</li>`).join('')}</ul>
-          <a href="https://whatsform.com/v5mrrk" class="pkg-cta">Konsultasi paket ini →</a>
+          <a href="https://whatsform.com/v5mrrk" data-wa="paket" data-wa-item="${p.name}" target="_blank" rel="noopener" class="pkg-cta">Konsultasi paket ini →</a>
         </div>
       `).join('');
     }
@@ -3920,6 +4287,10 @@
       const end = start + PER_PAGE;
       const visible = new Set(matching.slice(start, end));
       allCards.forEach(c => { c.style.display = visible.has(c) ? '' : 'none'; });
+      allCards.forEach(c => c.classList.remove('is-featured'));
+      const firstVisible = matching.slice(start, end)[0];
+      if (firstVisible) firstVisible.classList.add('is-featured');
+      if (firstVisible) firstVisible.querySelectorAll('img[srcset]').forEach(i => { i.sizes = '(max-width: 860px) 100vw, 800px'; });
 
       // Build page nav
       pager.innerHTML = '';
@@ -4037,13 +4408,13 @@
   })();
 
   const reviews = [
-    { name:"IN House", loc:"Situbondo · Bangun rumah klasik modern", budget:"Rumah privat", rating:5, tag:"Bangun Rumah", img:"assets/testimoni/indah-klinik.jpg",
+    { name:"IN House", loc:"Situbondo · Bangun rumah klasik modern", budget:"Rumah privat", rating:5, tag:"Bangun Rumah", img:"assets/testimoni/indah-klinik.webp",
       quote:"Dari konsep, desain, sampai eksekusi semuanya dipegang Moona. Hasilnya rapi, detail, dan sesuai bayangan kami waktu konsultasi pertama." },
-    { name:"Dinar House", loc:"Situbondo · Renovasi rumah KPR", budget:"Renovasi total", rating:5, tag:"Renovasi Rumah", img:"assets/testimoni/dinar-house.jpg",
+    { name:"Dinar House", loc:"Situbondo · Renovasi rumah KPR", budget:"Renovasi total", rating:5, tag:"Renovasi Rumah", img:"assets/testimoni/dinar-house.webp",
       quote:"Rumah KPR yang awalnya sumpek jadi terang dan lega. Glass block partition + skylight bikin sirkulasi cahaya beda banget. Worth banget." },
-    { name:"Fanji House", loc:"Situbondo · Bangun rumah keluarga", budget:"Rumah privat", rating:5, tag:"Bangun Rumah", img:"assets/testimoni/fanji-house.jpg",
+    { name:"Fanji House", loc:"Situbondo · Bangun rumah keluarga", budget:"Rumah privat", rating:5, tag:"Bangun Rumah", img:"assets/testimoni/fanji-house.webp",
       quote:"Komunikasi enak, progress dikabari rutin, dan tim eksekusi rapi. Anak-anak betah, istri seneng. Tinggal nempatin barang." },
-    { name:"Indah Klinik", loc:"Situbondo · Bangun klinik 2 lantai", budget:"Komersial", rating:5, tag:"Bangun Komersial", img:"assets/testimoni/in-house.jpg",
+    { name:"Indah Klinik", loc:"Situbondo · Bangun klinik 2 lantai", budget:"Komersial", rating:5, tag:"Bangun Komersial", img:"assets/testimoni/in-house.webp",
       quote:"Fasad-nya jadi point of interest di area kami. Pasien sering komentar bangunannya cantik dan bersih. Terima kasih tim Moona." },
     { name:"Pak Yoga", loc:"Banyuwangi · Custom furniture", budget:"Rp 22 jt", rating:5, tag:"Custom Furniture", ph:2,
       quote:"Pesan lemari sliding 3,5m + meja TV custom. Bahannya plywood lapis HPL, kerjanya rapi banget. Beda jauh sama tukang biasa. Garansi pengerjaan bikin tenang." },
@@ -4245,6 +4616,186 @@
     if (e.data?.type === '__deactivate_edit_mode') hideTweaks();
   });
   window.parent.postMessage({type:'__edit_mode_available'},'*');
+</script>
+
+<!-- Bar bawah HP -->
+<nav class="mbar" aria-label="Kontak cepat">
+  <a href="tel:+6282336699007" class="mb-call" data-track="telepon">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    Telepon
+  </a>
+  <a href="https://wa.me/6282336699007" class="mb-wa" data-wa="konsultasi" target="_blank" rel="noopener">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3M12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3C8.6 21.5 10.3 22 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2"/></svg>
+    Konsultasi
+  </a>
+</nav>
+
+<!-- Galeri layar penuh -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeri proyek">
+  <div class="lb-top">
+    <span class="lb-count" id="lb-count"></span>
+    <button class="lb-close" id="lb-close" aria-label="Tutup galeri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="lb-stage" id="lb-stage">
+    <button class="lb-nav lb-prev" id="lb-prev" aria-label="Foto sebelumnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <img id="lb-img" alt="" />
+    <button class="lb-nav lb-next" id="lb-next" aria-label="Foto berikutnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
+  </div>
+  <div class="lb-foot">
+    <div><div class="lb-title" id="lb-title"></div><div class="lb-meta" id="lb-meta"></div></div>
+    <a class="lb-wa" id="lb-wa" href="https://whatsform.com/v5mrrk" data-wa="proyek" target="_blank" rel="noopener">Mau yang seperti ini? Konsultasi gratis</a>
+  </div>
+</div>
+
+<script>
+  // ===== Redesign 2026-12: WhatsApp kontekstual, galeri, animasi =====
+  (function () {
+    var WA_NUMBER = '6282336699007';
+    // Alur CTA: 'form' = semua tombol ke whatsform (keputusan 13 Des 2026),
+    // 'wa' = chat WhatsApp langsung dengan pesan terisi.
+    var CTA_MODE = 'form';
+    var FORM_URL = 'https://whatsform.com/v5mrrk';
+
+    // Simpan sumber kunjungan (UTM) supaya admin tahu lead datang dari mana
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('utm_source')) sessionStorage.setItem('moona_src', [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' / '));
+    } catch (e) {}
+    function source() {
+      var s = null; try { s = sessionStorage.getItem('moona_src'); } catch (e) {}
+      return s ? 'website, ' + s : 'website';
+    }
+
+    function waText(el) {
+      var key = el.getAttribute('data-wa');
+      var item = el.getAttribute('data-wa-item');
+      var t;
+      switch (key) {
+        case 'harga': t = 'Halo Moona, saya mau tanya harga untuk rumah saya.'; break;
+        case 'kunjungan': t = 'Halo Moona, saya mau atur jadwal kunjungan ke workshop Situbondo.'; break;
+        case 'tanya': t = 'Halo Moona, saya ada pertanyaan.'; break;
+        case 'paket': t = 'Halo Moona, saya tertarik dengan paket ' + (item || '') + '.'; break;
+        case 'proyek': t = 'Halo Moona, saya lihat proyek "' + (item || '') + '" di website dan ingin konsultasi untuk rumah saya.'; break;
+        case 'estimasi':
+          var d = document.getElementById('est-r-detail');
+          var lo = document.getElementById('est-min-full'), hi = document.getElementById('est-max-full');
+          t = 'Halo Moona, saya sudah coba hitung estimasi di website.';
+          if (d && d.textContent.trim()) t += '\n' + d.textContent.trim();
+          if (lo && hi && lo.textContent.trim()) t += '\nPerkiraan: ' + lo.textContent.trim() + ' sampai ' + hi.textContent.trim();
+          t += '\nMohon info lebih lanjut.'; break;
+        default: t = 'Halo Moona, saya mau konsultasi untuk rumah saya.';
+      }
+      return t + '\n\n(Sumber: ' + source() + ')';
+    }
+
+    function track(name, params) {
+      if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+      if (typeof window.fbq === 'function') window.fbq('track', 'Contact', params || {});
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[data-wa]');
+      if (a) {
+        a.href = CTA_MODE === 'form' ? FORM_URL : 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(waText(a));
+        track('klik_konsultasi', { mode: CTA_MODE, lokasi: a.getAttribute('data-wa') });
+        return;
+      }
+      var c = e.target.closest && e.target.closest('a[data-track]');
+      if (c) track('klik_' + c.getAttribute('data-track'));
+    }, true);
+
+    // Foto hero berikutnya dimuat setelah halaman siap, supaya tampilan pertama cepat
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        document.querySelectorAll('.hv-slide[data-bg]').forEach(function (el) {
+          el.style.backgroundImage = "url('" + el.getAttribute('data-bg') + "')";
+        });
+      }, 1200);
+    });
+
+    // ----- Galeri layar penuh portfolio -----
+    var lb = document.getElementById('lb'), img = document.getElementById('lb-img');
+    var cnt = document.getElementById('lb-count'), ttl = document.getElementById('lb-title');
+    var meta = document.getElementById('lb-meta'), wa = document.getElementById('lb-wa');
+    var photos = [], idx = 0, lastFocus = null;
+
+    function show(n) {
+      idx = (n + photos.length) % photos.length;
+      img.src = photos[idx].src; img.alt = photos[idx].alt;
+      cnt.textContent = (idx + 1) + ' / ' + photos.length;
+      var nx = photos[(idx + 1) % photos.length]; if (nx) { var pre = new Image(); pre.src = nx.src; }
+    }
+    function open(card) {
+      photos = Array.prototype.map.call(card.querySelectorAll('.pc-slide img'), function (im) {
+        return { src: im.getAttribute('data-full') || im.src, alt: im.alt };
+      });
+      if (!photos.length) return;
+      var act = card.querySelector('.pc-slide.active');
+      var start = Array.prototype.indexOf.call(card.querySelectorAll('.pc-slide'), act);
+      var h = card.querySelector('.pc-body h3'), m = card.querySelector('.pc-meta');
+      ttl.textContent = h ? h.textContent : '';
+      meta.textContent = m ? m.textContent : '';
+      wa.setAttribute('data-wa-item', ttl.textContent);
+      lastFocus = document.activeElement;
+      lb.classList.add('open'); document.body.classList.add('lb-lock');
+      show(start > 0 ? start : 0);
+      document.getElementById('lb-close').focus();
+      track('buka_galeri', { proyek: ttl.textContent });
+    }
+    function close() {
+      lb.classList.remove('open'); document.body.classList.remove('lb-lock');
+      img.removeAttribute('src');
+      if (lastFocus) lastFocus.focus();
+    }
+    document.querySelectorAll('.portf-card').forEach(function (card) {
+      var ph = card.querySelector('.pc-photo');
+      if (ph && !ph.querySelector('.pc-zoom')) {
+        var z = document.createElement('span'); z.className = 'pc-zoom'; z.setAttribute('aria-hidden', 'true');
+        z.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
+        ph.appendChild(z);
+      }
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('role', 'button');
+      var h = card.querySelector('.pc-body h3');
+      card.setAttribute('aria-label', 'Lihat galeri ' + (h ? h.textContent : 'proyek'));
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('.pc-arrow, .pc-dots')) return;
+        open(card);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(card); }
+      });
+    });
+    document.getElementById('lb-close').addEventListener('click', close);
+    document.getElementById('lb-prev').addEventListener('click', function () { show(idx - 1); });
+    document.getElementById('lb-next').addEventListener('click', function () { show(idx + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.id === 'lb-stage') close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+      else if (e.key === 'ArrowRight') show(idx + 1);
+    });
+    var sx = null, sy = null;
+    var stage = document.getElementById('lb-stage');
+    stage.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
+      sx = sy = null;
+    });
+
+    // ----- Animasi muncul saat scroll -----
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var els = document.querySelectorAll('.section-head, .service-card, .why-card, .portf-card, .mat-card, .faq-item, .tp-card, .cta-card, .warranty-card');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (el) { el.classList.add('rv'); io.observe(el); });
+    }
+  })();
 </script>
 
 </body>
