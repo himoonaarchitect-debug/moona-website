@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /mobile-preview.html
 Disallow: /tools/
+Disallow: /data/
 
 Sitemap: https://moonaarchitect.com/sitemap.xml
