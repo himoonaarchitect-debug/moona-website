@@ -20,8 +20,8 @@
   --line: rgba(10, 18, 34, .12);
   --line-2: rgba(10, 18, 34, .07);
   --line-dark: rgba(255, 255, 255, .14);
-  --f-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --f-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --f-sans: "Plus Jakarta Sans", "Moona Sans Arial", "Moona Sans Roboto", "Moona Sans DejaVu", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-serif: "Instrument Serif", "Moona Serif Times", "Moona Serif Noto", "Iowan Old Style", Georgia, serif;
   --pad: clamp(20px, 4.4vw, 64px);
   --maxw: 1440px;
   --r-sm: 12px;
@@ -38,6 +38,19 @@
    Lebih cepat daripada memuat dari Google Fonts karena tidak perlu sambungan ke server lain. */
 @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("/assets/fonts/plus-jakarta-sans-latin.woff2") format("woff2"); }
 @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("/assets/fonts/instrument-serif-latin-italic.woff2") format("woff2"); }
+/* Font cadangan: font bawaan perangkat (Arial di iPhone/Windows/Mac, Roboto & Noto Serif di Android,
+   DejaVu/Liberation di Linux) yang ukurannya disamakan dengan font Moona lewat size-adjust.
+   Selama font Moona belum termuat, teks tampil dengan font ini; begitu font Moona datang,
+   baris judul dan paragraf tetap di tempat yang sama sehingga tampilan tidak meloncat (CLS). */
+@font-face { font-family: "Moona Sans Arial"; font-style: normal; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"); size-adjust: 104.5%; ascent-override: 99.33%; descent-override: 21.24%; line-gap-override: 0%; }
+@font-face { font-family: "Moona Sans Arial"; font-style: normal; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"); size-adjust: 100.5%; ascent-override: 103.28%; descent-override: 22.09%; line-gap-override: 0%; }
+@font-face { font-family: "Moona Sans Roboto"; font-style: normal; font-weight: 400; src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular"); size-adjust: 105.2%; ascent-override: 98.67%; descent-override: 21.10%; line-gap-override: 0%; }
+@font-face { font-family: "Moona Sans Roboto"; font-style: normal; font-weight: 700; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 105.0%; ascent-override: 98.86%; descent-override: 21.14%; line-gap-override: 0%; }
+@font-face { font-family: "Moona Sans DejaVu"; font-style: normal; font-weight: 400; src: local("DejaVu Sans"), local("DejaVuSans"); size-adjust: 91.6%; ascent-override: 113.32%; descent-override: 24.24%; line-gap-override: 0%; }
+@font-face { font-family: "Moona Sans DejaVu"; font-style: normal; font-weight: 700; src: local("DejaVu Sans Bold"), local("DejaVuSans-Bold"); size-adjust: 85.3%; ascent-override: 121.69%; descent-override: 26.03%; line-gap-override: 0%; }
+@font-face { font-family: "Moona Serif Times"; font-style: italic; font-weight: 400; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic"), local("LiberationSerif-Italic"); size-adjust: 92.5%; ascent-override: 107.03%; descent-override: 33.51%; line-gap-override: 0%; }
+@font-face { font-family: "Moona Serif Noto"; font-style: italic; font-weight: 400; src: local("Noto Serif Italic"), local("NotoSerif-Italic"); size-adjust: 83.5%; ascent-override: 118.56%; descent-override: 37.13%; line-gap-override: 0%; }
+/* akhir font cadangan */
 
 /* ---------- Dasar ---------- */
 *, *::before, *::after { box-sizing: border-box; }

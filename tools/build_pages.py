@@ -26,7 +26,7 @@ PHONE_TXT = "+62 823-3669-9007"
 EMAIL = "hi.moonaarchitect@gmail.com"
 MAP_SBO = "https://maps.app.goo.gl/Civ7d7GN1VoD3hoq8"
 MAP_MLG = "https://maps.app.goo.gl/9Ux11D8Qz1edAzhb7"
-VERSION = "20261214c"
+VERSION = "20261214d"
 # Google Analytics 4: aliran data "Web Moona" (https://moonaarchitect.com), dibuat Mas Adhim
 # 14 Des 2026. Snippet dibiarkan persis seperti versi resmi Google dan harus ada di <head>:
 # Search Console memakainya untuk verifikasi kepemilikan. Snippet yang sama ada di index.html.
