@@ -26,7 +26,7 @@
   var FINE = mm('(hover: hover) and (pointer: fine)').matches;
   var DESKTOP = mm('(min-width: 900px)');
   var HAS_IO = 'IntersectionObserver' in window;
-  var VERSION = '20261214';
+  var VERSION = '20261214b';
 
   var vw = window.innerWidth;
   var vh = window.innerHeight;
@@ -118,14 +118,6 @@
       case 'tanya': t = 'Halo Moona, saya ada pertanyaan.'; break;
       case 'paket': t = 'Halo Moona, saya tertarik dengan paket ' + item + '.'; break;
       case 'proyek': t = 'Halo Moona, saya lihat proyek "' + item + '" di website dan ingin konsultasi untuk rumah saya.'; break;
-      case 'estimasi':
-        var d = $('#est-r-detail');
-        var tot = $('#est-min-full');
-        t = 'Halo Moona, saya sudah coba hitung estimasi di website.';
-        if (d && d.textContent.trim()) t += '\n' + d.textContent.trim();
-        if (tot && tot.textContent.trim()) t += '\nPerkiraan: Rp ' + tot.textContent.trim();
-        t += '\nMohon info lebih lanjut.';
-        break;
       default: t = 'Halo Moona, saya mau konsultasi untuk rumah saya.';
     }
     return t + '\n\n(Sumber: ' + source() + ')';
@@ -142,6 +134,8 @@
       track('klik_konsultasi', { mode: CTA_MODE, lokasi: a.getAttribute('data-wa') }, true);
       return;
     }
+    var so = e.target.closest('a[data-social]');
+    if (so) { track('klik_sosmed', { platform: so.getAttribute('data-social') }); return; }
     var c = e.target.closest('a[data-track]');
     if (c) track('klik_' + c.getAttribute('data-track'), null, true);
   }, true);
@@ -982,252 +976,6 @@
     }
   });
 
-  // ---------------------------------------------------------------- estimasi biaya
-  safe('estimator', function () {
-    var box = $('[data-est]');
-    if (!box) return;
-    var cats = $$('.est-cat', box);
-    var tabs = $('.est-tabs', box);
-    var compsEl = $('#est-components');
-    var compsField = $('#est-components-field');
-    var sizeEl = $('#est-size');
-    var rangeEl = $('#est-range');
-    var presetsEl = $('#est-presets');
-    var unitLbl = $('#est-unit-lbl');
-    var inputUnit = $('#est-input-unit');
-    var hintEl = $('#est-hint');
-    var widthField = $('#est-width-field');
-    var widthEl = $('#est-width');
-    var widthRange = $('#est-width-range');
-    var widthPresets = $('#est-width-presets');
-    var photoEl = $('#est-photo');
-    var minEl = $('#est-min');
-    var minFull = $('#est-min-full');
-    var detail = $('#est-r-detail');
-    var scope = $('#est-scope');
-    if (!cats.length || !sizeEl) return;
-
-    var RP = function (n) { return Math.round(n).toLocaleString('id-ID'); };
-    var fmtJt = function (n) {
-      var v = n / 1000000;
-      return v >= 100 ? String(Math.round(v)) : v.toFixed(1).replace(/\.0$/, '').replace('.', ',');
-    };
-    var sizeStr = function (s, unit) { return (Number.isInteger(s) ? String(s) : s.toFixed(1).replace('.', ',')) + ' ' + unit; };
-
-    // Harga & komponen sama persis dengan versi sebelumnya
-    var DATA = {
-      kitchen: {
-        label: 'Kitchen Set', unit: "m'", unitLong: 'meter linear',
-        hint: 'Ukur sepanjang dinding tempat kabinet akan dipasang.',
-        photo: '/assets/material/est-kitchen.webp',
-        photoCaption: 'Kitchen Set Moona · ragam layout & finishing',
-        presets: [{ label: '2,4 m', val: 2.4 }, { label: '3 m', val: 3 }, { label: '3,6 m', val: 3.6 }, { label: '4,8 m', val: 4.8 }],
-        comps: [
-          { id: 'atas', name: 'Kabinet Atas', desc: 'Standar ketinggian 60-70 cm', price: 2300000 },
-          { id: 'bawah', name: 'Kabinet Bawah', desc: 'Standar ketinggian 80-85 cm', price: 2700000 },
-          { id: 'bawah-top', name: 'Kabinet Bawah + Top Table', desc: 'Top Table Keramik Platinum, ketinggian 80-85 cm', price: 3000000, mutexWith: 'bawah' }
-        ],
-        defaultActive: ['atas', 'bawah-top']
-      },
-      wardrobe: {
-        label: 'Wardrobe', unit: "m'", unitLong: 'meter linear',
-        hint: 'Ukur lebar dinding tempat wardrobe akan dipasang.',
-        photo: '/assets/material/est-wardrobe.webp',
-        photoCaption: 'Wardrobe Moona · swing, sliding, & built-in',
-        presets: [{ label: '1,2 m', val: 1.2 }, { label: '2 m', val: 2 }, { label: '2,4 m', val: 2.4 }, { label: '3,2 m', val: 3.2 }],
-        flat: { name: 'Wardrobe Custom', desc: 'Standar tinggi 200 cm × lebar 50 cm', price: 7000000 }
-      },
-      backdrop: {
-        label: 'Backdrop', unit: 'm²', unitLong: 'meter persegi',
-        hint: 'Centang komponen yang dibutuhkan, lalu isi luas area.',
-        photo: '/assets/material/est-backdrop.webp',
-        photoCaption: 'Backdrop Moona · TV wall & built-in storage',
-        presets: [{ label: '2 m²', val: 2 }, { label: '4 m²', val: 4 }, { label: '6 m²', val: 6 }, { label: '9 m²', val: 9 }],
-        comps: [
-          { id: 'backdrop', name: 'Backdrop Custom', desc: 'Multipleks 18 mm + HPL setara Taco + List U 10 mm', price: 950000, unit: 'm²' },
-          { id: 'tv-gantung', name: 'TV Kabinet Gantung', desc: 'Standar ketinggian 20 cm × lebar 40 cm · dihitung per m′ lebar', price: 2500000, unit: "m'", useWidth: true },
-          { id: 'tv-duduk', name: 'TV Kabinet Duduk', desc: 'Standar ketinggian 60 cm × lebar 50 cm · dihitung per m′ lebar', price: 2800000, unit: "m'", useWidth: true, mutexWith: 'tv-gantung' }
-        ],
-        defaultActive: ['backdrop']
-      }
-    };
-    var SPEC_COMMON = 'Multipleks 18/15/9 mm · HPL setara Taco · Engsel & rel Soft Close Taco/Huben';
-    var WIDTH_PRESETS = [{ label: '1,2 m', val: 1.2 }, { label: '1,6 m', val: 1.6 }, { label: '2 m', val: 2 }, { label: '2,4 m', val: 2.4 }];
-    var state = { cat: 'kitchen', active: {} };
-    DATA.kitchen.defaultActive.forEach(function (id) { state.active[id] = true; });
-
-    function presetHTML(list) {
-      return list.map(function (p) { return '<button class="est-preset" type="button" data-val="' + p.val + '">' + p.label + '</button>'; }).join('');
-    }
-    function renderComps() {
-      var cfg = DATA[state.cat];
-      if (!cfg.comps) { compsField.hidden = true; compsEl.textContent = ''; return; }
-      compsField.hidden = false;
-      compsEl.innerHTML = cfg.comps.map(function (c) {
-        return '<label class="est-comp" data-id="' + c.id + '"><input type="checkbox" data-id="' + c.id + '" />' +
-          '<span class="est-comp-body"><span class="est-comp-name">' + c.name + '</span><span class="est-comp-desc">' + c.desc + '</span></span></label>';
-      }).join('');
-      syncComps();
-    }
-    function syncComps() {
-      $$('.est-comp', compsEl).forEach(function (l) {
-        var on = !!state.active[l.getAttribute('data-id')];
-        l.classList.toggle('active', on);
-        var inp = $('input', l);
-        if (inp) inp.checked = on;
-      });
-    }
-    function renderPhoto() {
-      var cfg = DATA[state.cat];
-      if (!photoEl) return;
-      photoEl.innerHTML = '<img src="' + cfg.photo + '" alt="' + cfg.photoCaption + '" loading="lazy" decoding="async" /><span class="est-photo-cap">' + cfg.photoCaption + '</span>';
-    }
-    function fill(r) {
-      if (!r) return;
-      var min = parseFloat(r.min) || 0;
-      var max = parseFloat(r.max) || 1;
-      var v = clamp(parseFloat(r.value) || 0, min, max);
-      r.style.setProperty('--fill', ((v - min) / (max - min || 1)) * 100 + '%');
-    }
-    function markPresets(el, val) {
-      if (!el) return;
-      $$('.est-preset', el).forEach(function (b) { b.classList.toggle('is-on', Math.abs(parseFloat(b.getAttribute('data-val')) - val) < 0.001); });
-    }
-
-    var shownVal = null;
-    var raf = 0;
-    function showTotal(to) {
-      var txt = function (v) { return v > 0 ? fmtJt(v) : '0'; };
-      if (shownVal === null || REDUCED) { shownVal = to; minEl.textContent = txt(to); return; }
-      var from = shownVal;
-      var t0 = performance.now();
-      cancelAnimationFrame(raf);
-      (function step(t) {
-        var p = Math.min(1, (t - t0) / 520);
-        var e = 1 - Math.pow(1 - p, 3);
-        shownVal = p >= 1 ? to : from + (to - from) * e;
-        minEl.textContent = txt(shownVal);
-        if (p < 1) raf = requestAnimationFrame(step);
-      })(t0);
-    }
-
-    function update() {
-      var cfg = DATA[state.cat];
-      var size = parseFloat(sizeEl.value) || 0;
-      var width = parseFloat(widthEl.value) || 0;
-      unitLbl.textContent = '(' + cfg.unitLong + ')';
-      inputUnit.textContent = cfg.unit;
-      hintEl.textContent = cfg.hint;
-
-      var total = 0;
-      var parts = [];
-      var needsWidth = false;
-      if (cfg.comps) {
-        var active = cfg.comps.filter(function (c) { return state.active[c.id]; });
-        active.forEach(function (c) {
-          if (c.useWidth) { total += c.price * width; needsWidth = true; }
-          else total += c.price * size;
-        });
-        parts = active.map(function (c) { return c.useWidth ? c.name + ' ' + String(width).replace('.', ',') + ' m′' : c.name; });
-      } else {
-        total = cfg.flat.price * size;
-        parts = [cfg.flat.name];
-      }
-      widthField.hidden = !needsWidth;
-      showTotal(total);
-      minFull.textContent = RP(total);
-      var sStr = sizeStr(size, cfg.unit);
-      detail.textContent = parts.length
-        ? cfg.label + ' · ' + parts.join(' + ') + ' · ' + sStr
-        : cfg.label + ' · ' + sStr + ' · belum ada komponen dipilih';
-      scope.textContent = SPEC_COMMON;
-      fill(rangeEl);
-      fill(widthRange);
-      markPresets(presetsEl, size);
-      markPresets(widthPresets, width);
-    }
-
-    function setCat(c, k) {
-      var id = c.getAttribute('data-cat');
-      if (id === state.cat || !DATA[id]) return;
-      cats.forEach(function (x) {
-        var on = x === c;
-        x.classList.toggle('active', on);
-        x.setAttribute('aria-selected', on ? 'true' : 'false');
-        x.tabIndex = on ? 0 : -1;
-      });
-      if (tabs) tabs.style.setProperty('--t', k);
-      state.cat = id;
-      var cfg = DATA[id];
-      state.active = {};
-      (cfg.defaultActive || []).forEach(function (a) { state.active[a] = true; });
-      var def = cfg.presets[Math.floor(cfg.presets.length / 2)].val;
-      var max = cfg.unit === 'm²' ? 30 : 10;
-      [sizeEl, rangeEl].forEach(function (el) { if (!el) return; el.min = 1; el.max = max; el.step = 0.1; el.value = def; });
-      presetsEl.innerHTML = presetHTML(cfg.presets);
-      renderComps();
-      renderPhoto();
-      update();
-    }
-    cats.forEach(function (c, k) {
-      c.tabIndex = k === 0 ? 0 : -1;
-      c.addEventListener('click', function () { setCat(c, k); });
-      c.addEventListener('keydown', function (e) {
-        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-        if (!d) return;
-        e.preventDefault();
-        var n = (k + d + cats.length) % cats.length;
-        cats[n].focus();
-        setCat(cats[n], n);
-      });
-    });
-
-    compsEl.addEventListener('change', function (e) {
-      var input = e.target;
-      if (!input || input.type !== 'checkbox') return;
-      var cfg = DATA[state.cat];
-      var id = input.getAttribute('data-id');
-      var comp = null;
-      cfg.comps.forEach(function (c) { if (c.id === id) comp = c; });
-      if (!comp) return;
-      if (input.checked) {
-        state.active[id] = true;
-        if (comp.mutexWith) delete state.active[comp.mutexWith];
-        cfg.comps.forEach(function (c) { if (c.mutexWith === id) delete state.active[c.id]; });
-      } else delete state.active[id];
-      syncComps();
-      update();
-    });
-
-    presetsEl.addEventListener('click', function (e) {
-      var b = e.target.closest && e.target.closest('.est-preset');
-      if (!b) return;
-      sizeEl.value = b.getAttribute('data-val');
-      if (rangeEl) rangeEl.value = sizeEl.value;
-      update();
-    });
-    if (rangeEl) rangeEl.addEventListener('input', function () { sizeEl.value = rangeEl.value; update(); });
-    sizeEl.addEventListener('input', function () { if (rangeEl) rangeEl.value = sizeEl.value; update(); });
-
-    if (widthPresets) {
-      widthPresets.innerHTML = presetHTML(WIDTH_PRESETS);
-      widthPresets.addEventListener('click', function (e) {
-        var b = e.target.closest && e.target.closest('.est-preset');
-        if (!b) return;
-        widthEl.value = b.getAttribute('data-val');
-        if (widthRange) widthRange.value = widthEl.value;
-        update();
-      });
-    }
-    if (widthRange) widthRange.addEventListener('input', function () { widthEl.value = widthRange.value; update(); });
-    widthEl.addEventListener('input', function () { if (widthRange) widthRange.value = widthEl.value; update(); });
-
-    presetsEl.innerHTML = presetHTML(DATA.kitchen.presets);
-    renderComps();
-    renderPhoto();
-    update();
-  });
-
   // ---------------------------------------------------------------- FAQ buka-tutup halus
   safe('faq', function () {
     if (REDUCED) return;
@@ -1295,6 +1043,77 @@
       var r = tr.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) return;
       line.style.setProperty('--p', clamp((vh * 0.8 - r.top) / (r.height * 0.75), 0, 1).toFixed(3));
+    });
+  });
+
+  // ---------------------------------------------------------------- preview Instagram & TikTok
+  safe('social', function () {
+    var st = $('[data-soc]');
+    if (!st) return;
+    var tt = $('.tt', st);
+    var slides = $$('.tt-sl', st);
+    var cap = $('[data-tt-cap]', st);
+    var capBox = cap && cap.parentNode.parentNode;
+    var bar = $('.tt-prog', st);
+    var DUR = 4600;
+    var i = 0, timer = 0, likeT = 0, swapT = 0, inView = false, playing = false;
+    if (bar) bar.style.setProperty('--tt-dur', DUR + 'ms');
+
+    function runBar() {
+      if (!bar) return;
+      bar.classList.remove('is-run');
+      void bar.offsetWidth;
+      bar.classList.add('is-run');
+    }
+    function like() {
+      clearTimeout(likeT);
+      tt.classList.remove('is-liked');
+      likeT = setTimeout(function () { tt.classList.add('is-liked'); }, DUR * 0.4);
+    }
+    function show(n) {
+      slides[i].classList.remove('is-on');
+      i = (n + slides.length) % slides.length;
+      slides[i].classList.add('is-on');
+      if (cap && capBox) {
+        capBox.classList.add('is-swap');
+        clearTimeout(swapT);
+        swapT = setTimeout(function () {
+          cap.textContent = slides[i].getAttribute('data-cap') || '';
+          capBox.classList.remove('is-swap');
+        }, 300);
+      }
+      runBar();
+      like();
+    }
+    function play(on) {
+      if (on === playing) return;
+      playing = on;
+      st.classList.toggle('is-playing', on);
+      clearInterval(timer);
+      if (!on) { clearTimeout(likeT); return; }
+      runBar();
+      like();
+      if (slides.length > 1) timer = setInterval(function () { show(i + 1); }, DUR);
+    }
+    if (REDUCED || !tt || !slides.length) return;
+    var sync = function () { play(inView && !doc.hidden); };
+    if (HAS_IO) {
+      new IntersectionObserver(function (es) {
+        inView = es[es.length - 1].isIntersecting;
+        sync();
+      }, { threshold: 0.12 }).observe(st);
+    } else { inView = true; sync(); }
+    doc.addEventListener('visibilitychange', sync);
+
+    // Ponsel bergerak pelan saat halaman di-scroll
+    var phones = $$('.phone', st);
+    tasks.push(function () {
+      var r = st.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) return;
+      var c = r.top + r.height / 2 - vh / 2;
+      phones.forEach(function (p, k) {
+        p.style.setProperty('--fy', clamp(-c * (k ? 0.11 : 0.04), -70, 70).toFixed(1) + 'px');
+      });
     });
   });
 

@@ -26,7 +26,7 @@ PHONE_TXT = "+62 823-3669-9007"
 EMAIL = "hi.moonaarchitect@gmail.com"
 MAP_SBO = "https://maps.app.goo.gl/Civ7d7GN1VoD3hoq8"
 MAP_MLG = "https://maps.app.goo.gl/9Ux11D8Qz1edAzhb7"
-VERSION = "20261214"
+VERSION = "20261214b"
 TODAY = date.today().isoformat()
 YEAR = date.today().year
 
@@ -120,17 +120,17 @@ PAGES = [
         "slug": "kitchen-set-custom",
         "kind": "layanan",
         "title": "Kitchen Set Custom Situbondo, Jember, Bondowoso | Moona Architect",
-        "desc": "Kitchen set custom sesuai layout dapur dan kebiasaan masakmu. Diproduksi di workshop Moona sendiri di Situbondo, garansi pengerjaan 1 tahun. Hitung estimasi biaya online.",
+        "desc": "Kitchen set custom sesuai layout dapur dan kebiasaan masakmu. Diproduksi di workshop Moona sendiri di Situbondo, garansi pengerjaan 1 tahun. Konsultasi gratis via WhatsApp.",
         "h1": "Kitchen set custom",
         "lede": "Kitchen set yang dibuat mengikuti layout dapur dan cara masakmu. Diproduksi 100% di workshop Moona di Situbondo dan dipasang oleh tim kami sendiri.",
         "intro": [
             "Dapur adalah pusat aktivitas keluarga. Tim arsitek Moona mengukur dapurmu, lalu menyusun layout (I, L, atau U-shape), pilihan finishing, dan hardware sebelum produksi.",
-            "Material dan merek hardware kami sebutkan terbuka di halaman utama, dan setiap kitchen set mendapat garansi pengerjaan 1 tahun. Kamu juga bisa menghitung perkiraan biaya dulu lewat estimator di beranda.",
+            "Material dan merek hardware kami sebutkan terbuka di halaman utama, dan setiap kitchen set mendapat garansi pengerjaan 1 tahun.",
         ],
         "filter": lambda p: p["cat"] == "kitchen",
         "faq": [0, 3, 4, 5],
         "hero": "bayu-1",
-        "extra_cta": ("/#estimasi", "Hitung estimasi biaya kitchen set"),
+        "extra_cta": ("/#material", "Lihat material & hardware yang kami pakai"),
     },
 ]
 
@@ -216,8 +216,8 @@ SPRITE = '''<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;wid
   <symbol id="i-tt" viewBox="0 0 24 24"><path fill="currentColor" d="M19.6 6.3a4.8 4.8 0 0 1-3-1.7 4.8 4.8 0 0 1-1-2.6h-3.4v13.5a2.7 2.7 0 0 1-4.9 1.5 2.7 2.7 0 0 1 3.6-3.6V9.9a6 6 0 1 0 4.6 5.8V8.8a8.2 8.2 0 0 0 4.7 1.5V6.7a4.7 4.7 0 0 1-.6-.4z"/></symbol>
 </svg>'''
 
-NAV = [("layanan", "Layanan"), ("portofolio", "Portfolio"), ("proses", "Proses"), ("estimasi", "Estimasi"), ("tim", "Tim"), ("faq", "FAQ")]
-MENU = [("layanan", "Layanan"), ("portofolio", "Portfolio"), ("proses", "Proses kerja"), ("estimasi", "Estimasi biaya"), ("tim", "Tim & workshop"), ("faq", "FAQ")]
+NAV = [("layanan", "Layanan"), ("portofolio", "Portfolio"), ("proses", "Proses"), ("tim", "Tim"), ("faq", "FAQ")]
+MENU = [("layanan", "Layanan"), ("portofolio", "Portfolio"), ("proses", "Proses kerja"), ("tim", "Tim & workshop"), ("sosmed", "Media sosial"), ("faq", "FAQ")]
 
 
 def btn_wa(label, key, cls="btn btn--blue", extra=""):
@@ -263,8 +263,8 @@ def footer(base):
       <p>Studio arsitek dan workshop furniture. Berdiri 2020 di Situbondo, fokus melayani keluarga di Tapal Kuda.</p>
       <div class="ft-social">
         <a href="{FORM}" data-wa="konsultasi" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
-        <a href="https://www.instagram.com/moona_arch/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-        <a href="https://www.tiktok.com/@moona__architect" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
+        <a href="https://www.instagram.com/moona_arch/" target="_blank" rel="noopener" aria-label="Instagram" data-social="instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a href="https://www.tiktok.com/@moona__architect" target="_blank" rel="noopener" aria-label="TikTok" data-social="tiktok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
       </div>
     </div>
     <div class="ft-col">

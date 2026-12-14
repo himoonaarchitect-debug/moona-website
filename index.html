@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" />
-<link rel="stylesheet" href="/assets/css/moona.css?v=20261214" />
+<link rel="stylesheet" href="/assets/css/moona.css?v=20261214b" />
 <script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){if(!window.MOONA)document.documentElement.classList.remove('js')})</script>
 <script type="application/ld+json">
 {
@@ -98,7 +98,7 @@
 <header class="hd" data-hd>
   <div class="hd-in">
     <a class="hd-logo" href="#beranda" aria-label="Moona Architect, ke beranda"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Moona<small>Architect</small></span></a>
-    <nav class="hd-nav" aria-label="Menu utama"><a href="#layanan">Layanan</a><a href="#portofolio">Portfolio</a><a href="#proses">Proses</a><a href="#estimasi">Estimasi</a><a href="#tim">Tim</a><a href="#faq">FAQ</a></nav>
+    <nav class="hd-nav" aria-label="Menu utama"><a href="#layanan">Layanan</a><a href="#portofolio">Portfolio</a><a href="#proses">Proses</a><a href="#tim">Tim</a><a href="#faq">FAQ</a></nav>
     <a class="btn btn--blue btn--sm hd-cta" href="https://whatsform.com/v5mrrk" data-wa="konsultasi" target="_blank" rel="noopener">Konsultasi gratis <span class="ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span></a>
     <button class="hd-burger" type="button" aria-expanded="false" aria-controls="menu" data-burger><span data-burger-label>Menu</span><i aria-hidden="true"></i></button>
   </div>
@@ -109,8 +109,8 @@
     <a href="#layanan" style="--i:0"><small>01</small>Layanan</a>
     <a href="#portofolio" style="--i:1"><small>02</small>Portfolio</a>
     <a href="#proses" style="--i:2"><small>03</small>Proses kerja</a>
-    <a href="#estimasi" style="--i:3"><small>04</small>Estimasi biaya</a>
-    <a href="#tim" style="--i:4"><small>05</small>Tim &amp; workshop</a>
+    <a href="#tim" style="--i:3"><small>04</small>Tim &amp; workshop</a>
+    <a href="#sosmed" style="--i:4"><small>05</small>Media sosial</a>
     <a href="#faq" style="--i:5"><small>06</small>FAQ</a>
   </nav>
   <div class="menu-foot">
@@ -795,67 +795,6 @@
   </div>
 </section>
 
-<!-- ============ ESTIMASI BIAYA ============ -->
-<section class="sec sec--paper est" id="estimasi" style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head sec-head--split">
-      <div>
-        <span class="eyebrow" data-reveal>Estimasi biaya</span>
-        <h2 class="h-xl" data-split style="margin-top:20px">Hitung biaya <span class="serif">sebelum</span> konsultasi<span class="dot">.</span></h2>
-      </div>
-      <div class="sec-head-side"><p class="lede" data-reveal>Pilih jenis furniture, centang komponennya, lalu masukkan ukuran ruanganmu. Ini bukan harga final, angka pasti diberikan setelah survei lokasi.</p></div>
-    </div>
-
-    <div class="est-card" data-reveal data-est>
-      <div class="est-controls">
-        <div class="est-tabs" role="tablist" aria-label="Jenis furniture">
-          <button class="est-cat active" type="button" role="tab" aria-selected="true" data-cat="kitchen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11h18v10H3zM5 11V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v6M9 16h6"/></svg>Kitchen</button>
-          <button class="est-cat" type="button" role="tab" aria-selected="false" data-cat="wardrobe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18M9 11h.01M15 11h.01"/></svg>Wardrobe</button>
-          <button class="est-cat" type="button" role="tab" aria-selected="false" data-cat="backdrop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1"/><path d="M3 9h18M8 4v14M16 4v14"/></svg>Backdrop</button>
-        </div>
-
-        <div class="est-field" id="est-components-field">
-          <span class="est-label">Komponen yang dibutuhkan</span>
-          <div class="est-components" id="est-components"></div>
-        </div>
-
-        <div class="est-field">
-          <label for="est-size">Ukuran ruangan <span class="est-unit-lbl" id="est-unit-lbl">(meter linear)</span></label>
-          <div class="est-size">
-            <input type="range" class="est-range" id="est-range" min="1" max="10" step="0.1" value="3.6" aria-label="Geser ukuran ruangan" />
-            <div class="est-input-wrap"><input type="number" id="est-size" class="est-input" min="1" max="10" step="0.1" value="3.6" inputmode="decimal" /><span class="est-input-unit" id="est-input-unit">m'</span></div>
-          </div>
-          <div class="est-presets" id="est-presets"></div>
-          <p class="est-hint" id="est-hint">Ukur sepanjang dinding tempat kabinet akan dipasang.</p>
-        </div>
-
-        <div class="est-field" id="est-width-field" hidden>
-          <label for="est-width">Lebar kabinet TV <span class="est-unit-lbl">(meter linear)</span></label>
-          <div class="est-size">
-            <input type="range" class="est-range" id="est-width-range" min="0.5" max="6" step="0.1" value="1.6" aria-label="Geser lebar kabinet TV" />
-            <div class="est-input-wrap"><input type="number" id="est-width" class="est-input" min="0.5" max="6" step="0.1" value="1.6" inputmode="decimal" /><span class="est-input-unit">m'</span></div>
-          </div>
-          <div class="est-presets" id="est-width-presets"></div>
-          <p class="est-hint">Ukur lebar kabinet TV (gantung atau duduk) sepanjang dinding.</p>
-        </div>
-      </div>
-
-      <div class="est-result">
-        <div class="est-photo" id="est-photo"></div>
-        <div class="est-r-label">Estimasi biaya</div>
-        <div class="est-r-amount" aria-live="polite"><span class="pre">Rp</span><span class="num" id="est-min">19,1</span><span class="suf">jt</span></div>
-        <div class="est-r-detail" id="est-r-detail">Kitchen Set · Kabinet Atas + Kabinet Bawah + Top Table · 3,6 m'</div>
-        <div class="est-r-bd">
-          <div><span>Total estimasi</span><strong>Rp <span id="est-min-full">19.080.000</span></strong></div>
-          <div><span>Spesifikasi</span><strong id="est-scope">Multipleks 18/15/9 mm · HPL setara Taco · Engsel &amp; rel Soft Close Taco/Huben</strong></div>
-        </div>
-        <a class="btn btn--blue btn--block" href="https://whatsform.com/v5mrrk" data-wa="estimasi" target="_blank" rel="noopener">Lanjut konsultasi via WhatsApp <span class="ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span></a>
-        <p class="est-r-note">Estimasi sudah termasuk material, tenaga, dan instalasi. Belum termasuk pajak dan transport luar kota (50+ km dari Situbondo).</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ============ TIM & WORKSHOP ============ -->
 <section class="sec sec--white tim" id="tim">
   <div class="wrap">
@@ -888,9 +827,9 @@
       <div class="person" data-reveal><div class="person-ph"><img src="/assets/tim/team-4.webp" alt="Fahmi Zulfikar Hamdan" width="700" height="845" loading="lazy" decoding="async" /></div><div><strong>Fahmi Zulfikar Hamdan, S.Ars.</strong><span>Head of Studio &amp; PM Build</span></div></div>
       <div class="person" data-reveal style="--d:.06s"><div class="person-ph"><img src="/assets/tim/team-2.webp" alt="Antina Nuliantika" width="700" height="816" loading="lazy" decoding="async" /></div><div><strong>Antina Nuliantika, S.Ars.</strong><span>Manager Operasional</span></div></div>
       <div class="person" data-reveal style="--d:.12s"><div class="person-ph"><img src="/assets/tim/team-5.webp" alt="Elfira Kusuma Wardani" width="666" height="862" loading="lazy" decoding="async" /></div><div><strong>Elfira Kusuma Wardani, S.Ars.</strong><span>Finance Manager</span></div></div>
-      <div class="person" data-reveal style="--d:.18s"><div class="person-ph"><img src="/assets/tim/team-3.webp" alt="Darma Anggun Saputra" width="683" height="756" loading="lazy" decoding="async" /></div><div><strong>Darma Anggun Saputra, S.I.Kom.</strong><span>Head of Growth</span></div></div>
-      <div class="person" data-reveal style="--d:.24s"><div class="person-ph"><img src="/assets/tim/team-1.webp" alt="Pak Iman Nur" width="592" height="886" loading="lazy" decoding="async" /></div><div><strong>Pak Iman Nur</strong><span>Workshop · Eksekusi</span></div></div>
-      <div class="person" data-reveal style="--d:.3s"><div class="person-ph"><img src="/assets/tim/team-6.webp" alt="Pak Sunaryadi" width="700" height="730" loading="lazy" decoding="async" /></div><div><strong>Pak Sunaryadi</strong><span>Workshop · Eksekusi</span></div></div>
+      <div class="person" data-reveal style="--d:.18s"><div class="person-ph"><img src="/assets/tim/team-3.webp" alt="Darma Anggun Saputra" width="683" height="756" loading="lazy" decoding="async" /></div><div><strong>Darma Anggun Saputra, S.I.Kom.</strong><span>Marketing Manager</span></div></div>
+      <div class="person" data-reveal style="--d:.24s"><div class="person-ph"><img src="/assets/tim/team-6.webp" alt="Pak Iman Nur" width="700" height="730" loading="lazy" decoding="async" /></div><div><strong>Pak Iman Nur</strong><span>Workshop · Eksekusi</span></div></div>
+      <div class="person" data-reveal style="--d:.3s"><div class="person-ph"><img src="/assets/tim/team-1.webp" alt="Pak Sunaryadi" width="592" height="886" loading="lazy" decoding="async" /></div><div><strong>Pak Sunaryadi</strong><span>Workshop · Eksekusi</span></div></div>
     </div>
   </div>
 </section>
@@ -967,10 +906,144 @@
   </div>
 </section>
 
+<!-- ============ MEDIA SOSIAL ============ -->
+<section class="sec soc grain" id="sosmed" aria-labelledby="soc-h">
+  <svg class="soc-sprite" aria-hidden="true">
+    <symbol id="s-stat" viewBox="0 0 64 12"><g fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/><circle cx="30" cy="10.2" r="1.5"/><rect x="43.5" y="3" width="13" height="6" rx="1.5"/></g><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M24 4.8a9 9 0 0 1 12 0M26.4 7.4a5.4 5.4 0 0 1 7.2 0" stroke-width="1.7"/><rect x="41.5" y="1" width="17" height="10" rx="3" stroke-opacity=".45"/><path d="M61 4.5v3" stroke-opacity=".45" stroke-width="1.6"/></g></symbol>
+    <symbol id="s-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="s-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></g></symbol>
+    <symbol id="s-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="s-grid" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></g></symbol>
+    <symbol id="s-reels" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l2.6 5.5M14.5 3l2.6 5.5"/></g><path d="M10 12v6l5-3z" fill="currentColor"/></symbol>
+    <symbol id="s-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M6.5 21c.9-3 3-4.6 5.5-4.6s4.6 1.6 5.5 4.6"/></g></symbol>
+    <symbol id="s-home" viewBox="0 0 24 24"><path d="M3.5 10.2 12 3.2l8.5 7V20a1 1 0 0 1-1 1H15v-6.2H9V21H4.5a1 1 0 0 1-1-1z" fill="currentColor"/></symbol>
+    <symbol id="s-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></g></symbol>
+    <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21.2S3.6 16.3 1.9 11C.8 7.4 3.1 3.9 6.8 3.9c2.2 0 3.8 1.2 5.2 3.1 1.4-1.9 3-3.1 5.2-3.1 3.7 0 6 3.5 4.9 7.1-1.7 5.3-10.1 10.2-10.1 10.2z" fill="currentColor"/></symbol>
+    <symbol id="s-bubble" viewBox="0 0 24 24"><path d="M12 3c5.3 0 9.6 3.6 9.6 8.2s-4.3 8.2-9.6 8.2c-1.1 0-2.1-.2-3.1-.5L4 21l1-4.3c-1.6-1.5-2.6-3.4-2.6-5.5C2.4 6.6 6.7 3 12 3z" fill="currentColor"/><g fill="#000" fill-opacity=".55"><circle cx="8" cy="11.3" r="1.25"/><circle cx="12" cy="11.3" r="1.25"/><circle cx="16" cy="11.3" r="1.25"/></g></symbol>
+    <symbol id="s-save" viewBox="0 0 24 24"><path d="M6.2 2.8h11.6c.7 0 1.2.5 1.2 1.2v17.2l-7-4.6-7 4.6V4c0-.7.5-1.2 1.2-1.2z" fill="currentColor"/></symbol>
+    <symbol id="s-share" viewBox="0 0 24 24"><path d="M13.2 3.6 22.4 11l-9.2 7.4v-4.3c-6 0-9.4 1.9-11.6 5.5.6-6 3.9-10.6 11.6-11.2z" fill="currentColor"/></symbol>
+    <symbol id="s-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></g></symbol>
+    <symbol id="s-friends" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="9" cy="8" r="3.6"/><path d="M2.4 20c.7-3.7 3.4-5.6 6.6-5.6s5.9 1.9 6.6 5.6M15.8 4.6a3.6 3.6 0 0 1 0 6.8M18.4 14.6c1.8.8 3 2.5 3.3 5.4"/></g></symbol>
+    <symbol id="s-inbox" viewBox="0 0 24 24"><path d="M4.2 4.5h15.6c.7 0 1.2.5 1.2 1.2v10.4c0 .7-.5 1.2-1.2 1.2h-8.6l-4.4 3.6v-3.6H4.2c-.7 0-1.2-.5-1.2-1.2V5.7c0-.7.5-1.2 1.2-1.2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+    <symbol id="s-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.9-4 4-6 8-6s7.1 2 8 6"/></g></symbol>
+  </svg>
+
+  <div class="wrap soc-grid">
+    <div class="soc-text">
+      <span class="eyebrow" data-reveal>Instagram &amp; TikTok</span>
+      <h2 class="h-xl" id="soc-h" data-split>Ikuti proses kami <span class="serif">dari dekat</span><span class="dot">.</span></h2>
+      <p class="lede" data-reveal>Review proyek, progres pembangunan, kunjungan lapangan, sampai tips membangun rumah, semuanya kami bagikan terbuka. Lihat dulu cara kami bekerja sebelum memutuskan.</p>
+      <div class="soc-accts">
+        <a class="soc-acct" href="https://www.instagram.com/moona_arch/" target="_blank" rel="noopener" data-social="instagram" data-reveal>
+          <span class="soc-ico soc-ico--ig"><svg aria-hidden="true"><use href="#i-ig"/></svg></span>
+          <span class="soc-who"><strong>@moona_arch</strong><span>Instagram</span></span>
+          <span class="soc-num"><strong>75 rb+</strong><span>pengikut</span></span>
+          <span class="soc-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="soc-acct" href="https://www.tiktok.com/@moona__architect" target="_blank" rel="noopener" data-social="tiktok" data-reveal style="--d:.08s">
+          <span class="soc-ico soc-ico--tt"><svg aria-hidden="true"><use href="#i-tt"/></svg></span>
+          <span class="soc-who"><strong>@moona__architect</strong><span>TikTok</span></span>
+          <span class="soc-num"><strong>13 rb+</strong><span>suka</span></span>
+          <span class="soc-go" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+      </div>
+      <ul class="soc-tags" data-reveal style="--d:.12s" aria-label="Isi akun Moona">
+        <li>Review proyek</li><li>Progres pembangunan</li><li>Site visit</li><li>Tips bangun rumah</li><li>Testimoni klien</li>
+      </ul>
+    </div>
+
+    <div class="soc-stage" data-soc data-reveal="fade">
+      <a class="phone phone--ig" href="https://www.instagram.com/moona_arch/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-social="instagram">
+        <div class="phone-scr ig">
+          <div class="ph-bar"><b>9:41</b><svg class="ph-stat"><use href="#s-stat"/></svg></div>
+          <i class="ph-isl"></i>
+          <div class="ig-top"><strong>moona_arch</strong><svg class="ig-chev"><use href="#s-chev"/></svg><span class="ig-top-r"><svg><use href="#s-plus"/></svg><svg><use href="#s-menu"/></svg></span></div>
+          <div class="ig-view">
+            <div class="ig-feed">
+              <div class="ig-head">
+                <span class="ig-av"><span><svg><use href="#i-mark"/></svg></span></span>
+                <div class="ig-stats"><div><b>370+</b>postingan</div><div><b>75 rb+</b>pengikut</div></div>
+              </div>
+              <div class="ig-bio">
+                <b>Moona Architect</b>
+                <span class="ig-cat">Arsitek, Bangunan, Kontraktor</span>
+                <span>Layanan design, interior &amp; konstruksi terpadu.</span>
+                <span class="ig-ht">#CaraCerdasBangunRumah</span>
+              </div>
+              <div class="ig-btns"><span class="ig-btn ig-btn--p">Ikuti</span><span class="ig-btn">Kirim pesan</span></div>
+              <div class="ig-hls">
+                <span class="ig-hl"><i><img src="/assets/sosmed/hl-1.webp" alt="" width="132" height="132" loading="lazy" decoding="async" /></i><small>Testimoni Klien</small></span>
+                <span class="ig-hl"><i class="ig-hl-m"><svg><use href="#i-mark"/></svg></i><small>Tanya Moona</small></span>
+                <span class="ig-hl"><i><img src="/assets/sosmed/hl-2.webp" alt="" width="132" height="132" loading="lazy" decoding="async" /></i><small>Terbangun</small></span>
+                <span class="ig-hl"><i><img src="/assets/sosmed/hl-3.webp" alt="" width="132" height="132" loading="lazy" decoding="async" /></i><small>Behind Project</small></span>
+                <span class="ig-hl"><i><img src="/assets/sosmed/hl-4.webp" alt="" width="132" height="132" loading="lazy" decoding="async" /></i><small>Site Visit</small></span>
+              </div>
+              <div class="ig-tabs"><span class="on"><svg><use href="#s-grid"/></svg></span><span><svg><use href="#s-reels"/></svg></span><span><svg><use href="#s-tag"/></svg></span></div>
+              <div class="ig-grid">
+                <img src="/assets/sosmed/ig-01.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-02.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-03.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-04.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-05.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-06.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-07.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-08.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-09.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-10.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-11.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+                <img src="/assets/sosmed/ig-12.webp" alt="" width="240" height="320" loading="lazy" decoding="async" />
+              </div>
+            </div>
+          </div>
+          <div class="ig-nav"><svg><use href="#s-home"/></svg><svg><use href="#s-search"/></svg><svg><use href="#s-plus"/></svg><svg><use href="#s-reels"/></svg><span class="ig-me"><svg><use href="#i-mark"/></svg></span></div>
+          <i class="ph-home"></i>
+        </div>
+      </a>
+
+      <a class="phone phone--tt" href="https://www.tiktok.com/@moona__architect" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-social="tiktok">
+        <div class="phone-scr tt">
+          <div class="tt-media">
+            <img class="tt-sl is-on" src="/assets/sosmed/tt-1.webp" alt="" width="540" height="960" loading="lazy" decoding="async" data-cap="Di balik layar: produksi furniture di workshop Moona, Situbondo." />
+            <img class="tt-sl" src="/assets/sosmed/tt-2.webp" alt="" width="540" height="960" loading="lazy" decoding="async" data-cap="Kitchen set walnut + calacatta U-shape untuk Kak Bayu." />
+            <img class="tt-sl" src="/assets/sosmed/tt-3.webp" alt="" width="540" height="960" loading="lazy" decoding="async" data-cap="SL House Pak Sigit, tropical modern 2 lantai." />
+            <img class="tt-sl" src="/assets/sosmed/tt-4.webp" alt="" width="540" height="960" loading="lazy" decoding="async" data-cap="Dinar House: rumah KPR direnovasi jadi terang &amp; lega." />
+          </div>
+          <div class="ph-bar ph-bar--light"><b>9:41</b><svg class="ph-stat"><use href="#s-stat"/></svg></div>
+          <i class="ph-isl"></i>
+          <div class="tt-top"><span>Mengikuti</span><span class="on">Untuk Anda</span></div>
+          <div class="tt-side">
+            <span class="tt-av"><span><svg><use href="#i-mark"/></svg></span><i></i></span>
+            <span class="tt-act tt-like"><svg><use href="#s-heart"/></svg></span>
+            <span class="tt-act"><svg><use href="#s-bubble"/></svg></span>
+            <span class="tt-act"><svg><use href="#s-save"/></svg></span>
+            <span class="tt-act"><svg><use href="#s-share"/></svg></span>
+            <span class="tt-disc"><svg><use href="#i-mark"/></svg></span>
+          </div>
+          <div class="tt-hearts"><svg><use href="#s-heart"/></svg><svg><use href="#s-heart"/></svg><svg><use href="#s-heart"/></svg><svg><use href="#s-heart"/></svg></div>
+          <div class="tt-cap">
+            <b>moona__architect</b>
+            <p><span data-tt-cap>Di balik layar: produksi furniture di workshop Moona, Situbondo.</span> <em>#CaraCerdasBangunRumah</em></p>
+            <div class="tt-snd"><svg><use href="#s-note"/></svg><span><em>suara asli - moona__architect &nbsp;·&nbsp; suara asli - moona__architect &nbsp;·&nbsp; </em></span></div>
+          </div>
+          <div class="tt-prog"><i></i></div>
+          <div class="tt-nav">
+            <span class="on"><svg><use href="#s-home"/></svg>Beranda</span>
+            <span><svg><use href="#s-friends"/></svg>Teman</span>
+            <span class="tt-plus"><i></i></span>
+            <span><svg><use href="#s-inbox"/></svg>Kotak Masuk</span>
+            <span><svg><use href="#s-user"/></svg>Profil</span>
+          </div>
+          <i class="ph-home"></i>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- Testimoni sengaja belum tampil sampai ada minimal 5 testimoni asli yang dikonfirmasi (brief Tahap 1). -->
 
 <!-- ============ FAQ ============ -->
-<section class="sec sec--paper faq" id="faq" style="padding-top:clamp(40px,6vw,96px)">
+<section class="sec sec--paper faq" id="faq">
   <div class="wrap faq-grid">
     <div class="faq-side">
       <span class="eyebrow" data-reveal>FAQ</span>
@@ -1026,7 +1099,7 @@
     <p data-reveal>Ceritakan konsep, kebutuhan, dan budget kamu lewat WhatsApp. Tim arsitek Moona akan menjadwalkan survei lokasi gratis dalam 24 jam.</p>
     <div class="ctas" data-reveal>
       <a class="btn btn--blue" href="https://whatsform.com/v5mrrk" data-wa="harga" target="_blank" rel="noopener">Tanya harga via WhatsApp <span class="ic"><svg aria-hidden="true"><use href="#i-wa"/></svg></span></a>
-      <a class="btn btn--line" href="#estimasi">Hitung estimasi dulu <span class="ic ic-arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="btn btn--line" href="#portofolio">Lihat portfolio dulu <span class="ic ic-arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
     </div>
     <ul class="ticks" data-reveal><li>Konsultasi gratis</li><li>Tanpa biaya transport</li><li>Respons &lt; 24 jam</li></ul>
   </div>
@@ -1046,8 +1119,8 @@
       <p>Studio arsitek dan workshop furniture. Berdiri 2020 di Situbondo, fokus melayani keluarga di Tapal Kuda.</p>
       <div class="ft-social">
         <a href="https://whatsform.com/v5mrrk" data-wa="konsultasi" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
-        <a href="https://www.instagram.com/moona_arch/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
-        <a href="https://www.tiktok.com/@moona__architect" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
+        <a href="https://www.instagram.com/moona_arch/" target="_blank" rel="noopener" aria-label="Instagram" data-social="instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a href="https://www.tiktok.com/@moona__architect" target="_blank" rel="noopener" aria-label="TikTok" data-social="tiktok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
       </div>
     </div>
     <div class="ft-col">
@@ -1109,6 +1182,6 @@
 <!-- /BUILD:footer -->
 
 <script type="application/json" id="pj-data">{"asyheri":{"t":"Rumah Pak Asyheri · Tropical mid-century","m":"Situbondo · Atap limasan + cantilever pergola + vertical wood + folding glass door + planter","p":[["/assets/portfolio/asyheri-1.webp","Rumah Pak Asyheri - rain perspektif folding glass door full open + atap limasan tropis","/assets/portfolio/asyheri-1-sm.webp"],["/assets/portfolio/asyheri-3.webp","Rumah Pak Asyheri - teras dengan vertical wood cladding + cantilever overhang + cactus planter","/assets/portfolio/asyheri-3-sm.webp"],["/assets/portfolio/asyheri-2.webp","Rumah Pak Asyheri - planter pampas grass + vertical wood + cantilever pergola","/assets/portfolio/asyheri-2-sm.webp"],["/assets/portfolio/asyheri-4.webp","Rumah Pak Asyheri - night render dengan moon + uplighter pagar + atap limasan","/assets/portfolio/asyheri-4-sm.webp"]]},"lukman":{"t":"IN House Pak Lukman · Glam classic double height","m":"Besuki · Onyx feature wall + chandelier crystal + gold trim + marble book-match","p":[["/assets/portfolio/lukman-1.webp","IN House Pak Lukman - living room double height dengan onyx feature wall + chandelier crystal","/assets/portfolio/lukman-1-sm.webp"],["/assets/portfolio/lukman-2.webp","IN House Pak Lukman - chandelier crystal grand + onyx wall + railing besi tempa","/assets/portfolio/lukman-2-sm.webp"],["/assets/portfolio/lukman-3.webp","IN House Pak Lukman - sofa boucle cream + bookshelf gold trim + view garden","/assets/portfolio/lukman-3-sm.webp"],["/assets/portfolio/lukman-4.webp","IN House Pak Lukman - sitting area dengan marble book-match + ring chandelier gold","/assets/portfolio/lukman-4-sm.webp"],["/assets/portfolio/lukman-5.webp","IN House Pak Lukman - master bedroom dengan marble headboard + sconces gold","/assets/portfolio/lukman-5-sm.webp"]]},"erlisa":{"t":"Rumah Ibu Erlisa · Kontemporer concrete + wood","m":"Jember · Flat roof + louvre kayu + door panel custom","p":[["/assets/portfolio/erlisa-1.webp","Rumah Ibu Erlisa - tampak depan simetris flat roof + concrete finish","/assets/portfolio/erlisa-1-sm.webp"],["/assets/portfolio/erlisa-2.webp","Rumah Ibu Erlisa - perspektif kanan louvre kayu","/assets/portfolio/erlisa-2-sm.webp"],["/assets/portfolio/erlisa-3.webp","Rumah Ibu Erlisa - perspektif kiri detail door panel kayu","/assets/portfolio/erlisa-3-sm.webp"]]},"bayu":{"t":"Kitchen Set Kak Bayu · Walnut + calacatta U-shape","m":"Jember · Walnut + putih + marble calacatta + breakfast bar fluted + smart storage","p":[["/assets/portfolio/bayu-1.webp","Kitchen Set Kak Bayu - U-shape walnut + putih dengan calacatta backsplash + storage organizer terbuka","/assets/portfolio/bayu-1-sm.webp"],["/assets/portfolio/bayu-4.webp","Kitchen Set Kak Bayu - perspektif tampak depan walnut + calacatta + breakfast bar fluted","/assets/portfolio/bayu-4-sm.webp"],["/assets/portfolio/bayu-2.webp","Kitchen Set Kak Bayu - detail breakfast bar marble calacatta + stool kayu + label COPI/TEH/GULA","/assets/portfolio/bayu-2-sm.webp"],["/assets/portfolio/bayu-3.webp","Kitchen Set Kak Bayu - small kitchen L-shape dengan breakfast bar fluted + pendant copper","/assets/portfolio/bayu-3-sm.webp"]]},"indri-bed":{"t":"Kamar Utama Ibu Indri · Classic modern hangat & mewah","m":"Situbondo · Wardrobe panel akrilik LED + marble TV backdrop + headboard velvet","p":[["/assets/portfolio/indri-bed-1.webp","Kamar Utama Ibu Indri - wardrobe LED + TV marble + tempat tidur classic","/assets/portfolio/indri-bed-1-sm.webp"],["/assets/portfolio/indri-bed-2.webp","Kamar Utama Ibu Indri - headboard velvet + marble accent + wall sconce gold","/assets/portfolio/indri-bed-2-sm.webp"],["/assets/portfolio/indri-bed-3.webp","Kamar Utama Ibu Indri - balkon wrought iron + ceiling decoration + fluted wall walnut","/assets/portfolio/indri-bed-3-sm.webp"],["/assets/portfolio/indri-bed-4.webp","Kamar Utama Ibu Indri - detail wardrobe panel akrilik LED + handle gold + marble TV backdrop","/assets/portfolio/indri-bed-4-sm.webp"]]},"sigit":{"t":"SL House Pak Sigit · Tropical modern 2 lantai","m":"Situbondo · Vertical louvre + atap pelana","p":[["/assets/portfolio/sigit-1.webp","SL House Pak Sigit - perspektif kanan dengan carport","/assets/portfolio/sigit-1-sm.webp"],["/assets/portfolio/sigit-2.webp","SL House Pak Sigit - tampak depan vertical louvre kayu","/assets/portfolio/sigit-2-sm.webp"],["/assets/portfolio/sigit-3.webp","SL House Pak Sigit - perspektif kiri dengan rooftop pergola","/assets/portfolio/sigit-3-sm.webp"]]},"dinar":{"t":"Dinar House · Renovasi rumah KPR jadi terang & lega","m":"Situbondo · Glass block partition + skylight courtyard + black grid steel door + parquet kayu","p":[["/assets/portfolio/dinar-1.webp","Dinar House - fasad rumah","/assets/portfolio/dinar-1-sm.webp"],["/assets/portfolio/dinar-3.webp","Dinar House - living room","/assets/portfolio/dinar-3-sm.webp"],["/assets/portfolio/dinar-5.webp","Dinar House - tampak samping carport","/assets/portfolio/dinar-5-sm.webp"],["/assets/portfolio/dinar-2.webp","Dinar House - inner courtyard","/assets/portfolio/dinar-2-sm.webp"],["/assets/portfolio/dinar-4.webp","Dinar House - skylight area service","/assets/portfolio/dinar-4-sm.webp"]]},"adhim":{"t":"AE House Pak Adhim · Modern flat roof tropical","m":"Situbondo · Atap datar + batu alam textured + slat kayu + carport LED + lansekap tropis","p":[["/assets/portfolio/adhim-1.webp","AE House Pak Adhim - tampak depan night render dengan warm landscape lighting + reflektif jalan basah","/assets/portfolio/adhim-1-sm.webp"],["/assets/portfolio/adhim-3.webp","AE House Pak Adhim - tampak depan dramatic dengan moody overcast sky","/assets/portfolio/adhim-3-sm.webp"],["/assets/portfolio/adhim-5.webp","AE House Pak Adhim - daytime full view dengan tropical landscape + driveway","/assets/portfolio/adhim-5-sm.webp"],["/assets/portfolio/adhim-4.webp","AE House Pak Adhim - twilight dengan strip LED carport + cloudy sky","/assets/portfolio/adhim-4-sm.webp"],["/assets/portfolio/adhim-2.webp","AE House Pak Adhim - perspektif sudut samping dengan orang berpayung + suasana hujan","/assets/portfolio/adhim-2-sm.webp"]]},"atika":{"t":"Kitchen Set Kak Atika · Sage green + kayu natural","m":"Surabaya · L-shape kompak + fluted wall sage + niche air fryer + pull-out rack","p":[["/assets/portfolio/atika-1.webp","Kitchen Set Kak Atika - L-shape full view dengan fluted wall sage green + cabinet kayu natural","/assets/portfolio/atika-1-sm.webp"],["/assets/portfolio/atika-5.webp","Kitchen Set Kak Atika - tampak depan tertutup, sage green clean dengan ventilasi","/assets/portfolio/atika-5-sm.webp"],["/assets/portfolio/atika-3.webp","Kitchen Set Kak Atika - storage bawah terbuka, gas + drawer + niche dispenser","/assets/portfolio/atika-3-sm.webp"],["/assets/portfolio/atika-6.webp","Kitchen Set Kak Atika - sisi sink dengan kulkas built-in","/assets/portfolio/atika-6-sm.webp"],["/assets/portfolio/atika-4.webp","Kitchen Set Kak Atika - detail rak piring + sink dengan keran hitam matte","/assets/portfolio/atika-4-sm.webp"],["/assets/portfolio/atika-2.webp","Kitchen Set Kak Atika - detail tall cabinet pull-out rack + niche air fryer","/assets/portfolio/atika-2-sm.webp"]]},"andi":{"t":"Living Room Pak Andi · Modern walnut + blue marble","m":"Jakarta · TV blue marble backdrop + bookshelf walnut symmetric + parquet herringbone","p":[["/assets/portfolio/andi-1.webp","Living Room Pak Andi - frontal view sofa abu + TV blue marble backdrop + bookshelf walnut symmetric","/assets/portfolio/andi-1-sm.webp"],["/assets/portfolio/andi-4.webp","Living Room Pak Andi - perspektif dari window, parquet herringbone + sofa modular","/assets/portfolio/andi-4-sm.webp"],["/assets/portfolio/andi-2.webp","Living Room Pak Andi - sisi swivel chair + bookshelf walnut + TV blue marble","/assets/portfolio/andi-2-sm.webp"],["/assets/portfolio/andi-3.webp","Living Room Pak Andi - perspektif balkon dengan sliding glass door + reading chair","/assets/portfolio/andi-3-sm.webp"]]},"indri-ext":{"t":"In House Ibu Indri · Klasik 2 lantai","m":"Situbondo · Fasad putih + balkon wrought iron","p":[["/assets/portfolio/indri-ext-1.webp","In House Ibu Indri - fasad depan simetris","/assets/portfolio/indri-ext-1-sm.webp"],["/assets/portfolio/indri-ext-2.webp","In House Ibu Indri - tampak perspektif kanan","/assets/portfolio/indri-ext-2-sm.webp"],["/assets/portfolio/indri-ext-3.webp","In House Ibu Indri - tampak perspektif kiri dengan pagar wrought iron","/assets/portfolio/indri-ext-3-sm.webp"]]},"indri":{"t":"Kitchen Set Ibu Indri · U-Shape","m":"Besuki · Klasik putih + gold","p":[["/assets/portfolio/indri-1.webp","Kitchen Set Ibu Indri - U-shape full view","/assets/portfolio/indri-1-sm.webp"],["/assets/portfolio/indri-2.webp","Kitchen Set Ibu Indri - corner cabinet","/assets/portfolio/indri-2-sm.webp"],["/assets/portfolio/indri-3.webp","Kitchen Set Ibu Indri - dining adjacent","/assets/portfolio/indri-3-sm.webp"],["/assets/portfolio/indri-4.webp","Kitchen Set Ibu Indri - upper cabinet & sink","/assets/portfolio/indri-4-sm.webp"],["/assets/portfolio/indri-5.webp","Kitchen Set Ibu Indri - cutlery drawer detail","/assets/portfolio/indri-5-sm.webp"],["/assets/portfolio/indri-6.webp","Kitchen Set Ibu Indri - storage drawer detail","/assets/portfolio/indri-6-sm.webp"]]},"rio":{"t":"Rumah Pak Rio Prayogo · Modern tropis 2 lantai","m":"Jakarta · Atap limasan + canopy kaca + vertical louvre","p":[["/assets/portfolio/rio-1.webp","Rumah Pak Rio Prayogo - tampak depan simetris dengan canopy kaca","/assets/portfolio/rio-1-sm.webp"],["/assets/portfolio/rio-2.webp","Rumah Pak Rio Prayogo - perspektif kanan dengan carport","/assets/portfolio/rio-2-sm.webp"],["/assets/portfolio/rio-3.webp","Rumah Pak Rio Prayogo - perspektif kiri","/assets/portfolio/rio-3-sm.webp"]]},"winda":{"t":"Lemari Pakaian Kak Winda · Built-in floor-to-ceiling","m":"Surabaya · Soft grey finish + display niche LED + sliding accessory rack","p":[["/assets/portfolio/winda-1.webp","Lemari Pakaian Kak Winda - semua pintu terbuka, tampak rak dalam dengan accent lighting","/assets/portfolio/winda-1-sm.webp"],["/assets/portfolio/winda-2.webp","Lemari Pakaian Kak Winda - tampak depan tertutup, finish soft grey + display niche LED","/assets/portfolio/winda-2-sm.webp"],["/assets/portfolio/winda-3.webp","Lemari Pakaian Kak Winda - detail rak hanger + drawer + sliding accessory rack","/assets/portfolio/winda-3-sm.webp"]]},"indri-anak":{"t":"Kamar Anak Ibu Indri · Classic pink anak perempuan","m":"Situbondo · Sliding door pink + wardrobe putih handle gold + meja belajar + boucle chair","p":[["/assets/portfolio/indri-anak-1.webp","Kamar Anak Ibu Indri - wide view tempat tidur + headboard panel + meja belajar + sliding door pink classic","/assets/portfolio/indri-anak-1-sm.webp"],["/assets/portfolio/indri-anak-4.webp","Kamar Anak Ibu Indri - tempat tidur dengan boucle pink chair + cermin floor-to-ceiling pink classic","/assets/portfolio/indri-anak-4-sm.webp"],["/assets/portfolio/indri-anak-5.webp","Kamar Anak Ibu Indri - close-up headboard fluted kayu + LED warm + cove ceiling decoration","/assets/portfolio/indri-anak-5-sm.webp"],["/assets/portfolio/indri-anak-3.webp","Kamar Anak Ibu Indri - sisi meja belajar dengan wardrobe putih handle gold + open shelf","/assets/portfolio/indri-anak-3-sm.webp"],["/assets/portfolio/indri-anak-2.webp","Kamar Anak Ibu Indri - detail sliding door pink classic + wardrobe putih handle gold","/assets/portfolio/indri-anak-2-sm.webp"]]},"billah":{"t":"Billah House · Classic minimalis 1 lantai","m":"Situbondo · Portico simetris + roster dekoratif + black trim","p":[["/assets/portfolio/billah-1.webp","Billah House - tampak depan simetris classic minimalis dengan portico","/assets/portfolio/billah-1-sm.webp"],["/assets/portfolio/billah-2.webp","Billah House - perspektif sudut dengan roster putih dekoratif","/assets/portfolio/billah-2-sm.webp"],["/assets/portfolio/billah-3.webp","Billah House - detail samping roster pattern + landscape","/assets/portfolio/billah-3-sm.webp"]]},"erika":{"t":"Kitchen Set Ibu Erika · Elegant modern dark","m":"Situbondo · I-shape dark walnut + grey matte + marble dramatic + black hardware","p":[["/assets/portfolio/erika-3.webp","Kitchen Set Ibu Erika - I-shape full view, dark walnut + grey matte + marble backsplash dramatic","/assets/portfolio/erika-3-sm.webp"],["/assets/portfolio/erika-1.webp","Kitchen Set Ibu Erika - sisi sink dengan kulkas built-in + marble splash + LED warm under cabinet","/assets/portfolio/erika-1-sm.webp"],["/assets/portfolio/erika-2.webp","Kitchen Set Ibu Erika - perspektif sisi gas + jendela kayu solid + tall cabinet grey matte","/assets/portfolio/erika-2-sm.webp"],["/assets/portfolio/erika-4.webp","Kitchen Set Ibu Erika - detail sink hitam matte + keran black + marble splash + power outlet hitam","/assets/portfolio/erika-4-sm.webp"]]},"devi":{"t":"Kamar Ibu Devi · Hangat kontemporer teal + walnut","m":"Malang · Headboard upholstered + grid panel + meja rias custom","p":[["/assets/portfolio/devi-1.webp","Kamar Ibu Devi - headboard upholstered cream dengan grid panel teal + walnut","/assets/portfolio/devi-1-sm.webp"],["/assets/portfolio/devi-2.webp","Kamar Ibu Devi - detail panel headboard dengan pendant lamp gold","/assets/portfolio/devi-2-sm.webp"],["/assets/portfolio/devi-3.webp","Kamar Ibu Devi - tampak depan tempat tidur dengan side table walnut","/assets/portfolio/devi-3-sm.webp"],["/assets/portfolio/devi-4.webp","Kamar Ibu Devi - meja rias custom dengan wardrobe walnut + cove lighting","/assets/portfolio/devi-4-sm.webp"]]},"winata":{"t":"Rumah Pak Winata · Tropis kontemporer louvre kayu","m":"Sidoarjo · Concrete frame + travertine accent + pagar louvre","p":[["/assets/portfolio/winata-1.webp","Rumah Pak Winata - perspektif sudut dengan louvre kayu vertikal","/assets/portfolio/winata-1-sm.webp"],["/assets/portfolio/winata-2.webp","Rumah Pak Winata - tampak depan simetris dengan travertine accent","/assets/portfolio/winata-2-sm.webp"]]},"ferlinda":{"t":"Kitchen Set Ibu Ferlinda · Scandinavian warm","m":"Situbondo · I-shape + kayu natural + marble backsplash + LED cove warm","p":[["/assets/portfolio/ferlinda-3.webp","Kitchen Set Ibu Ferlinda - I-shape full view, kayu natural + putih dengan marble backsplash","/assets/portfolio/ferlinda-3-sm.webp"],["/assets/portfolio/ferlinda-2.webp","Kitchen Set Ibu Ferlinda - close-up upper cabinet dengan LED strip warm + niche kayu natural","/assets/portfolio/ferlinda-2-sm.webp"],["/assets/portfolio/ferlinda-4.webp","Kitchen Set Ibu Ferlinda - detail marble countertop + drawer kayu natural recessed handle","/assets/portfolio/ferlinda-4-sm.webp"],["/assets/portfolio/ferlinda-1.webp","Kitchen Set Ibu Ferlinda - perspektif rendah ke gas dengan ceiling kayu + LED cove + marble backsplash","/assets/portfolio/ferlinda-1-sm.webp"]]},"danar":{"t":"Wardrobe Pak Danar · Sliding + Meja Rias","m":"Situbondo · Sliding door + sliding rack","p":[["/assets/portfolio/danar-1.webp","Wardrobe Pak Danar - full view dengan meja rias","/assets/portfolio/danar-1-sm.webp"],["/assets/portfolio/danar-2.webp","Wardrobe Pak Danar - sliding rack & meja rias kayu","/assets/portfolio/danar-2-sm.webp"],["/assets/portfolio/danar-3.webp","Wardrobe Pak Danar - sliding door terbuka","/assets/portfolio/danar-3-sm.webp"],["/assets/portfolio/danar-4.webp","Wardrobe Pak Danar - panel sliding tertutup","/assets/portfolio/danar-4-sm.webp"]]},"david":{"t":"Rumah Pak David · Neo classic dengan pintu biru signature","m":"Pandaan · Atap mansard + ornamen besi tempa + arched window","p":[["/assets/portfolio/david-1.webp","Rumah Pak David - perspektif sudut neo classic dengan pagar besi tempa","/assets/portfolio/david-1-sm.webp"],["/assets/portfolio/david-2.webp","Rumah Pak David - tampak depan simetris atap mansard","/assets/portfolio/david-2-sm.webp"],["/assets/portfolio/david-3.webp","Rumah Pak David - detail entrance pintu biru signature","/assets/portfolio/david-3-sm.webp"]]},"pendopo":{"t":"Kitchen Set Pendopo · Ibu Devi","m":"Malang · L-Shape 3.6m","p":[["/assets/portfolio/pendopo-1.webp","Kitchen Set Pendopo - dining & kitchen view","/assets/portfolio/pendopo-1-sm.webp"],["/assets/portfolio/pendopo-2.webp","Kitchen Set Pendopo - countertop & green marble backsplash","/assets/portfolio/pendopo-2-sm.webp"],["/assets/portfolio/pendopo-3.webp","Kitchen Set Pendopo - upper cabinet & LED ceiling","/assets/portfolio/pendopo-3-sm.webp"],["/assets/portfolio/pendopo-4.webp","Kitchen Set Pendopo - shelf with decor","/assets/portfolio/pendopo-4-sm.webp"]]},"elfira":{"t":"Kamar Kak Elfira · Multifungsi sempit jadi lega","m":"Situbondo · Wardrobe + working area + ruang main anak dalam 1 kamar","p":[["/assets/portfolio/elfira-1.webp","Kamar Kak Elfira - wardrobe putih + working area dengan rak panel kayu + cove lighting","/assets/portfolio/elfira-1-sm.webp"],["/assets/portfolio/elfira-2.webp","Kamar Kak Elfira - tempat tidur + headboard cove lighting + nightstand walnut","/assets/portfolio/elfira-2-sm.webp"],["/assets/portfolio/elfira-3.webp","Kamar Kak Elfira - area belajar anak dengan meja walnut floating + lantai vinyl kayu","/assets/portfolio/elfira-3-sm.webp"]]},"fanji":{"t":"Fanji House · Double gable scandinavian putih","m":"Situbondo · Atap pelana ganda + rolling door dua warna + jendela kayu solid","p":[["/assets/portfolio/fanji-1.webp","Fanji House - tampak depan double gable putih dengan rolling door dua warna kuning + maroon","/assets/portfolio/fanji-1-sm.webp"],["/assets/portfolio/fanji-2.webp","Fanji House - tampak frontal dengan teras pagar besi + jendela kayu solid","/assets/portfolio/fanji-2-sm.webp"],["/assets/portfolio/fanji-3.webp","Fanji House - perspektif sudut dengan double gable putih + carport","/assets/portfolio/fanji-3-sm.webp"]]},"great":{"t":"Great Studio · Toko seserahan","m":"Situbondo · Arch + niche LED","p":[["/assets/portfolio/great-1.webp","Great Studio Situbondo","/assets/portfolio/great-1-sm.webp"],["/assets/portfolio/great-2.webp","Great Studio Situbondo - foto 2","/assets/portfolio/great-2-sm.webp"],["/assets/portfolio/great-3.webp","Great Studio Situbondo - foto 3","/assets/portfolio/great-3-sm.webp"],["/assets/portfolio/great-4.webp","Great Studio Situbondo - foto 4","/assets/portfolio/great-4-sm.webp"],["/assets/portfolio/great-5.webp","Great Studio Situbondo - foto 5","/assets/portfolio/great-5-sm.webp"]]}}</script>
-<script src="/assets/js/moona.js?v=20261214" defer></script>
+<script src="/assets/js/moona.js?v=20261214b" defer></script>
 </body>
 </html>
