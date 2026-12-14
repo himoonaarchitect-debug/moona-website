@@ -26,7 +26,7 @@
   var FINE = mm('(hover: hover) and (pointer: fine)').matches;
   var DESKTOP = mm('(min-width: 900px)');
   var HAS_IO = 'IntersectionObserver' in window;
-  var VERSION = '20261214b';
+  var VERSION = '20261214c';
 
   var vw = window.innerWidth;
   var vh = window.innerHeight;

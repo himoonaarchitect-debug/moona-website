@@ -26,7 +26,7 @@ PHONE_TXT = "+62 823-3669-9007"
 EMAIL = "hi.moonaarchitect@gmail.com"
 MAP_SBO = "https://maps.app.goo.gl/Civ7d7GN1VoD3hoq8"
 MAP_MLG = "https://maps.app.goo.gl/9Ux11D8Qz1edAzhb7"
-VERSION = "20261214b"
+VERSION = "20261214c"
 TODAY = date.today().isoformat()
 YEAR = date.today().year
 
@@ -173,7 +173,28 @@ def photo(name):
         ws, hs = webp_size(os.path.join(ROOT, sm))
     else:
         sm, ws, hs = full, w, h
-    return {"full": "/" + full, "sm": "/" + sm, "w": w, "h": h, "ws": ws, "hs": hs}
+    im = {"full": "/" + full, "sm": "/" + sm, "w": w, "h": h, "ws": ws, "hs": hs}
+    md = f"assets/portfolio/{name}-md.webp"   # ukuran tengah (800 px), opsional, untuk HP layar padat
+    if os.path.exists(os.path.join(ROOT, md)):
+        im["md"], im["wm"] = "/" + md, webp_size(os.path.join(ROOT, md))[0]
+    return im
+
+
+def srcset(im):
+    parts = [f'{im["sm"]} {im["ws"]}w']
+    if im.get("md"):
+        parts.append(f'{im["md"]} {im["wm"]}w')
+    if im["full"] != im["sm"]:
+        parts.append(f'{im["full"]} {im["w"]}w')
+    return ", ".join(parts)
+
+
+def split_words(text):
+    """Judul hero dipecah per kata langsung di HTML supaya animasinya jalan tanpa menunggu JS."""
+    words = text.split()
+    return " ".join(
+        f'<span class="w"><span class="wi" style="--i:{i}">{esc(w)}{"<span class=\"dot\">.</span>" if i == len(words) - 1 else ""}</span></span>'
+        for i, w in enumerate(words))
 
 
 def load():
@@ -231,7 +252,7 @@ def header(base):
     menu = "\n    ".join(f'<a href="{base}#{a}" style="--i:{i}"><small>0{i + 1}</small>{esc(t)}</a>' for i, (a, t) in enumerate(MENU))
     return f'''<header class="hd" data-hd>
   <div class="hd-in">
-    <a class="hd-logo" href="{home}" aria-label="Moona Architect, ke beranda"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Moona<small>Architect</small></span></a>
+    <a class="hd-logo" href="{home}" aria-label="Moona Architect, ke beranda"><svg aria-hidden="true"><use href="#i-mark"/></svg><span>Moona <small>Architect</small></span></a>
     <nav class="hd-nav" aria-label="Menu utama">{nav}</nav>
     {btn_wa("Konsultasi gratis", "konsultasi", "btn btn--blue btn--sm hd-cta")}
     <button class="hd-burger" type="button" aria-expanded="false" aria-controls="menu" data-burger><span data-burger-label>Menu</span><i aria-hidden="true"></i></button>
@@ -259,7 +280,7 @@ def footer(base):
   </div>
   <div class="ft-cols">
     <div class="ft-col ft-brand">
-      <a class="hd-logo" href="{'#beranda' if base == '' else '/'}" aria-label="Moona Architect" style="color:#fff"><svg aria-hidden="true" style="width:52px;height:27px;fill:var(--blue)"><use href="#i-mark"/></svg><span>Moona<small>Architect</small></span></a>
+      <a class="hd-logo" href="{'#beranda' if base == '' else '/'}" aria-label="Moona Architect" style="color:#fff"><svg aria-hidden="true" style="width:52px;height:27px;fill:var(--blue)"><use href="#i-mark"/></svg><span>Moona <small>Architect</small></span></a>
       <p>Studio arsitek dan workshop furniture. Berdiri 2020 di Situbondo, fokus melayani keluarga di Tapal Kuda.</p>
       <div class="ft-social">
         <a href="{FORM}" data-wa="konsultasi" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
@@ -268,7 +289,7 @@ def footer(base):
       </div>
     </div>
     <div class="ft-col">
-      <h4>Layanan</h4>
+      <h3>Layanan</h3>
       <a href="/desain-interior-rumah/">Desain interior rumah</a>
       <a href="/desain-eksterior-fasad/">Desain eksterior &amp; fasad</a>
       <a href="/kitchen-set-custom/">Kitchen set custom</a>
@@ -276,12 +297,12 @@ def footer(base):
       <a href="{base}#layanan">Renovasi rumah</a>
     </div>
     <div class="ft-col">
-      <h4>Area layanan</h4>
+      <h3>Area layanan</h3>
       {city_links}
       <small>Juga Banyuwangi, Probolinggo &amp; luar kota</small>
     </div>
     <div class="ft-col">
-      <h4>Moona</h4>
+      <h3>Moona</h3>
       <a href="{base}#tentang">Tentang</a>
       <a href="{base}#proses">Proses kerja</a>
       <a href="{base}#tim">Tim &amp; workshop</a>
@@ -290,7 +311,7 @@ def footer(base):
       <a href="{base}#faq">FAQ</a>
     </div>
     <div class="ft-col">
-      <h4>Hubungi kami</h4>
+      <h3>Hubungi kami</h3>
       <a href="{FORM}" data-wa="konsultasi" target="_blank" rel="noopener">WhatsApp {PHONE_TXT}</a>
       <a href="mailto:{EMAIL}">{EMAIL}</a>
       <a href="{MAP_SBO}" target="_blank" rel="noopener">Jl. Tembus Baru, Sumber Kolak, Panarukan, Situbondo</a>
@@ -343,7 +364,7 @@ def pj_card(p, eager=False):
     n = len(p["imgs"])
     return f'''      <article class="pj" data-cat="{p["cat"]}" data-reveal>
         <button class="pj-media" type="button" data-open="{p["id"]}" data-cursor aria-label="Buka galeri {esc(p["name"])}, {n} foto">
-          <img src="{im["sm"]}" srcset="{im["sm"]} {im["ws"]}w, {im["full"]} {im["w"]}w" sizes="(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 30vw" width="{im["ws"]}" height="{im["hs"]}" alt="{esc(im["alt"])}" loading="{"eager" if eager else "lazy"}" decoding="async" />
+          <img src="{im["sm"]}" srcset="{srcset(im)}" sizes="(max-width: 639px) 92vw, (max-width: 1099px) 46vw, 30vw" width="{im["ws"]}" height="{im["hs"]}" alt="{esc(im["alt"])}" loading="{"eager" if eager else "lazy"}" decoding="async" />
           <span class="pj-tag">{esc(p["tag"])}</span>
           <span class="pj-count"><svg aria-hidden="true"><use href="#i-cam"/></svg>{n}</span>
         </button>
@@ -359,8 +380,8 @@ def sc_card(p, i):
     im = p["imgs"][p.get("cover", 0)]
     ar = round(im["w"] / im["h"], 3)
     return f'''        <article class="sc" style="--ar:{ar}">
-          <button class="sc-media" type="button" data-open="{p["id"]}" data-start="{p.get("cover", 0)}" data-cursor aria-label="Buka galeri {esc(p["name"])}">
-            <img src="{im["sm"]}" srcset="{im["sm"]} {im["ws"]}w, {im["full"]} {im["w"]}w" sizes="(max-width: 899px) 80vw, calc({ar} * 54vh)" width="{im["w"]}" height="{im["h"]}" alt="{esc(im["alt"])}" loading="lazy" decoding="async" />
+          <button class="sc-media" type="button" data-open="{p["id"]}" data-start="{p.get("cover", 0)}" data-cursor aria-label="{esc(p["tag"])} · {len(p["imgs"])} foto, buka galeri {esc(p["name"])}">
+            <img src="{im["sm"]}" srcset="{srcset(im)}" sizes="(max-width: 899px) 80vw, calc({ar} * 54vh)" width="{im["w"]}" height="{im["h"]}" alt="{esc(im["alt"])}" loading="lazy" decoding="async" />
             <span class="sc-pill">{esc(p["tag"])} · {len(p["imgs"])} foto</span>
           </button>
           <div class="sc-info"><span class="sc-num">{i:02d}</span><h3>{esc(p["name"])}</h3><p>{esc(p["desc"])} · {esc(p["place"])}</p></div>
@@ -516,10 +537,9 @@ def build_page(page, projects, faqs):
 <meta property="og:description" content="{esc(page["desc"])}" />
 <meta property="og:image" content="{SITE}{hero["full"]}" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="preload" as="image" imagesrcset="{hero["sm"]} {hero["ws"]}w, {hero["full"]} {hero["w"]}w" imagesizes="100vw" fetchpriority="high" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400..800&display=swap" />
+<link rel="preload" as="image" imagesrcset="{srcset(hero)}" imagesizes="100vw" fetchpriority="high" />
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/css/moona.css?v={VERSION}" />
 <script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){{if(!window.MOONA)document.documentElement.classList.remove('js')}})</script>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
@@ -531,12 +551,12 @@ def build_page(page, projects, faqs):
 
 <main id="main">
 <section class="pg-hero">
-  <div class="pg-hero-bg"><img src="{hero["sm"]}" srcset="{hero["sm"]} {hero["ws"]}w, {hero["full"]} {hero["w"]}w" sizes="100vw" width="{hero["w"]}" height="{hero["h"]}" alt="{esc(hero["alt"])}" fetchpriority="high" decoding="async" /></div>
+  <div class="pg-hero-bg"><img src="{hero["sm"]}" srcset="{srcset(hero)}" sizes="100vw" width="{hero["w"]}" height="{hero["h"]}" alt="{esc(hero["alt"])}" fetchpriority="high" decoding="async" /></div>
   <div class="wrap">
     <nav class="crumb" aria-label="Breadcrumb"><a href="/">Beranda</a><span>/</span><span>{esc(title_h1)}</span></nav>
-    <h1 data-split data-split-now>{esc(title_h1)}<span class="dot">.</span></h1>
-    <p class="lede" data-reveal style="--d:.4s">{esc(page["lede"])}</p>
-    <div class="ctas" data-reveal style="--d:.55s">
+    <h1 class="hero-words">{split_words(title_h1)}</h1>
+    <p class="lede hero-rise" style="--d:.35s">{esc(page["lede"])}</p>
+    <div class="ctas hero-rise" style="--d:.5s">
       {btn_wa("Konsultasi gratis", "konsultasi")}
       <a class="btn btn--line" href="#proyek">Lihat proyek <span class="ic ic-arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
     </div>
