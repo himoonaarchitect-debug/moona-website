@@ -27,10 +27,10 @@ EMAIL = "hi.moonaarchitect@gmail.com"
 MAP_SBO = "https://maps.app.goo.gl/Civ7d7GN1VoD3hoq8"
 MAP_MLG = "https://maps.app.goo.gl/9Ux11D8Qz1edAzhb7"
 VERSION = "20261214c"
-# Google Analytics 4 (ID dari Mas Adhim, 14 Des 2026). Snippet dibiarkan persis seperti
-# versi resmi Google, dan harus ada di <head>: Search Console memakainya untuk verifikasi
-# kepemilikan. Snippet yang sama ada di <head> index.html.
-GA_ID = "G-GRMC78DYB8"
+# Google Analytics 4: aliran data "Web Moona" (https://moonaarchitect.com), dibuat Mas Adhim
+# 14 Des 2026. Snippet dibiarkan persis seperti versi resmi Google dan harus ada di <head>:
+# Search Console memakainya untuk verifikasi kepemilikan. Snippet yang sama ada di index.html.
+GA_ID = "G-N1MD8136WJ"
 GTAG = f"""<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
 <script>
