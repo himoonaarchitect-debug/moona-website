@@ -27,6 +27,19 @@ EMAIL = "hi.moonaarchitect@gmail.com"
 MAP_SBO = "https://maps.app.goo.gl/Civ7d7GN1VoD3hoq8"
 MAP_MLG = "https://maps.app.goo.gl/9Ux11D8Qz1edAzhb7"
 VERSION = "20261214c"
+# Google Analytics 4 (ID dari Mas Adhim, 14 Des 2026). Snippet dibiarkan persis seperti
+# versi resmi Google, dan harus ada di <head>: Search Console memakainya untuk verifikasi
+# kepemilikan. Snippet yang sama ada di <head> index.html.
+GA_ID = "G-GRMC78DYB8"
+GTAG = f"""<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+
+  gtag('config', '{GA_ID}');
+</script>"""
 TODAY = date.today().isoformat()
 YEAR = date.today().year
 
@@ -542,6 +555,7 @@ def build_page(page, projects, faqs):
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-italic.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/css/moona.css?v={VERSION}" />
 <script>document.documentElement.classList.add('js');document.addEventListener('DOMContentLoaded',function(){{if(!window.MOONA)document.documentElement.classList.remove('js')}})</script>
+{GTAG}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
