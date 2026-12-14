@@ -1,0 +1,713 @@
+{
+  "_info": "Sumber data portfolio. Urutan = urutan tampil. Setelah mengubah file ini, jalankan: python3 tools/build_pages.py",
+  "categories": [
+    {
+      "id": "eksterior",
+      "label": "Eksterior"
+    },
+    {
+      "id": "living",
+      "label": "Ruang Keluarga"
+    },
+    {
+      "id": "bedroom",
+      "label": "Kamar Tidur"
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen Set"
+    },
+    {
+      "id": "wardrobe",
+      "label": "Wardrobe"
+    },
+    {
+      "id": "interior",
+      "label": "Renovasi & Komersial"
+    }
+  ],
+  "projects": [
+    {
+      "id": "asyheri",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "Rumah Pak Asyheri · Tropical mid-century",
+      "meta": "Situbondo · Atap limasan + cantilever pergola + vertical wood + folding glass door + planter",
+      "featured": 1,
+      "photos": [
+        [
+          "asyheri-1",
+          "Rumah Pak Asyheri - rain perspektif folding glass door full open + atap limasan tropis"
+        ],
+        [
+          "asyheri-3",
+          "Rumah Pak Asyheri - teras dengan vertical wood cladding + cantilever overhang + cactus planter"
+        ],
+        [
+          "asyheri-2",
+          "Rumah Pak Asyheri - planter pampas grass + vertical wood + cantilever pergola"
+        ],
+        [
+          "asyheri-4",
+          "Rumah Pak Asyheri - night render dengan moon + uplighter pagar + atap limasan"
+        ]
+      ]
+    },
+    {
+      "id": "lukman",
+      "cat": "living",
+      "tag": "Living Room",
+      "title": "IN House Pak Lukman · Glam classic double height",
+      "meta": "Besuki · Onyx feature wall + chandelier crystal + gold trim + marble book-match",
+      "featured": 2,
+      "cover": 2,
+      "photos": [
+        [
+          "lukman-1",
+          "IN House Pak Lukman - living room double height dengan onyx feature wall + chandelier crystal"
+        ],
+        [
+          "lukman-2",
+          "IN House Pak Lukman - chandelier crystal grand + onyx wall + railing besi tempa"
+        ],
+        [
+          "lukman-3",
+          "IN House Pak Lukman - sofa boucle cream + bookshelf gold trim + view garden"
+        ],
+        [
+          "lukman-4",
+          "IN House Pak Lukman - sitting area dengan marble book-match + ring chandelier gold"
+        ],
+        [
+          "lukman-5",
+          "IN House Pak Lukman - master bedroom dengan marble headboard + sconces gold"
+        ]
+      ]
+    },
+    {
+      "id": "erlisa",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "Rumah Ibu Erlisa · Kontemporer concrete + wood",
+      "meta": "Jember · Flat roof + louvre kayu + door panel custom",
+      "featured": 3,
+      "photos": [
+        [
+          "erlisa-1",
+          "Rumah Ibu Erlisa - tampak depan simetris flat roof + concrete finish"
+        ],
+        [
+          "erlisa-2",
+          "Rumah Ibu Erlisa - perspektif kanan louvre kayu"
+        ],
+        [
+          "erlisa-3",
+          "Rumah Ibu Erlisa - perspektif kiri detail door panel kayu"
+        ]
+      ]
+    },
+    {
+      "id": "bayu",
+      "cat": "kitchen",
+      "tag": "Kitchen Set",
+      "title": "Kitchen Set Kak Bayu · Walnut + calacatta U-shape",
+      "meta": "Jember · Walnut + putih + marble calacatta + breakfast bar fluted + smart storage",
+      "featured": 4,
+      "cover": 2,
+      "photos": [
+        [
+          "bayu-1",
+          "Kitchen Set Kak Bayu - U-shape walnut + putih dengan calacatta backsplash + storage organizer terbuka"
+        ],
+        [
+          "bayu-4",
+          "Kitchen Set Kak Bayu - perspektif tampak depan walnut + calacatta + breakfast bar fluted"
+        ],
+        [
+          "bayu-2",
+          "Kitchen Set Kak Bayu - detail breakfast bar marble calacatta + stool kayu + label COPI/TEH/GULA"
+        ],
+        [
+          "bayu-3",
+          "Kitchen Set Kak Bayu - small kitchen L-shape dengan breakfast bar fluted + pendant copper"
+        ]
+      ]
+    },
+    {
+      "id": "indri-bed",
+      "cat": "bedroom",
+      "tag": "Kamar Utama Classic",
+      "title": "Kamar Utama Ibu Indri · Classic modern hangat & mewah",
+      "meta": "Situbondo · Wardrobe panel akrilik LED + marble TV backdrop + headboard velvet",
+      "featured": 6,
+      "photos": [
+        [
+          "indri-bed-1",
+          "Kamar Utama Ibu Indri - wardrobe LED + TV marble + tempat tidur classic"
+        ],
+        [
+          "indri-bed-2",
+          "Kamar Utama Ibu Indri - headboard velvet + marble accent + wall sconce gold"
+        ],
+        [
+          "indri-bed-3",
+          "Kamar Utama Ibu Indri - balkon wrought iron + ceiling decoration + fluted wall walnut"
+        ],
+        [
+          "indri-bed-4",
+          "Kamar Utama Ibu Indri - detail wardrobe panel akrilik LED + handle gold + marble TV backdrop"
+        ]
+      ]
+    },
+    {
+      "id": "sigit",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "SL House Pak Sigit · Tropical modern 2 lantai",
+      "meta": "Situbondo · Vertical louvre + atap pelana",
+      "featured": 7,
+      "photos": [
+        [
+          "sigit-1",
+          "SL House Pak Sigit - perspektif kanan dengan carport"
+        ],
+        [
+          "sigit-2",
+          "SL House Pak Sigit - tampak depan vertical louvre kayu"
+        ],
+        [
+          "sigit-3",
+          "SL House Pak Sigit - perspektif kiri dengan rooftop pergola"
+        ]
+      ]
+    },
+    {
+      "id": "dinar",
+      "cat": "interior",
+      "tag": "Renovasi KPR",
+      "title": "Dinar House · Renovasi rumah KPR jadi terang & lega",
+      "meta": "Situbondo · Glass block partition + skylight courtyard + black grid steel door + parquet kayu",
+      "photos": [
+        [
+          "dinar-1",
+          "Dinar House - fasad rumah"
+        ],
+        [
+          "dinar-3",
+          "Dinar House - living room"
+        ],
+        [
+          "dinar-5",
+          "Dinar House - tampak samping carport"
+        ],
+        [
+          "dinar-2",
+          "Dinar House - inner courtyard"
+        ],
+        [
+          "dinar-4",
+          "Dinar House - skylight area service"
+        ]
+      ]
+    },
+    {
+      "id": "adhim",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "AE House Pak Adhim · Modern flat roof tropical",
+      "meta": "Situbondo · Atap datar + batu alam textured + slat kayu + carport LED + lansekap tropis",
+      "photos": [
+        [
+          "adhim-1",
+          "AE House Pak Adhim - tampak depan night render dengan warm landscape lighting + reflektif jalan basah"
+        ],
+        [
+          "adhim-3",
+          "AE House Pak Adhim - tampak depan dramatic dengan moody overcast sky"
+        ],
+        [
+          "adhim-5",
+          "AE House Pak Adhim - daytime full view dengan tropical landscape + driveway"
+        ],
+        [
+          "adhim-4",
+          "AE House Pak Adhim - twilight dengan strip LED carport + cloudy sky"
+        ],
+        [
+          "adhim-2",
+          "AE House Pak Adhim - perspektif sudut samping dengan orang berpayung + suasana hujan"
+        ]
+      ]
+    },
+    {
+      "id": "atika",
+      "cat": "kitchen",
+      "tag": "Kitchen Set",
+      "title": "Kitchen Set Kak Atika · Sage green + kayu natural",
+      "meta": "Surabaya · L-shape kompak + fluted wall sage + niche air fryer + pull-out rack",
+      "photos": [
+        [
+          "atika-1",
+          "Kitchen Set Kak Atika - L-shape full view dengan fluted wall sage green + cabinet kayu natural"
+        ],
+        [
+          "atika-5",
+          "Kitchen Set Kak Atika - tampak depan tertutup, sage green clean dengan ventilasi"
+        ],
+        [
+          "atika-3",
+          "Kitchen Set Kak Atika - storage bawah terbuka, gas + drawer + niche dispenser"
+        ],
+        [
+          "atika-6",
+          "Kitchen Set Kak Atika - sisi sink dengan kulkas built-in"
+        ],
+        [
+          "atika-4",
+          "Kitchen Set Kak Atika - detail rak piring + sink dengan keran hitam matte"
+        ],
+        [
+          "atika-2",
+          "Kitchen Set Kak Atika - detail tall cabinet pull-out rack + niche air fryer"
+        ]
+      ]
+    },
+    {
+      "id": "andi",
+      "cat": "living",
+      "tag": "Living Room",
+      "title": "Living Room Pak Andi · Modern walnut + blue marble",
+      "meta": "Jakarta · TV blue marble backdrop + bookshelf walnut symmetric + parquet herringbone",
+      "photos": [
+        [
+          "andi-1",
+          "Living Room Pak Andi - frontal view sofa abu + TV blue marble backdrop + bookshelf walnut symmetric"
+        ],
+        [
+          "andi-4",
+          "Living Room Pak Andi - perspektif dari window, parquet herringbone + sofa modular"
+        ],
+        [
+          "andi-2",
+          "Living Room Pak Andi - sisi swivel chair + bookshelf walnut + TV blue marble"
+        ],
+        [
+          "andi-3",
+          "Living Room Pak Andi - perspektif balkon dengan sliding glass door + reading chair"
+        ]
+      ]
+    },
+    {
+      "id": "indri-ext",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "In House Ibu Indri · Klasik 2 lantai",
+      "meta": "Situbondo · Fasad putih + balkon wrought iron",
+      "featured": 5,
+      "photos": [
+        [
+          "indri-ext-1",
+          "In House Ibu Indri - fasad depan simetris"
+        ],
+        [
+          "indri-ext-2",
+          "In House Ibu Indri - tampak perspektif kanan"
+        ],
+        [
+          "indri-ext-3",
+          "In House Ibu Indri - tampak perspektif kiri dengan pagar wrought iron"
+        ]
+      ]
+    },
+    {
+      "id": "indri",
+      "cat": "kitchen",
+      "tag": "Kitchen Set",
+      "title": "Kitchen Set Ibu Indri · U-Shape",
+      "meta": "Besuki · Klasik putih + gold",
+      "photos": [
+        [
+          "indri-1",
+          "Kitchen Set Ibu Indri - U-shape full view"
+        ],
+        [
+          "indri-2",
+          "Kitchen Set Ibu Indri - corner cabinet"
+        ],
+        [
+          "indri-3",
+          "Kitchen Set Ibu Indri - dining adjacent"
+        ],
+        [
+          "indri-4",
+          "Kitchen Set Ibu Indri - upper cabinet & sink"
+        ],
+        [
+          "indri-5",
+          "Kitchen Set Ibu Indri - cutlery drawer detail"
+        ],
+        [
+          "indri-6",
+          "Kitchen Set Ibu Indri - storage drawer detail"
+        ]
+      ]
+    },
+    {
+      "id": "rio",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "Rumah Pak Rio Prayogo · Modern tropis 2 lantai",
+      "meta": "Jakarta · Atap limasan + canopy kaca + vertical louvre",
+      "photos": [
+        [
+          "rio-1",
+          "Rumah Pak Rio Prayogo - tampak depan simetris dengan canopy kaca"
+        ],
+        [
+          "rio-2",
+          "Rumah Pak Rio Prayogo - perspektif kanan dengan carport"
+        ],
+        [
+          "rio-3",
+          "Rumah Pak Rio Prayogo - perspektif kiri"
+        ]
+      ]
+    },
+    {
+      "id": "winda",
+      "cat": "wardrobe",
+      "tag": "Wardrobe Built-in",
+      "title": "Lemari Pakaian Kak Winda · Built-in floor-to-ceiling",
+      "meta": "Surabaya · Soft grey finish + display niche LED + sliding accessory rack",
+      "photos": [
+        [
+          "winda-1",
+          "Lemari Pakaian Kak Winda - semua pintu terbuka, tampak rak dalam dengan accent lighting"
+        ],
+        [
+          "winda-2",
+          "Lemari Pakaian Kak Winda - tampak depan tertutup, finish soft grey + display niche LED"
+        ],
+        [
+          "winda-3",
+          "Lemari Pakaian Kak Winda - detail rak hanger + drawer + sliding accessory rack"
+        ]
+      ]
+    },
+    {
+      "id": "indri-anak",
+      "cat": "bedroom",
+      "tag": "Bedroom",
+      "title": "Kamar Anak Ibu Indri · Classic pink anak perempuan",
+      "meta": "Situbondo · Sliding door pink + wardrobe putih handle gold + meja belajar + boucle chair",
+      "photos": [
+        [
+          "indri-anak-1",
+          "Kamar Anak Ibu Indri - wide view tempat tidur + headboard panel + meja belajar + sliding door pink classic"
+        ],
+        [
+          "indri-anak-4",
+          "Kamar Anak Ibu Indri - tempat tidur dengan boucle pink chair + cermin floor-to-ceiling pink classic"
+        ],
+        [
+          "indri-anak-5",
+          "Kamar Anak Ibu Indri - close-up headboard fluted kayu + LED warm + cove ceiling decoration"
+        ],
+        [
+          "indri-anak-3",
+          "Kamar Anak Ibu Indri - sisi meja belajar dengan wardrobe putih handle gold + open shelf"
+        ],
+        [
+          "indri-anak-2",
+          "Kamar Anak Ibu Indri - detail sliding door pink classic + wardrobe putih handle gold"
+        ]
+      ]
+    },
+    {
+      "id": "billah",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "Billah House · Classic minimalis 1 lantai",
+      "meta": "Situbondo · Portico simetris + roster dekoratif + black trim",
+      "photos": [
+        [
+          "billah-1",
+          "Billah House - tampak depan simetris classic minimalis dengan portico"
+        ],
+        [
+          "billah-2",
+          "Billah House - perspektif sudut dengan roster putih dekoratif"
+        ],
+        [
+          "billah-3",
+          "Billah House - detail samping roster pattern + landscape"
+        ]
+      ]
+    },
+    {
+      "id": "erika",
+      "cat": "kitchen",
+      "tag": "Kitchen Set",
+      "title": "Kitchen Set Ibu Erika · Elegant modern dark",
+      "meta": "Situbondo · I-shape dark walnut + grey matte + marble dramatic + black hardware",
+      "photos": [
+        [
+          "erika-3",
+          "Kitchen Set Ibu Erika - I-shape full view, dark walnut + grey matte + marble backsplash dramatic"
+        ],
+        [
+          "erika-1",
+          "Kitchen Set Ibu Erika - sisi sink dengan kulkas built-in + marble splash + LED warm under cabinet"
+        ],
+        [
+          "erika-2",
+          "Kitchen Set Ibu Erika - perspektif sisi gas + jendela kayu solid + tall cabinet grey matte"
+        ],
+        [
+          "erika-4",
+          "Kitchen Set Ibu Erika - detail sink hitam matte + keran black + marble splash + power outlet hitam"
+        ]
+      ]
+    },
+    {
+      "id": "devi",
+      "cat": "bedroom",
+      "tag": "Kamar Tidur Utama",
+      "title": "Kamar Ibu Devi · Hangat kontemporer teal + walnut",
+      "meta": "Malang · Headboard upholstered + grid panel + meja rias custom",
+      "photos": [
+        [
+          "devi-1",
+          "Kamar Ibu Devi - headboard upholstered cream dengan grid panel teal + walnut"
+        ],
+        [
+          "devi-2",
+          "Kamar Ibu Devi - detail panel headboard dengan pendant lamp gold"
+        ],
+        [
+          "devi-3",
+          "Kamar Ibu Devi - tampak depan tempat tidur dengan side table walnut"
+        ],
+        [
+          "devi-4",
+          "Kamar Ibu Devi - meja rias custom dengan wardrobe walnut + cove lighting"
+        ]
+      ]
+    },
+    {
+      "id": "winata",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "Rumah Pak Winata · Tropis kontemporer louvre kayu",
+      "meta": "Sidoarjo · Concrete frame + travertine accent + pagar louvre",
+      "photos": [
+        [
+          "winata-1",
+          "Rumah Pak Winata - perspektif sudut dengan louvre kayu vertikal"
+        ],
+        [
+          "winata-2",
+          "Rumah Pak Winata - tampak depan simetris dengan travertine accent"
+        ]
+      ]
+    },
+    {
+      "id": "ferlinda",
+      "cat": "kitchen",
+      "tag": "Kitchen Set",
+      "title": "Kitchen Set Ibu Ferlinda · Scandinavian warm",
+      "meta": "Situbondo · I-shape + kayu natural + marble backsplash + LED cove warm",
+      "photos": [
+        [
+          "ferlinda-3",
+          "Kitchen Set Ibu Ferlinda - I-shape full view, kayu natural + putih dengan marble backsplash"
+        ],
+        [
+          "ferlinda-2",
+          "Kitchen Set Ibu Ferlinda - close-up upper cabinet dengan LED strip warm + niche kayu natural"
+        ],
+        [
+          "ferlinda-4",
+          "Kitchen Set Ibu Ferlinda - detail marble countertop + drawer kayu natural recessed handle"
+        ],
+        [
+          "ferlinda-1",
+          "Kitchen Set Ibu Ferlinda - perspektif rendah ke gas dengan ceiling kayu + LED cove + marble backsplash"
+        ]
+      ]
+    },
+    {
+      "id": "danar",
+      "cat": "wardrobe",
+      "tag": "Wardrobe",
+      "title": "Wardrobe Pak Danar · Sliding + Meja Rias",
+      "meta": "Situbondo · Sliding door + sliding rack",
+      "photos": [
+        [
+          "danar-1",
+          "Wardrobe Pak Danar - full view dengan meja rias"
+        ],
+        [
+          "danar-2",
+          "Wardrobe Pak Danar - sliding rack & meja rias kayu"
+        ],
+        [
+          "danar-3",
+          "Wardrobe Pak Danar - sliding door terbuka"
+        ],
+        [
+          "danar-4",
+          "Wardrobe Pak Danar - panel sliding tertutup"
+        ]
+      ]
+    },
+    {
+      "id": "david",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "Rumah Pak David · Neo classic dengan pintu biru signature",
+      "meta": "Pandaan · Atap mansard + ornamen besi tempa + arched window",
+      "photos": [
+        [
+          "david-1",
+          "Rumah Pak David - perspektif sudut neo classic dengan pagar besi tempa"
+        ],
+        [
+          "david-2",
+          "Rumah Pak David - tampak depan simetris atap mansard"
+        ],
+        [
+          "david-3",
+          "Rumah Pak David - detail entrance pintu biru signature"
+        ]
+      ]
+    },
+    {
+      "id": "pendopo",
+      "cat": "kitchen",
+      "tag": "Kitchen Set",
+      "title": "Kitchen Set Pendopo · Ibu Devi",
+      "meta": "Malang · L-Shape 3.6m",
+      "photos": [
+        [
+          "pendopo-1",
+          "Kitchen Set Pendopo - dining & kitchen view"
+        ],
+        [
+          "pendopo-2",
+          "Kitchen Set Pendopo - countertop & green marble backsplash"
+        ],
+        [
+          "pendopo-3",
+          "Kitchen Set Pendopo - upper cabinet & LED ceiling"
+        ],
+        [
+          "pendopo-4",
+          "Kitchen Set Pendopo - shelf with decor"
+        ]
+      ]
+    },
+    {
+      "id": "elfira",
+      "cat": "bedroom",
+      "tag": "Kamar + Working Area",
+      "title": "Kamar Kak Elfira · Multifungsi sempit jadi lega",
+      "meta": "Situbondo · Wardrobe + working area + ruang main anak dalam 1 kamar",
+      "photos": [
+        [
+          "elfira-1",
+          "Kamar Kak Elfira - wardrobe putih + working area dengan rak panel kayu + cove lighting"
+        ],
+        [
+          "elfira-2",
+          "Kamar Kak Elfira - tempat tidur + headboard cove lighting + nightstand walnut"
+        ],
+        [
+          "elfira-3",
+          "Kamar Kak Elfira - area belajar anak dengan meja walnut floating + lantai vinyl kayu"
+        ]
+      ]
+    },
+    {
+      "id": "fanji",
+      "cat": "eksterior",
+      "tag": "Fasad Rumah",
+      "title": "Fanji House · Double gable scandinavian putih",
+      "meta": "Situbondo · Atap pelana ganda + rolling door dua warna + jendela kayu solid",
+      "photos": [
+        [
+          "fanji-1",
+          "Fanji House - tampak depan double gable putih dengan rolling door dua warna kuning + maroon"
+        ],
+        [
+          "fanji-2",
+          "Fanji House - tampak frontal dengan teras pagar besi + jendela kayu solid"
+        ],
+        [
+          "fanji-3",
+          "Fanji House - perspektif sudut dengan double gable putih + carport"
+        ]
+      ]
+    },
+    {
+      "id": "great",
+      "cat": "interior",
+      "tag": "Interior Komersial",
+      "title": "Great Studio · Toko seserahan",
+      "meta": "Situbondo · Arch + niche LED",
+      "photos": [
+        [
+          "great-1",
+          "Great Studio Situbondo"
+        ],
+        [
+          "great-2",
+          "Great Studio Situbondo - foto 2"
+        ],
+        [
+          "great-3",
+          "Great Studio Situbondo - foto 3"
+        ],
+        [
+          "great-4",
+          "Great Studio Situbondo - foto 4"
+        ],
+        [
+          "great-5",
+          "Great Studio Situbondo - foto 5"
+        ]
+      ]
+    },
+    {
+      "id": "lukman-anak",
+      "cat": "bedroom",
+      "tag": "Kamar Anak",
+      "title": "Kamar Anak Pak Lukman · Tema rocket biru ceria",
+      "meta": "Situbondo · Mural rocket + tempat tidur storage drawer + wardrobe putih + meja belajar built-in",
+      "hidden": true,
+      "catatan": "Disembunyikan: file lukman-1..5 adalah foto IN House Pak Lukman, bukan kamar anak. Tampilkan lagi setelah foto kamar anak yang asli diunggah.",
+      "photos": [
+        [
+          "lukman-1",
+          "Kamar Anak Pak Lukman - wide view tempat tidur biru + wallpaper rocket + wardrobe putih + meja belajar"
+        ],
+        [
+          "lukman-4",
+          "Kamar Anak Pak Lukman - perspektif dari pintu, mural rocket + wardrobe + meja belajar bunny chair"
+        ],
+        [
+          "lukman-3",
+          "Kamar Anak Pak Lukman - tempat tidur dengan storage drawer dot pattern terbuka, multi storage"
+        ],
+        [
+          "lukman-5",
+          "Kamar Anak Pak Lukman - close-up wardrobe putih + display niche LED + meja belajar built-in"
+        ],
+        [
+          "lukman-2",
+          "Kamar Anak Pak Lukman - detail meja belajar + drawer terbuka + bunny chair"
+        ]
+      ]
+    }
+  ]
+}
