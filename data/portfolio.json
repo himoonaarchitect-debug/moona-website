@@ -178,7 +178,24 @@
         [
           "sigit-3",
           "SL House Pak Sigit - perspektif kiri dengan rooftop pergola"
+        ],
+        [
+          "sigit-4",
+          "SL House Pak Sigit - foto rumah setelah selesai dibangun"
+        ],
+        [
+          "sigit-5",
+          "SL House Pak Sigit - desain 3D tampak sudut"
+        ],
+        [
+          "sigit-6",
+          "SL House Pak Sigit - ruang keluarga open space setelah jadi"
         ]
+      ],
+      "built": true,
+      "pair": [
+        "sigit-5",
+        "sigit-4"
       ]
     },
     {
@@ -208,7 +225,82 @@
           "dinar-4",
           "Dinar House - skylight area service"
         ]
+      ],
+      "built": true
+    },
+    {
+      "id": "gr",
+      "cat": "eksterior",
+      "tag": "Rumah Tinggal",
+      "title": "GR House · Minimalis 2 lantai open space",
+      "meta": "Jember · Open space + high ceiling + pintu lipat kaca",
+      "photos": [
+        [
+          "gr-1",
+          "GR House Jember - foto rumah setelah selesai dibangun"
+        ],
+        [
+          "gr-2",
+          "GR House Jember - desain 3D fasad minimalis"
+        ],
+        [
+          "gr-3",
+          "GR House Jember - ruang keluarga dengan pintu lipat kaca"
+        ],
+        [
+          "gr-4",
+          "GR House Jember - high ceiling dan mezanin"
+        ]
+      ],
+      "built": true,
+      "pair": [
+        "gr-2",
+        "gr-1"
       ]
+    },
+    {
+      "id": "fa",
+      "cat": "eksterior",
+      "tag": "Rumah Tinggal",
+      "title": "FA House · Modern tropis 1 lantai",
+      "meta": "Situbondo · High ceiling + taman dalam rumah + lahan memanjang",
+      "photos": [
+        [
+          "fa-1",
+          "FA House Situbondo - foto rumah setelah selesai dibangun"
+        ],
+        [
+          "fa-2",
+          "FA House Situbondo - desain 3D fasad"
+        ],
+        [
+          "fa-3",
+          "FA House Situbondo - teras dan pintu utama setelah jadi"
+        ]
+      ],
+      "built": true,
+      "pair": [
+        "fa-2",
+        "fa-1"
+      ]
+    },
+    {
+      "id": "suboh",
+      "cat": "interior",
+      "tag": "Bangunan Komersial",
+      "title": "Alfamart Suboh · Desain sampai terbangun",
+      "meta": "Suboh, Situbondo · Atap pelana + teras + taman depan",
+      "photos": [
+        [
+          "suboh-1",
+          "Alfamart Suboh Situbondo - tampak depan setelah selesai dibangun"
+        ],
+        [
+          "suboh-2",
+          "Alfamart Suboh Situbondo - teras dan taman depan"
+        ]
+      ],
+      "built": true
     },
     {
       "id": "adhim",
@@ -302,7 +394,7 @@
       "cat": "eksterior",
       "tag": "Fasad Rumah",
       "title": "In House Ibu Indri · Klasik 2 lantai",
-      "meta": "Situbondo · Fasad putih + balkon wrought iron",
+      "meta": "Besuki · Fasad putih + balkon wrought iron",
       "featured": 5,
       "photos": [
         [
@@ -316,7 +408,28 @@
         [
           "indri-ext-3",
           "In House Ibu Indri - tampak perspektif kiri dengan pagar wrought iron"
+        ],
+        [
+          "indri-ext-4",
+          "In House Ibu Indri - foto fasad setelah selesai dibangun, balkon wrought iron"
+        ],
+        [
+          "indri-ext-5",
+          "In House Ibu Indri - ruang keluarga double height setelah jadi, dinding marmer dan rak LED"
+        ],
+        [
+          "indri-ext-6",
+          "In House Ibu Indri - tangga granit hitam dengan railing besi tempa dan lampu kristal"
+        ],
+        [
+          "indri-ext-7",
+          "In House Ibu Indri - selasar lantai 2 setelah jadi"
         ]
+      ],
+      "built": true,
+      "pair": [
+        "indri-ext-1",
+        "indri-ext-4"
       ]
     },
     {
@@ -647,7 +760,8 @@
           "fanji-3",
           "Fanji House - perspektif sudut dengan double gable putih + carport"
         ]
-      ]
+      ],
+      "built": true
     },
     {
       "id": "great",
