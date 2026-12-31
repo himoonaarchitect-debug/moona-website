@@ -1,0 +1,133 @@
+{
+  "_info": "Dokumentasi proyek yang tampil di beranda dan bisa digeser ke samping. Foto di assets/portfolio/. Setelah mengubah file ini, jalankan: python3 tools/build_pages.py",
+  "dokumentasi": [
+    {
+      "id": "dok-resto",
+      "nama": "Cafe & resto",
+      "ket": "Bar dan area duduk",
+      "foto": [
+        [
+          "dok-resto-1",
+          "Bar cafe dengan panel hijau dan meja melengkung"
+        ],
+        [
+          "dok-resto-2",
+          "Area duduk cafe dengan sofa kuning"
+        ]
+      ]
+    },
+    {
+      "id": "dok-kamar-anak",
+      "nama": "Kamar anak",
+      "ket": "Lemari, rak, dan meja belajar",
+      "foto": [
+        [
+          "dok-kamar-anak-1",
+          "Lemari dan meja belajar anak dengan lampu LED"
+        ],
+        [
+          "dok-kamar-anak-2",
+          "Kamar anak dengan mural dinosaurus"
+        ],
+        [
+          "dok-kamar-anak-3",
+          "Lemari kamar anak dalam keadaan terbuka"
+        ]
+      ]
+    },
+    {
+      "id": "dok-klinik",
+      "nama": "Klinik",
+      "ket": "Dari pembangunan sampai selesai",
+      "foto": [
+        [
+          "dok-klinik-1",
+          "Bangunan klinik dua lantai yang sudah selesai"
+        ],
+        [
+          "dok-klinik-2",
+          "Klinik saat proses pembangunan"
+        ]
+      ]
+    },
+    {
+      "id": "dok-indiers",
+      "nama": "Indiers",
+      "ket": "Cafe, hasil jadi dan desain 3D",
+      "foto": [
+        [
+          "dok-indiers-1",
+          "Cafe Indiers yang sudah terbangun"
+        ],
+        [
+          "dok-indiers-2",
+          "Desain 3D cafe Indiers"
+        ]
+      ]
+    },
+    {
+      "id": "dok-lemari",
+      "nama": "Lemari custom",
+      "ket": "Lemari sampai plafon dengan cermin",
+      "foto": [
+        [
+          "dok-lemari-1",
+          "Lemari pakaian motif kayu setinggi plafon"
+        ],
+        [
+          "dok-lemari-2",
+          "Bagian dalam lemari dengan lampu LED"
+        ]
+      ]
+    },
+    {
+      "id": "dok-genza",
+      "nama": "Genza Education Malang",
+      "ket": "Renovasi gedung, sesudah dan sebelum",
+      "foto": [
+        [
+          "dok-genza-1",
+          "Gedung Genza Education setelah renovasi"
+        ],
+        [
+          "dok-genza-2",
+          "Bangunan sebelum renovasi"
+        ]
+      ]
+    },
+    {
+      "id": "dok-persada",
+      "nama": "Kantor Persada Land",
+      "ket": "Panel dinding kantor",
+      "foto": [
+        [
+          "dok-persada-1",
+          "Ruang kantor dengan panel dinding kayu"
+        ],
+        [
+          "dok-persada-2",
+          "Ruang tamu kantor Persada Land"
+        ],
+        [
+          "dok-persada-3",
+          "Meja kantor dengan logo Persada Land"
+        ]
+      ]
+    },
+    {
+      "id": "dok-rak",
+      "nama": "Rak TV & meja kerja",
+      "ket": "Furniture custom motif kayu",
+      "foto": [
+        [
+          "dok-rak-1",
+          "Rak TV dan partisi kisi kayu"
+        ],
+        [
+          "dok-rak-2",
+          "Meja kerja dengan kabinet dan lampu LED"
+        ]
+      ]
+    }
+  ]
+}

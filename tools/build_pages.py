@@ -4,7 +4,8 @@
 Sumber data:
     data/portfolio.json  -> proyek (urutan = urutan tampil, "featured" = proyek pilihan)
     data/faq.json        -> pertanyaan FAQ
-    data/testimoni.json  -> ulasan asli dari Google ("built"/"pair" di portfolio.json = proyek terbangun)
+    data/testimoni.json  -> ulasan klien asli (kosong = tidak tampil)
+    data/dokumentasi.json -> foto dokumentasi yang bisa digeser ("built"/"pair" di portfolio.json = proyek terbangun)
 
 Jalankan ulang setiap kali data, header, atau footer berubah:
 
@@ -27,7 +28,7 @@ PHONE_TXT = "+62 823-3669-9007"
 EMAIL = "hi.moonaarchitect@gmail.com"
 MAP_SBO = "https://maps.app.goo.gl/Civ7d7GN1VoD3hoq8"
 MAP_MLG = "https://maps.app.goo.gl/9Ux11D8Qz1edAzhb7"
-VERSION = "20261231a"
+VERSION = "20261231b"
 # Google Analytics 4: aliran data "Web Moona" (https://moonaarchitect.com), dibuat Mas Adhim
 # 14 Des 2026. Snippet dibiarkan persis seperti versi resmi Google dan harus ada di <head>:
 # Search Console memakainya untuk verifikasi kepemilikan. Snippet yang sama ada di index.html.
@@ -46,7 +47,6 @@ YEAR = date.today().year
 
 # Kecamatan yang termasuk kabupaten tertentu (dipakai untuk mengelompokkan proyek per kota).
 CITY_ALIASES = {"Besuki": "Situbondo", "Suboh, Situbondo": "Situbondo"}
-MAP_REVIEWS = MAP_SBO
 AREAS = ("Situbondo", "Besuki", "Asembagus", "Bondowoso", "Jember", "Paiton", "Probolinggo", "Banyuwangi")
 
 PAGES = [
@@ -65,7 +65,6 @@ PAGES = [
         "filter": lambda p: p["city"] == "Situbondo",
         "faq": [3, 0, 5, 4],
         "hero": "adhim-1",
-        "testi": ["helmy", "satriani", "maftuhah"],
     },
     {
         "slug": "jasa-arsitek-jember",
@@ -82,7 +81,6 @@ PAGES = [
         "filter": lambda p: p["city"] == "Jember",
         "faq": [2, 3, 4, 7],
         "hero": "erlisa-1",
-        "testi": ["tina", "palupi", "suci"],
         "local_h": "Merancang rumah di Jember",
         "local": [
             ("Contoh nyata: GR House", "Rumah minimalis dua lantai di Jember ini sudah selesai dibangun. Ruang bawahnya terbuka tanpa sekat, dengan plafon tinggi supaya terang dan lega."),
@@ -108,7 +106,6 @@ PAGES = [
         "filter": lambda p: p["city"] == "Bondowoso",
         "faq": [2, 3, 4, 7],
         "hero": "sigit-1",
-        "testi": ["ayunda", "satriani", "maftuhah"],
         "local_h": "Merancang rumah di Bondowoso",
         "local": [
             ("Udara lebih sejuk dan lembap", "Bondowoso dikelilingi pegunungan. Kami mengatur bukaan supaya rumah tetap terang dan kering, tanpa terasa terlalu dingin di malam hari."),
@@ -134,7 +131,6 @@ PAGES = [
         "filter": lambda p: p["place"] in ("Besuki", "Suboh, Situbondo"),
         "faq": [3, 1, 4],
         "hero": "indri-ext-1",
-        "testi": ["satriani", "helmy", "siti"],
         "local_h": "Merancang rumah di Besuki",
         "local": [
             ("Contoh nyata: In House", "Rumah klasik dua lantai ini sudah selesai dibangun. Kamu bisa membandingkan desain 3D dengan foto hasil jadinya di halaman ini."),
@@ -160,7 +156,6 @@ PAGES = [
         "filter": lambda p: p["place"] == "Asembagus",
         "faq": [0, 3, 5],
         "hero": "asyheri-3",
-        "testi": ["maftuhah", "suci", "satriani"],
         "local_h": "Merancang rumah di Asembagus",
         "local": [
             ("Panas dan kering di musim kemarau", "Kami memperhitungkan arah matahari, teras yang teduh, dan ventilasi silang supaya rumah tidak bergantung penuh pada AC."),
@@ -187,7 +182,6 @@ PAGES = [
         "filter": lambda p: p["place"] == "Paiton",
         "faq": [2, 3, 1],
         "hero": "billah-1",
-        "testi": ["palupi", "nabil", "helmy"],
         "local_h": "Merancang bangunan di Paiton",
         "local": [
             ("Udara pesisir", "Angin laut mempercepat karat. Kami menyarankan material kusen, pagar, dan cat luar yang lebih tahan untuk rumah dekat pantai."),
@@ -214,7 +208,6 @@ PAGES = [
         "filter": lambda p: p["place"] == "Probolinggo",
         "faq": [2, 7, 5],
         "hero": "winata-1",
-        "testi": ["tina", "ayunda", "siti"],
         "local_h": "Merancang rumah di Probolinggo",
         "local": [
             ("Kota yang panas dan berangin", "Kami mengatur arah bukaan, tritisan, dan kisi-kisi supaya angin masuk tanpa membawa terlalu banyak debu dan silau."),
@@ -239,7 +232,6 @@ PAGES = [
         "filter": lambda p: p["cat"] in ("living", "bedroom", "interior") and p["id"] != "suboh",
         "faq": [0, 1, 6, 3],
         "hero": "lukman-1",
-        "testi": ["maftuhah", "siti", "suci"],
     },
     {
         "slug": "desain-eksterior-fasad",
@@ -255,7 +247,6 @@ PAGES = [
         "filter": lambda p: p["cat"] == "eksterior",
         "faq": [6, 7, 2, 0],
         "hero": "rio-1",
-        "testi": ["ayunda", "satriani", "palupi"],
     },
     {
         "slug": "kitchen-set-custom",
@@ -271,7 +262,6 @@ PAGES = [
         "filter": lambda p: p["cat"] == "kitchen",
         "faq": [0, 3, 4, 5],
         "hero": "bayu-1",
-        "testi": ["maftuhah", "suci", "tina"],
         "extra_cta": ("/#material", "Lihat material & hardware yang kami pakai"),
     },
 ]
@@ -360,10 +350,15 @@ def load():
     with open(os.path.join(ROOT, "data", "testimoni.json"), encoding="utf-8") as f:
         global TESTI
         TESTI = json.load(f)["testimoni"]
+    with open(os.path.join(ROOT, "data", "dokumentasi.json"), encoding="utf-8") as f:
+        global DOCS
+        DOCS = [{"id": d["id"], "title": d["nama"], "meta": d["ket"], "imgs": [dict(photo(n), alt=a) for n, a in d["foto"]]}
+                for d in json.load(f)["dokumentasi"]]
     return pdata["categories"], projects, faqs
 
 
 TESTI = []
+DOCS = []
 
 
 # ---------------------------------------------------------------- potongan bersama
@@ -538,22 +533,62 @@ def sc_card(p, i):
         </article>'''
 
 
+def testi_docs():
+    """Foto dokumentasi yang sudah dipakai kartu testimoni ("dok" di testimoni.json)."""
+    used = {t.get("dok") for t in TESTI}
+    return [d for d in DOCS if d["id"] in used]
+
+
+def testi_photo(t):
+    d = next((d for d in DOCS if d["id"] == t.get("dok")), None)
+    if not d:
+        return ""
+    im = d["imgs"][0]
+    return f'''<button type="button" class="tm-media" data-open="{d["id"]}" data-start="0" aria-label="Foto {esc(d["title"])}, buka galeri"><img src="{im["sm"]}" srcset="{srcset(im)}" sizes="(max-width: 899px) 84vw, 400px" width="{im["ws"]}" height="{im["hs"]}" alt="{esc(im["alt"])}" loading="lazy" decoding="async" /><span class="pj-count"><svg aria-hidden="true"><use href="#i-cam"/></svg>{len(d["imgs"])}</span></button>'''
+
+
 def testi_cards(items):
-    return "\n".join(f'''      <figure class="tm" data-reveal>
-        <span class="tm-stars" role="img" aria-label="5 dari 5 bintang">★★★★★</span>
+    return "\n".join(f'''      <figure class="tm">
+        {testi_photo(t)}
         <blockquote>{esc(t["teks"])}</blockquote>
-        <figcaption><strong>{esc(t["nama"])}</strong><span>{esc(t["proyek"])} · Ulasan Google</span></figcaption>
+        <figcaption><strong>{esc(t["nama"])}</strong><span>{esc(t["proyek"])}</span></figcaption>
       </figure>''' for t in items)
 
 
-def testi_section(items, cls="sec--white"):
-    return f'''<section class="sec {cls} testi" id="testimoni">
-  <div class="wrap">
-    <div class="works-head">
-      <div><span class="eyebrow" data-reveal>Testimoni</span><h2 class="h-lg" data-split style="margin-top:18px">Kata mereka yang <span class="serif">sudah merasakan</span><span class="dot">.</span></h2></div>
-      <div data-reveal><a class="btn btn--line-dark" href="{MAP_REVIEWS}" target="_blank" rel="noopener" data-track="ulasan_google">Lihat di Google <span class="ic ic-arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a></div>
+SLIDE_NAV = '''<div class="sl-nav"><button type="button" class="sl-btn" data-slide="-1" aria-label="Geser ke kiri"><svg aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" class="sl-btn" data-slide="1" aria-label="Geser ke kanan"><svg aria-hidden="true"><use href="#i-right"/></svg></button></div>'''
+
+
+def docs_section():
+    docs = [d for d in DOCS if d not in testi_docs()]
+    if not docs:
+        return ""
+    cards = "\n".join(f'''      <button type="button" class="dk" data-open="{d["id"]}" data-start="0" aria-label="{esc(d["title"])}, {len(d["imgs"])} foto, buka galeri">
+        <span class="dk-media"><img src="{d["imgs"][0]["sm"]}" srcset="{srcset(d["imgs"][0])}" sizes="(max-width: 899px) 70vw, 340px" width="{d["imgs"][0]["ws"]}" height="{d["imgs"][0]["hs"]}" alt="{esc(d["imgs"][0]["alt"])}" loading="lazy" decoding="async" /><span class="pj-count"><svg aria-hidden="true"><use href="#i-cam"/></svg>{len(d["imgs"])}</span></span>
+        <strong>{esc(d["title"])}</strong><span>{esc(d["meta"])}</span>
+      </button>''' for d in docs)
+    return f'''<section class="sec sec--white" id="dokumentasi">
+  <div class="wrap" data-slider>
+    <div class="works-head sl-head">
+      <div><span class="eyebrow" data-reveal>Dokumentasi</span><h2 class="h-lg" data-split style="margin-top:18px">Foto dari proyek yang <span class="serif">kami kerjakan</span><span class="dot">.</span></h2></div>
+      {SLIDE_NAV}
     </div>
-    <div class="tm-grid" tabindex="0" role="region" aria-label="Ulasan klien dari Google">
+    <div class="sl-row" tabindex="0" role="region" aria-label="Dokumentasi proyek, geser ke samping">
+{cards}
+    </div>
+  </div>
+</section>'''
+
+
+def testi_section(items, cls="sec--white"):
+    if not items:
+        return ""
+    return f'''<section class="sec {cls} testi" id="testimoni">
+  <div class="wrap" data-slider>
+    <div class="works-head sl-head">
+      <div><span class="eyebrow" data-reveal>Testimoni</span><h2 class="h-lg" data-split style="margin-top:18px">Kata mereka yang <span class="serif">sudah merasakan</span><span class="dot">.</span></h2></div>
+      {SLIDE_NAV}
+    </div>
+    <div class="sl-row" tabindex="0" role="region" aria-label="Ulasan klien, geser ke samping">
 {testi_cards(items)}
     </div>
   </div>
@@ -631,11 +666,12 @@ def build_home(cats, projects, faqs):
     s = put(s, "grid", "\n".join(pj_card(p) for p in projects))
     s = put(s, "faq", faq_html(faqs))
     s = put(s, "pairs", pair_section([p for p in projects if p.get("pair")]))
+    s = put(s, "dokumentasi", docs_section())
     s = put(s, "testimoni", testi_section(TESTI))
     s = re.sub(r'"areaServed": \[.*?\]', '"areaServed": [\n' + ",\n".join(f'    {{"@type": "City", "name": "{a}"}}' if a not in ("Besuki", "Asembagus", "Paiton") else f'    {{"@type": "Place", "name": "{a}"}}' for a in AREAS) + "\n  ]", s, count=1, flags=re.S)
     s = re.sub(r"(moona\.(?:css|js)\?v=)\w+", lambda m: m.group(1) + VERSION, s)
     s = re.sub(r'(<script type="application/json" id="pj-data">).*?(</script>)',
-               lambda m: m.group(1) + gallery_json(projects) + m.group(2), s, count=1, flags=re.S)
+               lambda m: m.group(1) + gallery_json(projects + DOCS) + m.group(2), s, count=1, flags=re.S)
     with open(path, "w", encoding="utf-8") as f:
         f.write(s)
     print(f"index.html: {len(projects)} proyek, {len(featured)} proyek pilihan, {len(faqs)} FAQ")
@@ -714,7 +750,7 @@ def build_page(page, projects, faqs):
 '''
     shown = own + extra
     pairs_html = pair_section([p for p in own if p.get("pair")]) if page["kind"] == "kota" else ""
-    testi_html = testi_section([t for k in page.get("testi", []) for t in TESTI if t["id"] == k], "sec--paper" if not pairs_html else "sec--white")
+    testi_html = testi_section(TESTI, "sec--white" if pairs_html else "sec--paper")
     local_html = ""
     if page.get("local"):
         cards = "".join(f'<li data-reveal style="--d:{i * .08:.2f}s"><h3>{esc(t)}</h3><p>{esc(d)}</p></li>' for i, (t, d) in enumerate(page["local"]))
@@ -852,7 +888,7 @@ def build_page(page, projects, faqs):
 
 {footer("/")}
 
-<script type="application/json" id="pj-data">{gallery_json(shown)}</script>
+<script type="application/json" id="pj-data">{gallery_json(shown + testi_docs())}</script>
 <script src="/assets/js/moona.js?v={VERSION}" defer></script>
 </body>
 </html>
