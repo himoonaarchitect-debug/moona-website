@@ -28,7 +28,7 @@ PHONE_TXT = "+62 823-3669-9007"
 EMAIL = "hi.moonaarchitect@gmail.com"
 MAP_SBO = "https://maps.app.goo.gl/Civ7d7GN1VoD3hoq8"
 MAP_MLG = "https://maps.app.goo.gl/9Ux11D8Qz1edAzhb7"
-VERSION = "20261231b"
+VERSION = "20261231c"
 # Google Analytics 4: aliran data "Web Moona" (https://moonaarchitect.com), dibuat Mas Adhim
 # 14 Des 2026. Snippet dibiarkan persis seperti versi resmi Google dan harus ada di <head>:
 # Search Console memakainya untuk verifikasi kepemilikan. Snippet yang sama ada di index.html.
@@ -550,8 +550,9 @@ def testi_photo(t):
 def testi_cards(items):
     return "\n".join(f'''      <figure class="tm">
         {testi_photo(t)}
+        <span class="tm-stars" role="img" aria-label="5 dari 5 bintang">★★★★★</span>
         <blockquote>{esc(t["teks"])}</blockquote>
-        <figcaption><strong>{esc(t["nama"])}</strong><span>{esc(t["proyek"])}</span></figcaption>
+        <figcaption><strong>{esc(t["nama"])}</strong><span>{esc(t["proyek"])} · Ulasan Google</span></figcaption>
       </figure>''' for t in items)
 
 
@@ -591,6 +592,7 @@ def testi_section(items, cls="sec--white"):
     <div class="sl-row" tabindex="0" role="region" aria-label="Ulasan klien, geser ke samping">
 {testi_cards(items)}
     </div>
+    <a class="sl-more" href="{MAP_SBO}" target="_blank" rel="noopener" data-track="ulasan_google">Lihat ulasan di Google</a>
   </div>
 </section>'''
 

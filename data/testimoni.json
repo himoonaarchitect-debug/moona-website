@@ -1,4 +1,68 @@
 {
-  "_info": "Testimoni klien. Isi HANYA dengan ulasan dari klien asli yang sudah dikonfirmasi beserta proyeknya (bukan anggota tim). Selama kosong, bagian testimoni tidak tampil. Kolom: id, nama, proyek, teks, dok (id foto di dokumentasi.json, opsional). Setelah mengubah file ini, jalankan: python3 tools/build_pages.py",
-  "testimoni": []
+  "_info": "Ulasan klien dari profil Google Moona (dibaca 31 Des 2026), dikutip apa adanya; bagian yang dilewati ditandai […]. Isi HANYA dengan ulasan klien, bukan anggota tim. Kosong = bagian testimoni tidak tampil. Kolom dok = id foto lampiran di dokumentasi.json. Setelah mengubah file ini, jalankan: python3 tools/build_pages.py",
+  "testimoni": [
+    {
+      "id": "tina",
+      "nama": "Tina Li",
+      "proyek": "Cafe & resto",
+      "teks": "Jujur yang paling bikin deg-degan itu hasil jadinya nanti beda jauh dari desain. Ternyata sama Moona aman banget. Pas cafe & resto ini udah jadi, kami bandingin sama render, dan hampir semuanya sama. Warna hijaunya pas, kayunya hangat, tempatnya jadi nyaman banget buat nongkrong.",
+      "dok": "dok-resto"
+    },
+    {
+      "id": "siti",
+      "nama": "Siti Maisyaroh S.C",
+      "proyek": "Kamar anak",
+      "teks": "Yang paling saya suka itu detailnya. Pintu lemari lengkung, gagang motif kayu, lampu LED di rak, sampai cat dinding yang bentuknya kayak bukit. Semua sesuai sama desain yang kami setujui. Anak saya sekarang betah di kamar dan malah semangat belajar.",
+      "dok": "dok-kamar-anak"
+    },
+    {
+      "id": "palupi",
+      "nama": "Palupi Sandra",
+      "proyek": "Desain & bangun klinik",
+      "teks": "Make jasa Moona Architect buat ngedesain dan bangun klinik aku, dari pembuatan konsep sampai proses ngebangunan, semuanya dibantu dan dikoordinasikan dengan jelas. Hasilnya sesuai banget sama konsep yang aku mau dan kliniknya sekarang udah jadi, puas banget sama hasilnya!",
+      "dok": "dok-klinik"
+    },
+    {
+      "id": "nabil",
+      "nama": "Nabil Ghozi",
+      "proyek": "Cafe",
+      "teks": "Jujur awalnya bingung mau bikin cafe konsepnya kayak gimana. Untung ketemu Moona, diajak ngobrol santai, terus ide-ide kami yang masih berantakan dirapiin jadi desain yang kami suka banget. Sekarang Indiers udah jadi dan sering dipuji pengunjung.",
+      "dok": "dok-indiers"
+    },
+    {
+      "id": "maftuhah",
+      "nama": "Maftuhah Ababil",
+      "proyek": "Lemari custom",
+      "teks": "Dari awal timnya enak diajak ngobrol. Kebutuhan saya didengerin dulu, baru dibikinin desain lemari yang pas sama ukuran kamar. Pas udah jadi, hasilnya beneran sesuai sama desain yang disepakati, nggak ada yang meleset. […] Finishing-nya juga halus dan rapi.",
+      "dok": "dok-lemari"
+    },
+    {
+      "id": "satriani",
+      "nama": "Satriani Satriani",
+      "proyek": "Renovasi gedung",
+      "teks": "Awalnya kami cuma punya bangunan lama yang tampilannya biasa banget. Lewat Moona Architect, gedungnya direnovasi dan hasilnya jauh di atas ekspektasi. Desainnya keren, pengerjaannya cepat, dan hasil akhirnya rapi sesuai desain yang ditunjukkan di awal.",
+      "dok": "dok-genza"
+    },
+    {
+      "id": "suci",
+      "nama": "Suci Faradila",
+      "proyek": "Rak TV & meja kerja",
+      "teks": "Awalnya cuma mau bikin rak TV aja, tapi pas lihat desain dari Moona kok sekalian pengen bikin meja kerjanya juga 😅 Alhamdulillah hasilnya sesuai sama desainnya. Rapi, sudut mejanya dibikin melengkung jadi nggak sakit kalau kesenggol, terus ada colokan di mejanya juga, enak buat ngecas laptop.",
+      "dok": "dok-rak"
+    },
+    {
+      "id": "helmy",
+      "nama": "Helmy Yahya",
+      "proyek": "Kantor Persada Land",
+      "teks": "Kantor Persada Land dulunya dindingnya polos biasa, terus kami serahin ke Moona buat dipasang panel. Hasilnya beda jauh, sekarang kelihatan lebih rapi dan lebih \"kantor\". Pemasangannya rapi, sambungan panelnya lurus.",
+      "dok": "dok-persada"
+    },
+    {
+      "id": "ayunda",
+      "nama": "Ayunda Rachmawati",
+      "proyek": "Desain rumah",
+      "teks": "Moona Architect membantu banget mewujudkan konsep rumah yang ada di kepala saya. Saya ingin memadukan nuansa Arabic dengan konsep tropis kontemporer, dan setelah konsultasi semuanya berhasil dituangkan ke dalam desain.",
+      "dok": "dok-desain"
+    }
+  ]
 }

@@ -1,5 +1,5 @@
 {
-  "_info": "Dokumentasi proyek yang tampil di beranda dan bisa digeser ke samping. Foto di assets/portfolio/. Setelah mengubah file ini, jalankan: python3 tools/build_pages.py",
+  "_info": "Foto lampiran ulasan Google dan dokumentasi proyek. Dipakai kartu testimoni lewat kolom dok; yang tidak dipakai testimoni tampil sebagai baris Dokumentasi di beranda. Foto di assets/portfolio/. Setelah mengubah file ini, jalankan: python3 tools/build_pages.py",
   "dokumentasi": [
     {
       "id": "dok-resto",
@@ -126,6 +126,17 @@
         [
           "dok-rak-2",
           "Meja kerja dengan kabinet dan lampu LED"
+        ]
+      ]
+    },
+    {
+      "id": "dok-desain",
+      "nama": "Desain rumah",
+      "ket": "Buku desain dari Moona",
+      "foto": [
+        [
+          "dok-desain-1",
+          "Buku desain Moona yang diterima klien"
         ]
       ]
     }
