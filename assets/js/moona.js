@@ -26,7 +26,7 @@
   var FINE = mm('(hover: hover) and (pointer: fine)').matches;
   var DESKTOP = mm('(min-width: 900px)');
   var HAS_IO = 'IntersectionObserver' in window;
-  var VERSION = '20261214d';
+  var VERSION = '20261231c';
 
   var vw = window.innerWidth;
   var vh = window.innerHeight;
@@ -840,6 +840,27 @@
   });
 
   // ---------------------------------------------------------------- galeri layar penuh
+  // Baris geser ke samping: tombol panah di komputer
+  safe('slider', function () {
+    [].forEach.call(doc.querySelectorAll('[data-slider]'), function (box) {
+      var row = box.querySelector('.sl-row');
+      var btns = box.querySelectorAll('[data-slide]');
+      if (!row || !btns.length) return;
+      function sync() {
+        btns[0].disabled = row.scrollLeft < 8;
+        btns[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8;
+      }
+      [].forEach.call(btns, function (b) {
+        b.addEventListener('click', function () {
+          row.scrollBy({ left: b.getAttribute('data-slide') * row.clientWidth * 0.75, behavior: REDUCED ? 'auto' : 'smooth' });
+        });
+      });
+      row.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      sync();
+    });
+  });
+
   safe('lightbox', function () {
     var lb = $('#lb');
     var dataEl = $('#pj-data');
